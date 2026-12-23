@@ -3,7 +3,7 @@
 {%- endcomment -%}
 <section class="manifesto" data-manifesto>
   <div class="page-w manifesto__inner">
-    <p class="eyebrow reveal"><span class="num">02</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.manifesto.eyebrow' %}</p>
+    <p class="eyebrow reveal"><span class="num">{{ section.settings.number | default: '02' }}</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.manifesto.eyebrow' %}</p>
     <p class="manifesto__text" data-words>{% render 'text', value: section.settings.text, key: 'sections.manifesto.text' %}</p>
     <div class="manifesto__foot reveal">
       <span class="manifesto__mark" aria-hidden="true">{{ shop.name | default: 'WOOD DECOR' }}</span>
@@ -34,6 +34,7 @@
   "name": "Brand statement",
   "class": "section-manifesto",
   "settings": [
+    { "type": "text", "id": "number", "label": "Section number", "info": "Small number shown before the line, like 05." },
     { "type": "paragraph", "content": "Leave text empty to use the built-in Arabic and English text." },
     { "type": "text", "id": "eyebrow", "label": "Small line" },
     { "type": "textarea", "id": "text", "label": "Statement" },

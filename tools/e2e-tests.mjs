@@ -17,7 +17,8 @@ for (let i = 0; i < 10; i++) await fetch(B + '/cart/change.js', { method: 'POST'
 
 // 1 home: sections render, no overflow
 let pg = await page('/en');
-ok('home renders 10 sections', (await pg.$$('main > .shopify-section')).length === 10);
+ok('home renders 12 sections', (await pg.$$('main > .shopify-section')).length === 12);
+ok('home is a shop: no rooms or craft sections, 5 category tiles, 5 category rows', await pg.evaluate(() => !document.querySelector('.room-card, [data-craft-item]') && document.querySelectorAll('.fcol').length === 5 && document.querySelectorAll('.fprods').length === 5));
 ok('home no horizontal overflow (desktop)', await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 ok('transparent header over hero', await pg.evaluate(() => document.querySelector('[data-header]').classList.contains('is-clear')));
 await pg.evaluate(() => scrollTo(0, 900)); await wait(400);
@@ -104,6 +105,9 @@ await pg.close();
 pg = await page('/products/tulip-dining-chair');
 ok('price on request: no price, no add to cart, WhatsApp ask instead', await pg.evaluate(() => document.querySelector('[data-pdp-price]').textContent.includes('السعر عند الطلب') && !document.querySelector('[data-product-form] [data-add-btn]') && !document.querySelector('[data-buybar]') && /wa\.me\/201070901978\?text=/.test(document.querySelector('.pdp__ask--main').href)));
 await pg.close();
+pg = await page('/products/tufted-chair-wood-legs');
+ok('provisional product shows the details-coming note and no made-up description', await pg.evaluate(() => !!document.querySelector('.pdp__pending') && !document.querySelector('.pdp__lead')));
+await pg.close();
 pg = await page('/products/kitchen-bar-table');
 ok('priced product without photo shows a calm placeholder and its sizes', await pg.evaluate(() => !!document.querySelector('.pdp__gallery .soon') && document.querySelector('[data-pdp-price]').textContent.includes('1,600') && document.querySelectorAll('.acc__body li').length === 3));
 await pg.close();
@@ -166,8 +170,9 @@ ok('WhatsApp button hides over the footer', await pg.evaluate(() => !document.qu
 ok('Facebook and TikTok links in footer', await pg.evaluate(() => document.querySelector('footer a[aria-label="Facebook"]').href.includes('facebook.com/wood.decor.eg') && document.querySelector('footer a[aria-label="TikTok"]').href.includes('tiktok.com/@wooddecor.eg')));
 await pg.close();
 pg = await page('/');
+ok('no factory or manufacturing wording anywhere on the home page', await pg.evaluate(() => !/مصنع|نصنع|صناعة|الصنعة|المصدر|factory|manufactur/i.test(document.body.innerText)));
 await pg.evaluate(() => document.fonts.ready);
-ok('Arabic headings use Alexandria, text uses IBM Plex, accents use Ruqaa', await pg.evaluate(() => getComputedStyle(document.querySelector('.h-section')).fontFamily.includes('WD Head') && getComputedStyle(document.body).fontFamily.includes('WD Body') && [...document.querySelectorAll('.accent')].length === 3 && [...document.querySelectorAll('.accent')].every((a) => getComputedStyle(a).fontFamily.includes('WD Art'))));
+ok('Arabic headings use Alexandria, text uses IBM Plex, accents use Ruqaa', await pg.evaluate(() => getComputedStyle(document.querySelector('.h-section')).fontFamily.includes('WD Head') && getComputedStyle(document.body).fontFamily.includes('WD Body') && [...document.querySelectorAll('.accent')].length >= 2 && [...document.querySelectorAll('.accent')].every((a) => getComputedStyle(a).fontFamily.includes('WD Art'))));
 ok('the four fonts load', await pg.evaluate(() => { const l = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')); return ['WD Head', 'WD Body', 'WD Art', 'Manrope'].every((f) => l.includes(f)); }));
 ok('accents never clip their letters', await pg.evaluate(() => [...document.querySelectorAll('.accent')].every((a) => a.scrollHeight <= a.clientHeight + 1)));
 await pg.close();

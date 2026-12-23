@@ -756,6 +756,27 @@ html[dir="rtl"] .pdp__ask:hover > .icon { transform: scaleX(-1) translateX(4px);
 .soon__mark { font: 500 13px/1 var(--f-mark); letter-spacing: .34em; color: var(--c-copper-ink); padding-block-end: 12px; border-block-end: 1px solid var(--line-2); }
 .soon__text { font-size: 13px; }
 
+/* shop identity: light hero over a product line-up */
+.hero--light { color: var(--ink); background: #EFE7DC; }
+.hero--light .hero__shade { background: linear-gradient(to left, rgba(239,231,220,.97) 0%, rgba(239,231,220,.9) 34%, rgba(239,231,220,0) 60%); }
+[dir='ltr'] .hero--light .hero__shade { background: linear-gradient(to right, rgba(239,231,220,.97) 0%, rgba(239,231,220,.9) 34%, rgba(239,231,220,0) 60%); }
+@media (max-width: 749px) {
+  .hero--light .hero__shade, [dir='ltr'] .hero--light .hero__shade { background: linear-gradient(to top, rgba(239,231,220,1) 0%, rgba(239,231,220,.96) 46%, rgba(239,231,220,0) 70%); }
+  .hero--light .hero__img--scene img { object-position: 50% 0%; }
+}
+.hero--light .eyebrow--light { color: var(--c-copper); }
+.hero--light .eyebrow--light .num { color: var(--c-copper); }
+.hero--light .hero__text { color: rgba(37,37,37,.78); }
+.hero--light .btn--light { background: var(--ink); color: var(--paper); }
+.hero--light .btn--light:hover { background: var(--c-copper); color: var(--c-white); }
+.hero--light .btn--ghost-light { border-color: rgba(37,37,37,.35); color: var(--ink); }
+.hero--light .btn--ghost-light:hover { border-color: var(--c-copper); color: var(--c-copper); }
+.hero--light .accent--light { color: var(--c-copper); }
+.hero--light .hero__aside { color: rgba(37,37,37,.6); }
+.hero--light .hero__index { color: var(--c-copper); }
+.hero--light .hero__rule { background: rgba(37,37,37,.3); }
+.pdp__pending { margin-block: 4px 18px; padding: 12px 14px; border-inline-start: 2px solid var(--c-copper); background: rgba(184,117,61,.07); font-size: 14px; color: rgba(37,37,37,.78); }
+
 /* static preview only */
 .preview-pill{position:fixed;z-index:999;inset-inline-start:12px;bottom:12px;max-width:calc(100% - 24px);padding:7px 12px;border-radius:30px;background:rgba(37,37,37,.86);color:#F1EAE0;font:500 11px/1.3 'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(6px)}
 @media (max-width:989px){.tpl-product .preview-pill{display:none}}

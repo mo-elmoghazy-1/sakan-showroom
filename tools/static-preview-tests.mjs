@@ -11,7 +11,7 @@ const page = async (u, mobile) => { const pg = await b.newPage(); pg.on('pageerr
   await pg.setViewport(mobile ? { width: 390, height: 844, isMobile: true, hasTouch: true } : { width: 1440, height: 900 }); await pg.goto(B + u, { waitUntil: 'networkidle0' }); await wait(1200); return pg; };
 const click = (pg, s) => pg.evaluate((s) => { const e = document.querySelector(s); if (!e) throw new Error('missing ' + s); e.click(); }, s);
 let pg = await page('/');
-ok('home loads (Arabic, RTL)', await pg.evaluate(() => document.documentElement.dir === 'rtl' && document.querySelectorAll('main > .shopify-section').length === 10));
+ok('home loads (Arabic, RTL)', await pg.evaluate(() => document.documentElement.dir === 'rtl' && document.querySelectorAll('main > .shopify-section').length === 12));
 ok('preview label visible', await pg.evaluate(() => !!document.querySelector('.preview-pill')));
 ok('no indexing', await pg.evaluate(() => !!document.querySelector('meta[name=robots][content*=noindex]')));
 await click(pg, '.fprods .card__add [data-add-btn]'); await wait(1500);

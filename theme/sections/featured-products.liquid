@@ -8,8 +8,8 @@
   <div class="page-w">
     <header class="sec-head sec-head--split reveal">
       <div>
-        <p class="eyebrow"><span class="num">05</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.products.eyebrow' %}</p>
-        <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.products.heading' %}</h2>
+        <p class="eyebrow"><span class="num">{{ section.settings.number | default: '05' }}</span>{%- if section.settings.eyebrow == blank and section.settings.collection != blank -%}{{ 'sections.products.count' | t: count: source.products_count }}{%- else -%}{% render 'text', value: section.settings.eyebrow, key: 'sections.products.eyebrow' %}{%- endif -%}</p>
+        <h2 class="h-section">{%- if section.settings.heading == blank and section.settings.collection != blank -%}{{ source.title | escape }}{%- else -%}{% render 'text', value: section.settings.heading, key: 'sections.products.heading' %}{%- endif -%}</h2>
       </div>
       <a class="link-btn" href="{{ source.url | default: routes.all_products_collection_url }}">{{ 'sections.products.view_all' | t }}{% render 'icon', icon: 'arrow' %}</a>
     </header>
@@ -36,15 +36,16 @@
 
 {% schema %}
 {
-  "name": "Best sellers",
+  "name": "Product row",
   "class": "section-fprods",
   "settings": [
+    { "type": "text", "id": "number", "label": "Section number", "info": "Small number shown before the line, like 05." },
     { "type": "text", "id": "eyebrow", "label": "Small line" },
     { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "collection", "id": "collection", "label": "Collection", "info": "Create a \"Best sellers\" collection and pick it here. Empty shows all products." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Pick a category. Empty shows all products." },
     { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 16, "step": 1, "default": 8 },
     { "type": "checkbox", "id": "quick_add", "label": "Show quick add", "default": true }
   ],
-  "presets": [ { "name": "Best sellers" } ]
+  "presets": [ { "name": "Product row" } ]
 }
 {% endschema %}

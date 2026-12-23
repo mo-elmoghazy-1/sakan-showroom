@@ -6,14 +6,14 @@
 
 ## الملخص
 
-آخر تشغيل: 23 ديسمبر 2026، بعد إدخال منتجات WOOD DECOR الحقيقية (48 منتج، منهم 21 بسعر).
+آخر تشغيل: 23 ديسمبر 2026، بعد ما الموقع بقى معرض بيبيع بالقطعة (من غير تصنيع ولا أوض جاهزة)، و48 منتج.
 
 | البند | النتيجة |
 |---|---|
 | Theme Check (فحص Shopify الرسمي، الإصدار 4.2) | ✅ 0 أخطاء، 0 تحذيرات، 0 ملاحظات |
 | صحة ملفات JSON (القوالب والإعدادات واللغات) | ✅ كلها سليمة |
 | مفاتيح الترجمة | ✅ كل مفتاح مستخدم موجود بالعربي والإنجليزي |
-| اختبارات تشغيل تلقائية (موبايل وكمبيوتر، عربي وإنجليزي) | ✅ 61 من 61، والمعاينة الستاتيك 26 من 26 |
+| اختبارات تشغيل تلقائية (موبايل وكمبيوتر، عربي وإنجليزي) | ✅ 64 من 64، والمعاينة الستاتيك 25 من 25 |
 | أخطاء جافاسكريبت في الكونسول | ✅ ولا خطأ |
 | فحص الوصول (axe-core، WCAG 2 A/AA) على 6 صفحات | ✅ نضيف، ما عدا كلمات جملة البراند وهي لسه باهتة قبل السكرول (شوف تحت) |
 | السرعة (موبايل 4Mbps ومعالج أبطأ 4 مرات) | ✅ LCP: الرئيسية 1 ثانية، صفحة كل المنتجات 0.6 ثانية |
@@ -23,7 +23,8 @@
 
 | النتيجة | الاختبار |
 |---|---|
-| ✅ | home renders 10 sections |
+| ✅ | home renders 12 sections |
+| ✅ | home is a shop: no rooms or craft sections, 5 category tiles, 5 category rows |
 | ✅ | home no horizontal overflow (desktop) |
 | ✅ | transparent header over hero |
 | ✅ | header turns solid after scroll |
@@ -51,6 +52,7 @@
 | ✅ | zoom dialog opens |
 | ✅ | size option shows its own price (2,750) |
 | ✅ | price on request: no price, no add to cart, WhatsApp ask instead |
+| ✅ | provisional product shows the details-coming note and no made-up description |
 | ✅ | priced product without photo shows a calm placeholder and its sizes |
 | ✅ | real prices from the price lists on the cards |
 | ✅ | phone sticky buy bar appears |
@@ -60,7 +62,7 @@
 | ✅ | no links to the old showroom page |
 | ✅ | statement words split for the scroll effect |
 | ✅ | statement keeps full text for screen readers |
-| ✅ | statement words light up while scrolling — 0 -> 20 |
+| ✅ | statement words light up while scrolling — 0 -> 21 |
 | ✅ | materials band moves |
 | ✅ | spotlight changes colour on its own — 0 -> 1 |
 | ✅ | spotlight colour pick shows that colour |
@@ -77,13 +79,14 @@
 | ✅ | WhatsApp button is quiet (not green, small) |
 | ✅ | WhatsApp button hides over the footer |
 | ✅ | Facebook and TikTok links in footer |
+| ✅ | no factory or manufacturing wording anywhere on the home page |
 | ✅ | Arabic headings use Alexandria, text uses IBM Plex, accents use Ruqaa |
 | ✅ | the four fonts load |
 | ✅ | accents never clip their letters |
 | ✅ | English page shows no Arabic accent line |
 | ✅ | reduced motion shows content without animation |
 | ✅ | language switch goes to Arabic |
-| ✅ | 60 / 60 |
+| ✅ | 63 / 63 |
 
 ## المقاسات اللي اتجربت عليها
 

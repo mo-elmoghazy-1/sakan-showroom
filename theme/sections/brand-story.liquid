@@ -1,11 +1,11 @@
 <section class="section story">
   <div class="page-w story__grid">
     <div class="story__media reveal">
-      <span class="story__img story__img--a">{% render 'image', image: section.settings.image, fallback: 'room-dining.webp', fallback_small: true, alt: section.settings.image_alt, sizes: '(min-width: 990px) 40vw, 90vw' %}</span>
-      <span class="story__img story__img--b">{% render 'image', image: section.settings.image_2, fallback: 'craft-wood.webp', fallback_width: 800, fallback_height: 800, alt: '', sizes: '(min-width: 990px) 20vw, 45vw' %}</span>
+      <span class="story__img story__img--a">{% render 'image', image: section.settings.image, fallback: 'story-shop.webp', fallback_small: true, alt: section.settings.image_alt, sizes: '(min-width: 990px) 40vw, 90vw' %}</span>
+      <span class="story__img story__img--b">{% render 'image', image: section.settings.image_2, fallback: 'story-piece.webp', fallback_width: 800, fallback_height: 800, alt: '', sizes: '(min-width: 990px) 20vw, 45vw' %}</span>
     </div>
     <div class="story__copy reveal">
-      <p class="eyebrow"><span class="num">08</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.story.eyebrow' %}</p>
+      <p class="eyebrow"><span class="num">{{ section.settings.number | default: '08' }}</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.story.eyebrow' %}</p>
       <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.story.heading' %}</h2>
       {% render 'accent', value: section.settings.accent, key: 'sections.story.accent', extra: 'reveal' %}
       <div class="rte story__text">
@@ -23,6 +23,7 @@
   "name": "Brand story",
   "class": "section-story",
   "settings": [
+    { "type": "text", "id": "number", "label": "Section number", "info": "Small number shown before the line, like 05." },
     { "type": "image_picker", "id": "image", "label": "Main image" },
     { "type": "text", "id": "image_alt", "label": "Main image description" },
     { "type": "image_picker", "id": "image_2", "label": "Detail image" },

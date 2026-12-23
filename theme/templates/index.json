@@ -7,58 +7,39 @@
     "statement": {
       "type": "manifesto",
       "settings": {
-        "show_band": true
+        "show_band": true,
+        "number": "02"
       }
-    },
-    "rooms": {
-      "type": "shop-by-room",
-      "blocks": {
-        "room-living": {
-          "type": "room",
-          "settings": {
-            "room": "living",
-            "link": "/collections/all"
-          }
-        },
-        "room-dining": {
-          "type": "room",
-          "settings": {
-            "room": "dining",
-            "link": "/collections/chairs"
-          }
-        },
-        "room-office": {
-          "type": "room",
-          "settings": {
-            "room": "office",
-            "link": "/collections/office-chairs"
-          }
-        },
-        "room-lounge": {
-          "type": "room",
-          "settings": {
-            "room": "lounge",
-            "link": "/collections/nesting-tables"
-          }
-        }
-      },
-      "block_order": [
-        "room-living",
-        "room-dining",
-        "room-office",
-        "room-lounge"
-      ]
     },
     "collections": {
       "type": "featured-collections",
       "settings": {
-        "limit": 3
+        "number": "03",
+        "collections": [
+          "chairs",
+          "office-chairs",
+          "bar-stools",
+          "tables",
+          "nesting-tables"
+        ],
+        "limit": 5
       }
     },
-    "best-sellers": {
+    "row-chairs": {
       "type": "featured-products",
       "settings": {
-        "limit": 8,
+        "number": "04",
+        "collection": "chairs",
+        "limit": 10,
+        "quick_add": true
+      }
+    },
+    "row-office": {
+      "type": "featured-products",
+      "settings": {
+        "number": "05",
+        "collection": "office-chairs",
+        "limit": 10,
         "quick_add": true
       }
     },
@@ -70,50 +51,38 @@
         "number": "06"
       }
     },
-    "craft": {
-      "type": "craftsmanship",
-      "blocks": {
-        "t-wood": {
-          "type": "topic",
-          "settings": {
-            "topic": "wood"
-          }
-        },
-        "t-upholstery": {
-          "type": "topic",
-          "settings": {
-            "topic": "upholstery"
-          }
-        },
-        "t-finishing": {
-          "type": "topic",
-          "settings": {
-            "topic": "finishing"
-          }
-        },
-        "t-comfort": {
-          "type": "topic",
-          "settings": {
-            "topic": "comfort"
-          }
-        },
-        "t-quality": {
-          "type": "topic",
-          "settings": {
-            "topic": "quality"
-          }
-        }
-      },
-      "block_order": [
-        "t-wood",
-        "t-upholstery",
-        "t-finishing",
-        "t-comfort",
-        "t-quality"
-      ]
+    "row-tables": {
+      "type": "featured-products",
+      "settings": {
+        "number": "07",
+        "collection": "tables",
+        "limit": 12,
+        "quick_add": true
+      }
+    },
+    "row-sets": {
+      "type": "featured-products",
+      "settings": {
+        "number": "08",
+        "collection": "nesting-tables",
+        "limit": 12,
+        "quick_add": true
+      }
+    },
+    "row-bar": {
+      "type": "featured-products",
+      "settings": {
+        "number": "09",
+        "collection": "bar-stools",
+        "limit": 8,
+        "quick_add": true
+      }
     },
     "story": {
-      "type": "brand-story"
+      "type": "brand-story",
+      "settings": {
+        "number": "10"
+      }
     },
     "trust": {
       "type": "trust-service",
@@ -148,20 +117,28 @@
         "i-shipping",
         "i-support",
         "i-contact"
-      ]
+      ],
+      "settings": {
+        "number": "11"
+      }
     },
     "instagram": {
-      "type": "instagram"
+      "type": "instagram",
+      "settings": {
+        "number": "12"
+      }
     }
   },
   "order": [
     "hero",
     "statement",
-    "rooms",
     "collections",
-    "best-sellers",
+    "row-chairs",
+    "row-office",
     "spotlight",
-    "craft",
+    "row-tables",
+    "row-sets",
+    "row-bar",
     "story",
     "trust",
     "instagram"

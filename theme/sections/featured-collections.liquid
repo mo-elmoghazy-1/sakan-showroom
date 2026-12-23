@@ -9,7 +9,7 @@
   <div class="page-w">
     <header class="sec-head sec-head--split reveal">
       <div>
-        <p class="eyebrow"><span class="num">04</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.collections.eyebrow' %}</p>
+        <p class="eyebrow"><span class="num">{{ section.settings.number | default: '04' }}</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.collections.eyebrow' %}</p>
         <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.collections.heading' %}</h2>
       </div>
       <a class="link-btn" href="{{ routes.collections_url }}">{{ 'sections.collections.all' | t }}{% render 'icon', icon: 'arrow' %}</a>
@@ -47,6 +47,7 @@
   "name": "Featured collections",
   "class": "section-fcols",
   "settings": [
+    { "type": "text", "id": "number", "label": "Section number", "info": "Small number shown before the line, like 05." },
     { "type": "text", "id": "eyebrow", "label": "Small line" },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "collection_list", "id": "collections", "label": "Collections", "limit": 6, "info": "Empty shows your store's collections." },

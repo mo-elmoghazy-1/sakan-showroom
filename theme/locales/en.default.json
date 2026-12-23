@@ -38,62 +38,39 @@
     "feature": "All pieces"
   },
   "footer": {
-    "about": "Modern, elegant and practical furniture straight from our factory, with a focus on quality, comfort and design.",
+    "about": "A furniture showroom selling dining, office and bar chairs and tables, piece by piece.",
     "contact": "Contact",
     "payment": "Payment methods"
   },
-  "rooms": {
-    "living": {
-      "name": "Living Room",
-      "line": "A room to sit in and lose track of time"
-    },
-    "lounge": {
-      "name": "Lounge",
-      "line": "Side tables that complete the conversation"
-    },
-    "dining": {
-      "name": "Dining Room",
-      "line": "Chairs for long family dinners"
-    },
-    "office": {
-      "name": "Office",
-      "line": "Comfortable seating for long working days"
-    }
-  },
   "sections": {
     "hero": {
-      "eyebrow": "WOOD DECOR · Decor & Furniture",
-      "heading": "Furniture That Defines Your Space.",
-      "text": "Discover furniture designed to bring comfort, elegance, and character into your home.",
-      "primary": "Explore Collection",
-      "secondary": "View collections",
+      "eyebrow": "WOOD DECOR · Furniture showroom",
+      "heading": "Chairs and tables, piece by piece.",
+      "text": "Dining, office and bar chairs, tables and nesting sets. Pick the piece that fits your space; the price is on it, or ask us on WhatsApp.",
+      "primary": "Shop all pieces",
+      "secondary": "Categories",
       "caption": "Scroll to explore",
       "accent": "-"
     },
     "manifesto": {
-      "eyebrow": "Our approach",
-      "text": "We make furniture to be lived with every day: warm wood, comfortable upholstery and a finish you feel before you see it. Modern, quiet pieces, from the factory to your home.",
-      "cta": "Read our story",
-      "band": "Wood, Upholstery, Finishing, Comfort, Quality from the source"
-    },
-    "rooms": {
-      "eyebrow": "Shop by room",
-      "heading": "Furnish one room at a time",
-      "enter": "Explore pieces",
-      "accent": "-"
+      "eyebrow": "How we sell",
+      "text": "We don't sell ready-made rooms. We sell each piece on its own: a chair, a table or a nesting set. Pick the model and colour, and ask us about any detail before you order.",
+      "cta": "About the showroom",
+      "band": "Dining chairs, Office chairs, Bar stools, Tables, Nesting tables"
     },
     "collections": {
-      "eyebrow": "Collections",
-      "heading": "Featured collections",
+      "eyebrow": "Categories",
+      "heading": "Shop by category",
       "all": "All collections",
       "explore": "Explore",
       "empty": "Your collections will appear here once you create them in Shopify."
     },
     "products": {
-      "eyebrow": "Best sellers",
-      "heading": "Pieces our customers choose",
+      "eyebrow": "Shop",
+      "heading": "Selected pieces",
       "view_all": "View all",
-      "placeholder": "Your product"
+      "placeholder": "Your product",
+      "count": "Pieces: {{ count }}"
     },
     "spotlight": {
       "eyebrow": "Featured piece",
@@ -101,39 +78,12 @@
       "more": "Shop the collection",
       "empty": "Choose a product for this section in the theme editor."
     },
-    "craft": {
-      "eyebrow": "Craftsmanship",
-      "heading": "Details that make the difference",
-      "text": "What you notice first is the shape. What you live with is the material, the finish and the comfort.",
-      "topics": {
-        "wood": {
-          "title": "Wood",
-          "text": "Chosen for warmth and strength. Every grain is a little different, so every piece is too."
-        },
-        "upholstery": {
-          "title": "Upholstery",
-          "text": "Stitch lines, padding and fabric chosen to be sat on every day, not only admired."
-        },
-        "finishing": {
-          "title": "Finishing",
-          "text": "Edges, joints and surfaces finished with care, because they are what your hand touches first."
-        },
-        "comfort": {
-          "title": "Comfort",
-          "text": "Proportions planned for long dinners, long calls and long evenings."
-        },
-        "quality": {
-          "title": "Making and quality",
-          "text": "Straight from our factory, with quality from the source and a focus on comfort and design."
-        }
-      }
-    },
     "story": {
-      "eyebrow": "Our story",
-      "heading": "WOOD DECOR, made for real homes",
-      "text_1": "WOOD DECOR is an Egyptian furniture and home décor maker. We make modern, elegant pieces that are also practical to live with.",
-      "text_2": "Quality, comfort and design guide every piece, from the factory to the finished room.",
-      "cta": "Read more",
+      "eyebrow": "About the showroom",
+      "heading": "WOOD DECOR",
+      "text_1": "WOOD DECOR is a furniture showroom in El Khosous, El Shagara station. We sell chairs and tables piece by piece, including imported models.",
+      "text_2": "Browse the models here, and if you have a question about a size, colour or price, message us on WhatsApp.",
+      "cta": "Contact us",
       "accent": "-"
     },
     "trust": {
@@ -143,8 +93,8 @@
       "contact_missing": "Add your verified phone, WhatsApp or email in Theme settings › Contact. Nothing shows until you do.",
       "items": {
         "quality": {
-          "title": "Manufacturing and quality",
-          "text": "Straight from our factory, with quality from the source."
+          "title": "Clear prices",
+          "text": "Prices are shown on every piece that has one; ask us on WhatsApp about the rest."
         },
         "shipping": {
           "title": "Shipping",
@@ -208,7 +158,8 @@
     "ask_price": "Ask us on WhatsApp",
     "ask_price_note": "Want the price?",
     "whatsapp_price_message": "Hello, I'd like the price of {{ title }}",
-    "photo_soon": "Photo coming soon"
+    "photo_soon": "Photo coming soon",
+    "details_pending": "Full details for this piece are coming soon. Ask us on WhatsApp about sizes, colours and price."
   },
   "collections": {
     "all": "All collections",

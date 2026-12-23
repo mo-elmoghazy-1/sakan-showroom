@@ -1,16 +1,21 @@
 {%- liquid
   assign heading_size = section.settings.heading_size
 -%}
-<section class="hero hero--{{ section.settings.height }}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}" data-hero>
+{%- assign hero_style = section.settings.style | default: 'light' -%}
+{%- if hero_style == 'light' -%}<style>.has-transparent-header .site-header.is-clear{color:var(--ink)}</style>{%- endif -%}
+<section class="hero hero--{{ section.settings.height }} hero--{{ section.settings.style | default: 'light' }}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}" data-hero>
   <div class="hero__media" aria-hidden="{% if section.settings.video != blank %}true{% else %}false{% endif %}">
     {%- if section.settings.video != blank -%}
       {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '2000x', class: 'hero__video' }}
     {%- else -%}
       {%- if section.settings.image_mobile != blank -%}
-        <div class="hero__img hero__img--desk">{% render 'image', image: section.settings.image, fallback: 'room-living.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
+        <div class="hero__img hero__img--desk">{% render 'image', image: section.settings.image, fallback: 'hero-shop.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
         <div class="hero__img hero__img--mob">{% render 'image', image: section.settings.image_mobile, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
+      {%- elsif section.settings.image == blank -%}
+        <div class="hero__img hero__img--desk">{% render 'image', fallback: 'hero-shop.webp', fallback_small: true, fallback_width: 2400, fallback_height: 1350, alt: '', priority: true, sizes: '100vw' %}</div>
+        <div class="hero__img hero__img--mob hero__img--scene">{% render 'image', fallback: 'hero-shop-mob.webp', fallback_width: 1000, fallback_height: 1500, alt: '', priority: true, sizes: '100vw' %}</div>
       {%- else -%}
-        <div class="hero__img">{% render 'image', image: section.settings.image, fallback: 'room-living.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
+        <div class="hero__img">{% render 'image', image: section.settings.image, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
       {%- endif -%}
     {%- endif -%}
   </div>
@@ -41,11 +46,12 @@
   "class": "section-hero",
   "settings": [
     { "type": "header", "content": "Media" },
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "Wide interior photo, at least 2000 px. A sample room photo shows until you pick one." },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Wide photo, at least 2000 px. A product line-up shows until you pick one." },
     { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)", "info": "Portrait crop for phones." },
     { "type": "text", "id": "image_alt", "label": "Image description (alt text)" },
     { "type": "video", "id": "video", "label": "Background video (optional)", "info": "Replaces the image. Keep it short, silent and under 10 MB." },
     { "type": "range", "id": "overlay", "label": "Shade over media", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "select", "id": "style", "label": "Style", "default": "light", "options": [ { "value": "light", "label": "Light, for product photos" }, { "value": "dark", "label": "Dark, for room photos" } ] },
     { "type": "select", "id": "height", "label": "Height", "default": "full", "options": [ { "value": "full", "label": "Full screen" }, { "value": "large", "label": "Large" } ] },
     { "type": "header", "content": "Text", "info": "Leave a field empty to use the built-in Arabic and English text." },
     { "type": "text", "id": "eyebrow", "label": "Small line above heading" },

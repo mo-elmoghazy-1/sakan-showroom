@@ -134,6 +134,9 @@
         {%- if lead != blank -%}
           <div class="pdp__lead rte">{{ lead | truncatewords: 40 }}</div>
         {%- endif -%}
+        {%- if product.tags contains 'details-pending' -%}
+          <p class="pdp__pending">{{ 'products.details_pending' | t }}</p>
+        {%- endif -%}
 
 
         <div class="pdp__acc">

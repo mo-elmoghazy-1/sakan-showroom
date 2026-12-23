@@ -23,7 +23,7 @@ const colorObj = (hex) => { const h = hex.replace('#', ''); const o = new String
 Object.keys(SETTINGS).filter((k) => k.startsWith('color_')).forEach((k) => { SETTINGS[k] = colorObj(SETTINGS[k]); });
 
 /* ---------------- products ---------------- */
-const COLL_TITLE = { chairs: 'كراسي', tables: 'ترابيزات', 'nesting-tables': 'طقم ترابيزات', 'office-chairs': 'كراسي مكتب', 'bar-stools': 'كراسي بار' };
+const COLL_TITLE = { chairs: 'الكراسي', tables: 'ترابيزات', 'nesting-tables': 'طقم ترابيزات', 'office-chairs': 'كراسي مكتب', 'bar-stools': 'كراسي بار' };
 const SRC = json('/mnt/project-files/furniture-shopify/catalog.json');
 // Real WOOD DECOR catalogue: prices from the owner's price lists; price null = price on request.
 const img = (file, alt) => ({ src: `/img/real/${file}.webp`, width: 800, height: 800, alt, aspect_ratio: 1 });
@@ -55,11 +55,11 @@ const PRODUCTS = SRC.map((p, pi) => {
 PRODUCTS.sort((a, b) => (!a.featured_media - !b.featured_media) || (a.ask - b.ask) || (a.created_at - b.created_at));
 const byHandle = Object.fromEntries(PRODUCTS.map((p) => [p.handle, p]));
 const COLS = [
-  { handle: 'chairs', title: { ar: 'كراسي', en: 'Chairs' }, desc: { ar: 'كراسي سفرة ومودرن بأرجل خشب ومعدن.', en: 'Dining and modern chairs on wood and metal legs.' } },
-  { handle: 'tables', title: { ar: 'ترابيزات', en: 'Tables' }, desc: { ar: 'ترابيزات سفرة وانتريه وبار بمقاساتها وأسعارها.', en: 'Dining, coffee and bar tables with their sizes and prices.' } },
-  { handle: 'nesting-tables', title: { ar: 'طقم ترابيزات', en: 'Nesting tables' }, desc: { ar: 'أطقم ترابيزات وترابيزات جانبية بخامات وألوان كتير.', en: 'Nesting sets and side tables in many finishes.' } },
-  { handle: 'office-chairs', title: { ar: 'كراسي مكتب', en: 'Office chairs' }, desc: { ar: 'جلسة مريحة لساعات العمل.', en: 'Comfortable seating for long working days.' } },
-  { handle: 'bar-stools', title: { ar: 'كراسي بار', en: 'Bar stools' }, desc: { ar: 'كراسي عالية للمطبخ والبار.', en: 'High seats for the kitchen and the bar.' } },
+  { handle: 'chairs', title: { ar: 'الكراسي', en: 'Chairs' }, desc: { ar: 'كراسي سفرة وكراسي فرداني بموديلات وألوان مختلفة.', en: 'Dining and single chairs in different models and colours.' } },
+  { handle: 'tables', title: { ar: 'الترابيزات', en: 'Tables' }, desc: { ar: 'ترابيزات سفرة وانتريه وبار بمقاساتها وأسعارها.', en: 'Dining, coffee and bar tables with their sizes and prices.' } },
+  { handle: 'nesting-tables', title: { ar: 'أطقم الترابيزات', en: 'Nesting tables' }, desc: { ar: 'أطقم ترابيزات وترابيزات جانبية بخامات وألوان مختلفة.', en: 'Nesting sets and side tables in different finishes.' } },
+  { handle: 'office-chairs', title: { ar: 'كراسي المكتب', en: 'Office chairs' }, desc: { ar: 'كراسي مكتب شبك ومنجدة بعجل.', en: 'Mesh and upholstered office chairs on castors.' } },
+  { handle: 'bar-stools', title: { ar: 'كراسي البار', en: 'Bar stools' }, desc: { ar: 'كراسي عالية للمطبخ والبار.', en: 'High seats for the kitchen and the bar.' } },
 ];
 const collectionFor = (handle, lang) => {
   const c = COLS.find((x) => x.handle === handle);
@@ -173,14 +173,15 @@ function makeEngine(state) {
 /* ---------------- sections ---------------- */
 const parseSection = (type) => { const src = read(`${THEME}/sections/${type}.liquid`); const m = src.match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/);
   return { body: src.replace(m ? m[0] : '', ''), schema: m ? JSON.parse(m[1]) : {} }; };
-const withDefaults = (defs, vals) => { const o = {}; (defs || []).forEach((s) => { if ('default' in s) o[s.id] = s.default; }); Object.assign(o, vals || {});
+const withDefaults = (defs, vals, lang = 'ar') => { const o = {}; (defs || []).forEach((s) => { if ('default' in s) o[s.id] = s.default; }); Object.assign(o, vals || {});
   (defs || []).forEach((s) => { if (s.type === 'product' && typeof o[s.id] === 'string') o[s.id] = byHandle[o[s.id]] || null;
-    if (s.type === 'collection' && typeof o[s.id] === 'string') o[s.id] = o[s.id] ? collectionFor(o[s.id], 'ar') : null; }); return o; };
+    if (s.type === 'collection' && typeof o[s.id] === 'string') o[s.id] = o[s.id] ? collectionFor(o[s.id], lang) : null;
+    if (s.type === 'collection_list' && Array.isArray(o[s.id])) o[s.id] = o[s.id].map((h) => collectionFor(h, lang)); }); return o; };
 async function renderSection(state, type, id, data, extraClass = '') {
   const { body, schema } = parseSection(type);
   const blocks = (data.block_order || Object.keys(data.blocks || {})).map((k) => { const b = data.blocks[k]; const bs = (schema.blocks || []).find((x) => x.type === b.type) || {};
-    return { id: k, type: b.type, settings: withDefaults(bs.settings, b.settings), shopify_attributes: '' }; });
-  const section = { id, settings: withDefaults(schema.settings, data.settings), blocks };
+    return { id: k, type: b.type, settings: withDefaults(bs.settings, b.settings, state.lang), shopify_attributes: '' }; });
+  const section = { id, settings: withDefaults(schema.settings, data.settings, state.lang), blocks };
   const html = await state.engine.parseAndRender(body, { ...state.scope, section }, { globals: state.globals });
   return `<div id="shopify-section-${id}" class="shopify-section ${extraClass} ${schema.class || ''}">${html}</div>`;
 }
