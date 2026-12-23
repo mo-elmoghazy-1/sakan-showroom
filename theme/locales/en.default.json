@@ -29,7 +29,7 @@
     "feature": "All pieces"
   },
   "footer": {
-    "about": "Modern, elegant and practical furniture, designed and made in Egypt with a focus on quality, comfort and design.",
+    "about": "Modern, elegant and practical furniture, carefully selected with a focus on quality, comfort and design.",
     "contact": "Contact",
     "payment": "Payment methods"
   },
@@ -62,9 +62,9 @@
     },
     "manifesto": {
       "eyebrow": "Our approach",
-      "text": "We design furniture to be lived with every day: warm wood, comfortable upholstery and a finish you feel before you see it. Modern, quiet pieces, designed and made in Egypt.",
+      "text": "We choose furniture to be lived with every day: warm wood, comfortable upholstery and a finish you feel before you see it. Modern, quiet pieces, carefully selected for your home.",
       "cta": "Read our story",
-      "band": "Wood, Upholstery, Finishing, Comfort, Made in Egypt"
+      "band": "Wood, Upholstery, Finishing, Comfort, Carefully selected"
     },
     "rooms": {
       "eyebrow": "Shop by room",
@@ -91,37 +91,37 @@
       "empty": "Choose a product for this section in the theme editor."
     },
     "craft": {
-      "eyebrow": "Craftsmanship",
+      "eyebrow": "Quality details",
       "heading": "Details that make the difference",
       "text": "What you notice first is the shape. What you live with is the material, the finish and the comfort.",
       "topics": {
         "wood": {
           "title": "Wood",
-          "text": "Chosen for warmth and strength. Every grain is a little different, so every piece is too."
+          "text": "We choose pieces with warm, strong wood. Every grain is a little different, so every piece is too."
         },
         "upholstery": {
           "title": "Upholstery",
-          "text": "Stitch lines, padding and fabric chosen to be sat on every day, not only admired."
+          "text": "We choose upholstery whose stitching, padding and fabric hold up to everyday use, not only to being admired."
         },
         "finishing": {
           "title": "Finishing",
-          "text": "Edges, joints and surfaces finished with care, because they are what your hand touches first."
+          "text": "We look at the edges, joints and surfaces before we choose a piece, because they are what your hand touches first."
         },
         "comfort": {
           "title": "Comfort",
-          "text": "Proportions planned for long dinners, long calls and long evenings."
+          "text": "We choose comfortable proportions for long dinners, long calls and long evenings."
         },
         "quality": {
-          "title": "Making and quality",
-          "text": "Designed and made in Egypt, with a focus on quality, comfort and design."
+          "title": "Quality we choose for your home",
+          "text": "Every piece is carefully selected, with a focus on quality, comfort and design."
         }
       }
     },
     "story": {
       "eyebrow": "Our story",
-      "heading": "WOOD DECOR, made for real homes",
-      "text_1": "WOOD DECOR is an Egyptian furniture and home décor maker. We design modern, elegant pieces that are also practical to live with.",
-      "text_2": "Quality, comfort and design guide every piece, from the first sketch to the finished room.",
+      "heading": "WOOD DECOR, for real homes",
+      "text_1": "WOOD DECOR is an Egyptian furniture and home décor brand. We choose modern, elegant pieces that are also practical to live with.",
+      "text_2": "Quality, comfort and design guide every piece we choose, all the way to the finished room.",
       "cta": "Read more"
     },
     "trust": {
@@ -131,8 +131,8 @@
       "contact_missing": "Add your verified phone, WhatsApp or email in Theme settings › Contact. Nothing shows until you do.",
       "items": {
         "quality": {
-          "title": "Manufacturing and quality",
-          "text": "Our furniture is designed and made in Egypt, with a focus on quality, comfort and design."
+          "title": "Quality we choose for your home",
+          "text": "Carefully selected pieces, with a focus on quality, comfort and design."
         },
         "shipping": {
           "title": "Shipping",
