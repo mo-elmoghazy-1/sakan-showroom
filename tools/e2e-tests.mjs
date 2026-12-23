@@ -140,11 +140,18 @@ pg = await page('/', true);
 ok('phone home with new sections: no overflow', await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 await pg.close();
 pg = await page('/en/products/shell-armchair-wood-legs');
+ok('product page asks about the piece on WhatsApp', await pg.evaluate(() => { const a = document.querySelector('[data-wa-ask]'); if (!a) return false; const u = new URL(a.href); return u.host === 'wa.me' && u.pathname === '/201070901978' && u.searchParams.get('text').includes(document.querySelector('.pdp h1, h1').textContent.trim()); }));
 ok('product page has no showroom link', await pg.evaluate(() => !document.querySelector('.pdp__showroom')));
 await pg.close();
 pg = await page('/en');
 ok('footer shows both phone numbers', await pg.evaluate(() => JSON.stringify([...document.querySelectorAll('footer a[href^="tel:"]')].map((a) => a.getAttribute('href'))) === JSON.stringify(['tel:01096798665', 'tel:01015915117'])));
 ok('WhatsApp button opens the WhatsApp number', await pg.evaluate(() => document.querySelector('.wa-float').getAttribute('href') === 'https://wa.me/201070901978'));
+ok('WhatsApp button stays hidden at the top', await pg.evaluate(() => !document.querySelector('.wa-float').classList.contains('is-on')));
+await pg.evaluate(() => scrollTo({ top: innerHeight * 1.5, behavior: 'instant' })); await wait(700);
+ok('WhatsApp button shows after scrolling', await pg.evaluate(() => document.querySelector('.wa-float').classList.contains('is-on') && getComputedStyle(document.querySelector('.wa-float')).opacity === '1'));
+ok('WhatsApp button is quiet (not green, small)', await pg.evaluate(() => { const w = document.querySelector('.wa-float'); const cs = getComputedStyle(w); return w.offsetHeight <= 44 && !/37, 211, 102/.test(getComputedStyle(w.querySelector('.icon')).color); }));
+await pg.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })); await wait(800);
+ok('WhatsApp button hides over the footer', await pg.evaluate(() => !document.querySelector('.wa-float').classList.contains('is-on')));
 ok('Facebook and TikTok links in footer', await pg.evaluate(() => document.querySelector('footer a[aria-label="Facebook"]').href.includes('facebook.com/wood.decor.eg') && document.querySelector('footer a[aria-label="TikTok"]').href.includes('tiktok.com/@wooddecor.eg')));
 await pg.close();
 // reduced motion
