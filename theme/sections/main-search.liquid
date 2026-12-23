@@ -1,0 +1,32 @@
+<section class="page-w section search-page" data-results-section="{{ section.id }}">
+  <header class="sec-head">
+    <h1 class="h-display">{%- if search.performed -%}{{ 'search.results_for' | t: terms: search.terms }}{%- else -%}{{ 'search.title' | t }}{%- endif -%}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+      <label for="SearchPage" class="visually-hidden">{{ 'search.placeholder' | t }}</label>
+      <input id="SearchPage" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="btn btn--dark">{{ 'search.submit' | t }}</button>
+    </form>
+  </header>
+  {%- if search.performed -%}
+    {%- assign sort_current = search.sort_by | default: search.default_sort_by -%}
+    {%- paginate search.results by 24 -%}
+      {% render 'facets', results: search, url: routes.search_url, terms: search.terms, sort_options: search.sort_options, sort_by: sort_current, count: search.results_count %}
+      <div class="product-grid product-grid--4" data-results-grid>
+        {%- for item in search.results -%}
+          {%- case item.object_type -%}
+            {%- when 'product' -%}{% render 'product-card', product: item, show_quick_add: true %}
+            {%- when 'article' or 'page' -%}
+              <a class="result-text" href="{{ item.url }}"><span class="eyebrow">{{ item.object_type | capitalize }}</span><span class="result-text__title">{{ item.title | escape }}</span><span class="muted">{{ item.content | strip_html | truncatewords: 18 }}</span></a>
+          {%- endcase -%}
+        {%- else -%}
+          <div class="empty"><p>{{ 'search.no_results' | t: terms: search.terms }}</p><a class="btn btn--line" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Search results", "class": "section-main-search", "settings": [] }
+{% endschema %}

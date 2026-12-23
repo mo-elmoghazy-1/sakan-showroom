@@ -1,0 +1,9 @@
+<ul class="social" role="list">
+  {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', icon: 'instagram' %}</a></li>{%- endif -%}
+  {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', icon: 'facebook' %}</a></li>{%- endif -%}
+  {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', icon: 'tiktok' %}</a></li>{%- endif -%}
+  {%- if settings.contact_whatsapp != blank -%}
+    {%- assign wa = settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' -%}
+    <li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', icon: 'whatsapp' %}</a></li>
+  {%- endif -%}
+</ul>

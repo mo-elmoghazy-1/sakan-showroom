@@ -1,0 +1,63 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Wood Decor Showroom",
+    "theme_version": "1.0.0",
+    "theme_author": "2Moro",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "paragraph", "content": "Built around the WOOD DECOR identity. Copper is an accent: lines, hover states, small highlights." },
+      { "type": "color", "id": "color_copper", "label": "Copper (accent)", "default": "#B8753D" },
+      { "type": "color", "id": "color_charcoal", "label": "Charcoal (text and dark sections)", "default": "#252525" },
+      { "type": "color", "id": "color_ivory", "label": "Warm off-white (page background)", "default": "#F1EAE0" },
+      { "type": "color", "id": "color_wood", "label": "Natural wood", "default": "#98775A" },
+      { "type": "color", "id": "color_white", "label": "White", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_mute", "label": "Secondary text", "default": "#6B655E" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1100, "max": 1800, "step": 20, "unit": "px", "default": 1520 },
+      { "type": "range", "id": "radius", "label": "Corner rounding", "min": 0, "max": 8, "step": 1, "unit": "px", "default": 2 },
+      { "type": "checkbox", "id": "header_transparent_home", "label": "See-through header over the homepage hero", "default": true },
+      { "type": "checkbox", "id": "animations", "label": "Reveal sections while scrolling", "default": true, "info": "Always off for visitors who ask their device for reduced motion." }
+    ]
+  },
+  {
+    "name": "Products",
+    "settings": [
+      { "type": "textarea", "id": "swatch_colors", "label": "Colour swatches", "info": "One per line: colour name, colon, colour code. Used when a colour has no swatch set in Shopify.",
+        "default": "أبيض: #F4F2EE\nأسود: #1E1E1E\nأحمر: #A3262A\nأخضر: #3F6B4E\nأزرق: #2E5C8A\nكحلي: #1F2C47\nأصفر: #D9A62E\nبرتقالي: #D46A2A\nوردي: #E2A4B3\nبنفسجي: #6B4C8A\nرمادي: #8C8C8C\nبيج: #D9C7A8\nكاميل: #B58552\nفيميه: #8A8580\nجوز: #6B4A31\nرخام أبيض: #ECE9E4\nرخام رمادي: #A9A6A1\nرخام بيج: #D8CBB6\nأرو طبيعي: #C9A77C\nأرو فاتح: #D8C09A\nرمادي معتّق: #7D766E\nWhite: #F4F2EE\nBlack: #1E1E1E\nRed: #A3262A\nGreen: #3F6B4E\nBlue: #2E5C8A\nGrey: #8C8C8C\nWalnut: #6B4A31\nOak: #C9A77C" }
+    ]
+  },
+  {
+    "name": "Contact",
+    "settings": [
+      { "type": "paragraph", "content": "Only real, verified store details. Empty fields are hidden everywhere." },
+      { "type": "text", "id": "contact_phone", "label": "Phone" },
+      { "type": "text", "id": "contact_whatsapp", "label": "WhatsApp number", "info": "International format, e.g. +2010…" },
+      { "type": "text", "id": "contact_email", "label": "Email" },
+      { "type": "textarea", "id": "contact_address", "label": "Showroom address" },
+      { "type": "text", "id": "contact_hours", "label": "Opening hours" }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram", "default": "https://www.instagram.com/wood.decor.eg/" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square, 64 × 64 px." }
+    ]
+  }
+]

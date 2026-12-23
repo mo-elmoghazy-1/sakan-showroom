@@ -1,0 +1,35 @@
+<section class="newsletter">
+  <div class="page-w newsletter__inner">
+    <div class="newsletter__copy">
+      <h2 class="h-section h-section--light">{% render 'text', value: section.settings.heading, key: 'sections.newsletter.heading' %}</h2>
+      <p class="lede lede--light">{% render 'text', value: section.settings.text, key: 'sections.newsletter.text' %}</p>
+    </div>
+    {%- form 'customer', id: 'NewsletterForm', class: 'newsletter__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="field field--line">
+        <label for="NewsletterEmail" class="visually-hidden">{{ 'sections.newsletter.label' | t }}</label>
+        <input id="NewsletterEmail" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" required
+          placeholder="{{ 'sections.newsletter.label' | t }}" {% if form.errors %}aria-invalid="true" aria-describedby="NewsletterError"{% endif %}>
+        <button type="submit" class="btn btn--copper">{{ 'sections.newsletter.submit' | t }}</button>
+      </div>
+      {%- if form.errors -%}
+        <p id="NewsletterError" class="form-msg form-msg--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+      {%- elsif form.posted_successfully? -%}
+        <p class="form-msg form-msg--ok" role="status">{{ 'sections.newsletter.success' | t }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "class": "section-newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "paragraph", "content": "Sign-ups are saved as customers who accept marketing, in Shopify › Customers." }
+  ],
+  "presets": [ { "name": "Newsletter" } ]
+}
+{% endschema %}

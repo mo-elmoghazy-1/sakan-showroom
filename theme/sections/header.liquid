@@ -1,0 +1,172 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign showroom_url = section.settings.showroom_link | default: '/pages/showroom'
+-%}
+<header class="site-header" data-header {% if section.settings.sticky %}data-sticky{% endif %}>
+  <div class="header__bar page-w">
+    <button type="button" class="icon-btn header__menu-btn" data-open="menu-drawer" aria-controls="MenuDrawer" aria-expanded="false" aria-label="{{ 'header.menu' | t }}">
+      {% render 'icon', icon: 'menu' %}
+    </button>
+
+    {%- if request.page_type == 'index' -%}<h1 class="header__logo">{%- else -%}<div class="header__logo">{%- endif -%}
+      <a href="{{ routes.root_url }}" class="logo" aria-label="{{ shop.name | escape }}">
+        {%- if section.settings.logo != blank -%}
+          {%- assign logo_w = section.settings.logo_width -%}
+          {%- assign logo_w2 = logo_w | times: 2 -%}
+          {{ section.settings.logo | image_url: width: logo_w2 | image_tag: width: logo_w, alt: shop.name, class: 'logo__img', loading: 'eager', widths: logo_w2 }}
+          {%- if section.settings.logo_light != blank -%}
+            {{ section.settings.logo_light | image_url: width: logo_w2 | image_tag: width: logo_w, alt: shop.name, class: 'logo__img logo__img--light', loading: 'eager', widths: logo_w2 }}
+          {%- endif -%}
+        {%- else -%}
+          <span class="logo__word">{{ shop.name }}</span>
+          <span class="logo__sub">{{ 'header.tagline' | t }}</span>
+        {%- endif -%}
+      </a>
+    {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+    <nav class="header__nav" aria-label="{{ 'header.main_nav' | t }}">
+      <ul class="nav-list" role="list">
+        {%- for link in menu.links -%}
+          <li class="nav-item{% if link.links != blank %} has-mega{% endif %}">
+            {%- if link.links != blank -%}
+              <button type="button" class="nav-link" aria-expanded="false" aria-controls="Mega-{{ forloop.index }}" data-mega-toggle>
+                {{ link.title | escape }}{% render 'icon', icon: 'chevron' %}
+              </button>
+              <div class="mega" id="Mega-{{ forloop.index }}" data-mega>
+                <div class="mega__inner page-w">
+                  <div class="mega__cols">
+                    {%- for child in link.links -%}
+                      <div class="mega__col">
+                        <a class="mega__head" href="{{ child.url }}">{{ child.title | escape }}</a>
+                        {%- if child.links != blank -%}
+                          <ul role="list">
+                            {%- for grand in child.links -%}<li><a href="{{ grand.url }}">{{ grand.title | escape }}</a></li>{%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                  {%- assign promo = link.links.first.object -%}
+                  {%- if link.links.first.type == 'collection_link' and promo.featured_image -%}
+                    <a class="mega__promo" href="{{ promo.url }}">
+                      {{ promo.featured_image | image_url: width: 800 | image_tag: widths: '400, 600, 800', sizes: '320px', alt: promo.title, loading: 'lazy' }}
+                      <span>{{ promo.title | escape }}{% render 'icon', icon: 'arrow' %}</span>
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- else -%}
+              <a class="nav-link{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if section.settings.show_showroom_link -%}
+          <li class="nav-item"><a class="nav-link nav-link--showroom" href="{{ showroom_url }}">{% render 'icon', icon: 'door' %}{{ 'header.showroom' | t }}</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      {%- if section.settings.show_language and localization.available_languages.size > 1 -%}
+        {%- form 'localization', class: 'lang-switch' -%}
+          <input type="hidden" name="return_to" value="{{ request.path }}">
+          {%- for language in localization.available_languages -%}
+            {%- unless language.iso_code == localization.language.iso_code -%}
+              <button type="submit" name="language_code" value="{{ language.iso_code }}" class="lang-switch__btn" lang="{{ language.iso_code }}">
+                <span class="visually-hidden">{{ 'header.language' | t }}: </span>{{ language.endonym_name | capitalize }}
+              </button>
+              {%- break -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endform -%}
+      {%- endif -%}
+      <button type="button" class="icon-btn" data-open="search" aria-controls="SearchModal" aria-label="{{ 'header.search' | t }}">{% render 'icon', icon: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn header__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'header.account' | t }}">{% render 'icon', icon: 'account' %}</a>
+      {%- endif -%}
+      <a class="icon-btn cart-btn" href="{{ routes.cart_url }}" data-open="cart-drawer" aria-label="{{ 'header.cart' | t }}">
+        {% render 'icon', icon: 'bag' %}
+        <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
+        <span class="visually-hidden" data-cart-count-label>{{ 'header.cart_count' | t: count: cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{%- comment -%} Mobile menu {%- endcomment -%}
+<dialog class="drawer drawer--start" id="MenuDrawer" data-drawer="menu-drawer" aria-label="{{ 'header.menu' | t }}">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="drawer__title" tabindex="-1" autofocus>{{ 'header.menu' | t }}</span>
+      <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    </div>
+    <nav class="drawer__body m-nav" aria-label="{{ 'header.main_nav' | t }}">
+      {%- if section.settings.show_showroom_link -%}
+        <a class="m-nav__feature" href="{{ showroom_url }}">
+          <span class="eyebrow">{{ 'header.showroom_eyebrow' | t }}</span>
+          <span class="m-nav__feature-title">{{ 'header.showroom' | t }}{% render 'icon', icon: 'arrow' %}</span>
+        </a>
+      {%- endif -%}
+      <ul role="list">
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links != blank -%}
+              <details class="m-nav__group">
+                <summary>{{ link.title | escape }}{% render 'icon', icon: 'plus' %}</summary>
+                <ul role="list">
+                  {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}">{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="drawer__foot">
+      {%- if localization.available_languages.size > 1 -%}
+        {%- form 'localization', class: 'm-lang' -%}
+          <input type="hidden" name="return_to" value="{{ request.path }}">
+          {%- for language in localization.available_languages -%}
+            <button type="submit" name="language_code" value="{{ language.iso_code }}" lang="{{ language.iso_code }}" class="m-lang__btn{% if language.iso_code == localization.language.iso_code %} is-on{% endif %}"{% if language.iso_code == localization.language.iso_code %} aria-current="true"{% endif %}>{{ language.endonym_name | capitalize }}</button>
+          {%- endfor -%}
+        {%- endform -%}
+      {%- endif -%}
+      {% render 'social-links' %}
+    </div>
+  </div>
+</dialog>
+
+{%- comment -%} Search {%- endcomment -%}
+<dialog class="search-modal" id="SearchModal" data-drawer="search" aria-label="{{ 'header.search' | t }}">
+  <div class="search-modal__panel page-w">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form" data-predictive-form>
+      <label class="visually-hidden" for="SearchInput">{{ 'search.placeholder' | t }}</label>
+      {% render 'icon', icon: 'search' %}
+      <input type="search" id="SearchInput" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off" autocapitalize="off" spellcheck="false"
+        role="combobox" aria-expanded="false" aria-controls="PredictiveResults" aria-autocomplete="list" data-predictive-input>
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    </form>
+    <div id="PredictiveResults" class="predictive" data-predictive-results aria-live="polite"></div>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (for light backgrounds)" },
+    { "type": "image_picker", "id": "logo_light", "label": "Logo for dark backgrounds", "info": "Used over the hero and in the showroom while the header is see-through." },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 260, "step": 4, "unit": "px", "default": 132 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_showroom_link", "label": "Show Virtual Showroom link", "default": true },
+    { "type": "url", "id": "showroom_link", "label": "Showroom page", "info": "Create a page that uses the template \"page.showroom\". Defaults to /pages/showroom." },
+    { "type": "checkbox", "id": "show_language", "label": "Show language switch", "default": true },
+    { "type": "checkbox", "id": "sticky", "label": "Keep header on screen while scrolling", "default": true }
+  ]
+}
+{% endschema %}

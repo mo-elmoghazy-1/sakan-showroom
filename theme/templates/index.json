@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": { "secondary_link": "/pages/showroom" } },
+    "gateway": { "type": "showroom-gateway", "settings": { "link": "/pages/showroom" } },
+    "rooms": {
+      "type": "shop-by-room",
+      "blocks": {
+        "room-living": { "type": "room", "settings": { "room": "living" } },
+        "room-dining": { "type": "room", "settings": { "room": "dining" } },
+        "room-office": { "type": "room", "settings": { "room": "office" } },
+        "room-lounge": { "type": "room", "settings": { "room": "lounge" } }
+      },
+      "block_order": ["room-living", "room-dining", "room-office", "room-lounge"]
+    },
+    "collections": { "type": "featured-collections", "settings": { "limit": 3 } },
+    "best-sellers": { "type": "featured-products", "settings": { "limit": 8, "quick_add": true } },
+    "craft": {
+      "type": "craftsmanship",
+      "blocks": {
+        "t-wood": { "type": "topic", "settings": { "topic": "wood" } },
+        "t-upholstery": { "type": "topic", "settings": { "topic": "upholstery" } },
+        "t-finishing": { "type": "topic", "settings": { "topic": "finishing" } },
+        "t-comfort": { "type": "topic", "settings": { "topic": "comfort" } },
+        "t-quality": { "type": "topic", "settings": { "topic": "quality" } }
+      },
+      "block_order": ["t-wood", "t-upholstery", "t-finishing", "t-comfort", "t-quality"]
+    },
+    "story": { "type": "brand-story" },
+    "trust": {
+      "type": "trust-service",
+      "blocks": {
+        "i-quality": { "type": "item", "settings": { "kind": "quality" } },
+        "i-shipping": { "type": "item", "settings": { "kind": "shipping" } },
+        "i-support": { "type": "item", "settings": { "kind": "support" } },
+        "i-contact": { "type": "item", "settings": { "kind": "contact" } }
+      },
+      "block_order": ["i-quality", "i-shipping", "i-support", "i-contact"]
+    },
+    "instagram": { "type": "instagram" }
+  },
+  "order": ["hero", "gateway", "rooms", "collections", "best-sellers", "craft", "story", "trust", "instagram"]
+}

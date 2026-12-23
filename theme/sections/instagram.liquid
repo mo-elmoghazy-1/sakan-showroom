@@ -1,0 +1,65 @@
+{%- liquid
+  assign ig = section.settings.link | default: settings.social_instagram | default: 'https://www.instagram.com/wood.decor.eg/'
+  assign handle = section.settings.handle | default: '@wood.decor.eg'
+  assign has_images = false
+  for block in section.blocks
+    if block.settings.image != blank
+      assign has_images = true
+    endif
+  endfor
+  assign fallbacks = 'craft-upholstery.webp,showroom-office.webp,craft-wood.webp,showroom-dining.webp,craft-finishing.webp' | split: ','
+-%}
+<section class="section insta">
+  <div class="page-w">
+    <header class="sec-head sec-head--split reveal">
+      <div>
+        <p class="eyebrow"><span class="num">09</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.insta.eyebrow' %}</p>
+        <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.insta.heading' %}</h2>
+      </div>
+      <a class="btn btn--line" href="{{ ig }}" target="_blank" rel="noopener">{% render 'icon', icon: 'instagram' %}<span dir="ltr">{{ handle }}</span></a>
+    </header>
+    <div class="insta__grid">
+      {%- if has_images -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.image == blank -%}{%- continue -%}{%- endif -%}
+          <a class="insta__tile reveal" href="{{ block.settings.link | default: ig }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+            {% render 'image', image: block.settings.image, alt: block.settings.alt, sizes: '(min-width: 990px) 20vw, 45vw', widths: '360, 540, 720, 960' %}
+            <span class="insta__icon" aria-hidden="true">{% render 'icon', icon: 'instagram' %}</span>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for f in fallbacks -%}
+          {%- if f contains 'showroom' -%}{%- assign fw = 1417 -%}{%- assign fh = 850 -%}{%- else -%}{%- assign fw = 800 -%}{%- assign fh = 800 -%}{%- endif -%}
+          <a class="insta__tile reveal" href="{{ ig }}" target="_blank" rel="noopener" aria-label="{{ 'sections.insta.open' | t }}">
+            {% render 'image', fallback: f, fallback_width: fw, fallback_height: fh, alt: '', sizes: '(min-width: 990px) 20vw, 45vw' %}
+            <span class="insta__icon" aria-hidden="true">{% render 'icon', icon: 'instagram' %}</span>
+          </a>
+        {%- endfor -%}
+        {%- if request.design_mode -%}<p class="editor-note">{{ 'sections.insta.editor_note' | t }}</p>{%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Instagram",
+  "class": "section-insta",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "handle", "label": "Handle", "default": "@wood.decor.eg" },
+    { "type": "url", "id": "link", "label": "Instagram link", "info": "Defaults to Theme settings › Social › Instagram." },
+    { "type": "paragraph", "content": "Instagram does not allow a dependable automatic feed without an app. Add your favourite posts as images below. Until you do, sample room and material photos show." }
+  ],
+  "blocks": [
+    { "type": "post", "name": "Post image", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "alt", "label": "Image description" },
+      { "type": "url", "id": "link", "label": "Post link (optional)" }
+    ] }
+  ],
+  "presets": [ { "name": "Instagram" } ]
+}
+{% endschema %}

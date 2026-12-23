@@ -1,0 +1,63 @@
+{%- liquid
+  assign heading_size = section.settings.heading_size
+-%}
+<section class="hero hero--{{ section.settings.height }}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}" data-hero>
+  <div class="hero__media" aria-hidden="{% if section.settings.video != blank %}true{% else %}false{% endif %}">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '2000x', class: 'hero__video' }}
+    {%- else -%}
+      {%- if section.settings.image_mobile != blank -%}
+        <div class="hero__img hero__img--desk">{% render 'image', image: section.settings.image, fallback: 'showroom-living.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
+        <div class="hero__img hero__img--mob">{% render 'image', image: section.settings.image_mobile, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
+      {%- else -%}
+        <div class="hero__img">{% render 'image', image: section.settings.image, fallback: 'showroom-living.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__content page-w">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light hero__in" style="--i:0">{% render 'text', value: section.settings.eyebrow, key: 'sections.hero.eyebrow' %}</p>
+      <h2 class="hero__title hero__title--{{ heading_size }} hero__in" style="--i:1">{% render 'text', value: section.settings.heading, key: 'sections.hero.heading' %}</h2>
+      <p class="hero__text hero__in" style="--i:2">{% render 'text', value: section.settings.text, key: 'sections.hero.text' %}</p>
+      <div class="hero__ctas hero__in" style="--i:3">
+        <a class="btn btn--light" href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}">{% render 'text', value: section.settings.primary_label, key: 'sections.hero.primary' %}</a>
+        <a class="btn btn--ghost-light" href="{{ section.settings.secondary_link | default: '/pages/showroom' }}">{% render 'icon', icon: 'door' %}{% render 'text', value: section.settings.secondary_label, key: 'sections.hero.secondary' %}</a>
+      </div>
+    </div>
+    <div class="hero__aside hero__in" style="--i:4" aria-hidden="true">
+      <span class="hero__index">01</span>
+      <span class="hero__rule"></span>
+      <span class="hero__caption">{% render 'text', value: section.settings.caption, key: 'sections.hero.caption' %}</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cinematic hero",
+  "class": "section-hero",
+  "settings": [
+    { "type": "header", "content": "Media" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Wide interior photo, at least 2000 px. A sample room photo shows until you pick one." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)", "info": "Portrait crop for phones." },
+    { "type": "text", "id": "image_alt", "label": "Image description (alt text)" },
+    { "type": "video", "id": "video", "label": "Background video (optional)", "info": "Replaces the image. Keep it short, silent and under 10 MB." },
+    { "type": "range", "id": "overlay", "label": "Shade over media", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "select", "id": "height", "label": "Height", "default": "full", "options": [ { "value": "full", "label": "Full screen" }, { "value": "large", "label": "Large" } ] },
+    { "type": "header", "content": "Text", "info": "Leave a field empty to use the built-in Arabic and English text." },
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
+    { "type": "textarea", "id": "heading", "label": "Heading" },
+    { "type": "select", "id": "heading_size", "label": "Heading size", "default": "lg", "options": [ { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" } ] },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "caption", "label": "Side caption" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "primary_label", "label": "First button label" },
+    { "type": "url", "id": "primary_link", "label": "First button link" },
+    { "type": "text", "id": "secondary_label", "label": "Second button label" },
+    { "type": "url", "id": "secondary_link", "label": "Second button link", "info": "Point it at your showroom page." }
+  ],
+  "presets": [ { "name": "Cinematic hero" } ]
+}
+{% endschema %}

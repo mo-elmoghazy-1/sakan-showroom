@@ -1,0 +1,84 @@
+{%- comment -%}
+  Native Shopify filters and sorting. Params: results (collection or search), url (base path), sort_options, sort_by, count
+  Filters change the real result list: the form submits to Shopify and the grid is re-rendered from the response.
+{%- endcomment -%}
+<form class="facets" data-facets-form action="{{ url }}" method="get" id="FacetsForm">
+  {%- if terms -%}<input type="hidden" name="q" value="{{ terms | escape }}"><input type="hidden" name="options[prefix]" value="last">{%- endif -%}
+  <div class="facets__bar">
+    <button type="button" class="btn btn--line btn--sm" data-open="filters" aria-controls="FiltersDrawer">{% render 'icon', icon: 'filter' %}{{ 'collections.filter' | t }}
+      {%- assign active_count = 0 -%}
+      {%- for f in results.filters -%}{%- assign active_count = active_count | plus: f.active_values.size -%}{%- if f.min_value.value or f.max_value.value -%}{%- assign active_count = active_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      {%- if active_count > 0 -%}<span class="facets__count">{{ active_count }}</span>{%- endif -%}
+    </button>
+    <p class="facets__results" data-results-count>{{ 'collections.count' | t: count: count }}</p>
+    {%- if sort_options -%}
+      <div class="facets__sort">
+        <label for="SortBy">{{ 'collections.sort' | t }}</label>
+        <select id="SortBy" name="sort_by" data-facet-input>
+          {%- for option in sort_options -%}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{%- endfor -%}
+        </select>
+        {% render 'icon', icon: 'chevron' %}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="facets__active">
+    {%- for filter in results.filters -%}
+      {%- for v in filter.active_values -%}
+        <a class="chip" href="{{ v.url_to_remove }}" data-facet-link>{{ v.label | escape }}{% render 'icon', icon: 'close' %}<span class="visually-hidden">{{ 'collections.remove' | t }}</span></a>
+      {%- endfor -%}
+      {%- if filter.type == 'price_range' -%}
+        {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+          <a class="chip" href="{{ filter.url_to_remove }}" data-facet-link>{{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }}{% render 'icon', icon: 'close' %}</a>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <dialog class="drawer drawer--end" id="FiltersDrawer" data-drawer="filters" aria-label="{{ 'collections.filter' | t }}">
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <span class="drawer__title" tabindex="-1" autofocus>{{ 'collections.filter' | t }}</span>
+        <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+      </div>
+      <div class="drawer__body">
+        {%- for filter in results.filters -%}
+          <details class="acc acc--facet" {% if forloop.index < 3 or filter.active_values.size > 0 %}open{% endif %}>
+            <summary>{{ filter.label | escape }}{% render 'icon', icon: 'plus' %}</summary>
+            <div class="acc__body">
+              {%- case filter.type -%}
+                {%- when 'price_range' -%}
+                  <div class="price-range">
+                    <label><span>{{ 'collections.from' | t }}</span>
+                      <input type="number" name="{{ filter.min_value.param_name }}" value="{%- if filter.min_value.value != nil -%}{{ filter.min_value.value | money_without_currency | remove: ',' }}{%- endif -%}" placeholder="0" min="0" inputmode="decimal" data-facet-input></label>
+                    <label><span>{{ 'collections.to' | t }}</span>
+                      <input type="number" name="{{ filter.max_value.param_name }}" value="{%- if filter.max_value.value != nil -%}{{ filter.max_value.value | money_without_currency | remove: ',' }}{%- endif -%}" placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}" min="0" inputmode="decimal" data-facet-input></label>
+                  </div>
+                {%- when 'boolean' -%}
+                  {%- for v in filter.values -%}
+                    <label class="check"><input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %} data-facet-input><span>{{ v.label | escape }}</span><small>{{ v.count }}</small></label>
+                  {%- endfor -%}
+                {%- else -%}
+                  <ul class="check-list" role="list">
+                    {%- for v in filter.values -%}
+                      <li><label class="check">
+                        <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value | escape }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %} data-facet-input>
+                        {%- if v.swatch.color or v.swatch.image -%}<span class="check__sw" style="--sw: {% if v.swatch.image %}url({{ v.swatch.image | image_url: width: 48 }}) center/cover{% else %}{{ v.swatch.color }}{% endif %}"></span>{%- endif -%}
+                        <span>{{ v.label | escape }}</span><small>{{ v.count }}</small>
+                      </label></li>
+                    {%- endfor -%}
+                  </ul>
+              {%- endcase -%}
+            </div>
+          </details>
+        {%- else -%}
+          <p class="muted">{{ 'collections.no_filters' | t }}</p>
+        {%- endfor -%}
+      </div>
+      <div class="drawer__foot drawer__foot--actions">
+        <a class="btn btn--line" href="{{ url }}{% if terms %}?q={{ terms | url_encode }}{% endif %}" data-facet-link>{{ 'collections.clear' | t }}</a>
+        <button type="submit" class="btn btn--dark" data-close>{{ 'collections.show_results' | t }}</button>
+      </div>
+    </div>
+  </dialog>
+</form>

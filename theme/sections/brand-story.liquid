@@ -1,0 +1,36 @@
+<section class="section story">
+  <div class="page-w story__grid">
+    <div class="story__media reveal">
+      <span class="story__img story__img--a">{% render 'image', image: section.settings.image, fallback: 'showroom-dining.webp', fallback_small: true, alt: section.settings.image_alt, sizes: '(min-width: 990px) 40vw, 90vw' %}</span>
+      <span class="story__img story__img--b">{% render 'image', image: section.settings.image_2, fallback: 'craft-wood.webp', fallback_width: 800, fallback_height: 800, alt: '', sizes: '(min-width: 990px) 20vw, 45vw' %}</span>
+    </div>
+    <div class="story__copy reveal">
+      <p class="eyebrow"><span class="num">07</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.story.eyebrow' %}</p>
+      <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.story.heading' %}</h2>
+      <div class="rte story__text">
+        {%- if section.settings.text != blank -%}{{ section.settings.text }}{%- else -%}<p>{{ 'sections.story.text_1' | t }}</p><p>{{ 'sections.story.text_2' | t }}</p>{%- endif -%}
+      </div>
+      {%- if section.settings.link != blank -%}
+        <a class="link-btn" href="{{ section.settings.link }}">{% render 'text', value: section.settings.label, key: 'sections.story.cta' %}{% render 'icon', icon: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "class": "section-story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Main image" },
+    { "type": "text", "id": "image_alt", "label": "Main image description" },
+    { "type": "image_picker", "id": "image_2", "label": "Detail image" },
+    { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link", "info": "For example your About page." }
+  ],
+  "presets": [ { "name": "Brand story" } ]
+}
+{% endschema %}

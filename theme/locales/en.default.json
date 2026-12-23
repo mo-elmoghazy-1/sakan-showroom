@@ -1,0 +1,267 @@
+{
+  "general": {
+    "home": "Home",
+    "close": "Close",
+    "loading": "Loading…",
+    "breadcrumbs": "Breadcrumbs",
+    "pagination": "Pagination",
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "header": {
+    "menu": "Menu",
+    "main_nav": "Main navigation",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "language": "Language",
+    "cart_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "showroom": "Virtual Showroom",
+    "showroom_eyebrow": "Walk through the rooms",
+    "tagline": "Decor & Furniture"
+  },
+  "footer": {
+    "about": "Modern, elegant and practical furniture, designed and made in Egypt with a focus on quality, comfort and design.",
+    "contact": "Contact",
+    "payment": "Payment methods"
+  },
+  "rooms": {
+    "living": {
+      "name": "Living Room",
+      "line": "A room to sit in and lose track of time"
+    },
+    "lounge": {
+      "name": "Lounge",
+      "line": "Side tables that complete the conversation"
+    },
+    "dining": {
+      "name": "Dining Room",
+      "line": "Chairs for long family dinners"
+    },
+    "office": {
+      "name": "Office",
+      "line": "Comfortable seating for long working days"
+    }
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "WOOD DECOR · Decor & Furniture",
+      "heading": "Furniture That Defines Your Space.",
+      "text": "Discover furniture designed to bring comfort, elegance, and character into your home.",
+      "primary": "Explore Collection",
+      "secondary": "Enter Virtual Showroom",
+      "caption": "Scroll to explore"
+    },
+    "gateway": {
+      "eyebrow": "The showroom",
+      "heading": "More Than Furniture. Experience Your Space.",
+      "text": "Walk through furnished rooms, move closer to any piece, try its colours and add it to your cart without leaving the room.",
+      "cta": "Explore the Showroom",
+      "hint": "Four furnished rooms"
+    },
+    "rooms": {
+      "eyebrow": "Shop by room",
+      "heading": "Furnish one room at a time",
+      "enter": "Enter the room"
+    },
+    "collections": {
+      "eyebrow": "Collections",
+      "heading": "Featured collections",
+      "all": "All collections",
+      "explore": "Explore",
+      "empty": "Your collections will appear here once you create them in Shopify."
+    },
+    "products": {
+      "eyebrow": "Best sellers",
+      "heading": "Pieces our customers choose",
+      "view_all": "View all",
+      "placeholder": "Your product"
+    },
+    "craft": {
+      "eyebrow": "Craftsmanship",
+      "heading": "Details that make the difference",
+      "text": "What you notice first is the shape. What you live with is the material, the finish and the comfort.",
+      "topics": {
+        "wood": {
+          "title": "Wood",
+          "text": "Chosen for warmth and strength. Every grain is a little different, so every piece is too."
+        },
+        "upholstery": {
+          "title": "Upholstery",
+          "text": "Stitch lines, padding and fabric chosen to be sat on every day, not only admired."
+        },
+        "finishing": {
+          "title": "Finishing",
+          "text": "Edges, joints and surfaces finished with care, because they are what your hand touches first."
+        },
+        "comfort": {
+          "title": "Comfort",
+          "text": "Proportions planned for long dinners, long calls and long evenings."
+        },
+        "quality": {
+          "title": "Making and quality",
+          "text": "Designed and made in Egypt, with a focus on quality, comfort and design."
+        }
+      }
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "heading": "WOOD DECOR, made for real homes",
+      "text_1": "WOOD DECOR is an Egyptian furniture and home décor maker. We design modern, elegant pieces that are also practical to live with.",
+      "text_2": "Quality, comfort and design guide every piece, from the first sketch to the finished room.",
+      "cta": "Read more"
+    },
+    "trust": {
+      "eyebrow": "Service",
+      "heading": "Buy with confidence",
+      "more": "Learn more",
+      "contact_missing": "Add your verified phone, WhatsApp or email in Theme settings › Contact. Nothing shows until you do.",
+      "items": {
+        "quality": {
+          "title": "Manufacturing and quality",
+          "text": "Our furniture is designed and made in Egypt, with a focus on quality, comfort and design."
+        },
+        "shipping": {
+          "title": "Shipping",
+          "text": "Delivery options and costs for your address are shown at checkout before you pay."
+        },
+        "support": {
+          "title": "Customer support",
+          "text": "Questions about a size, a colour or a finish? Ask us before you order."
+        },
+        "contact": {
+          "title": "Contact us",
+          "text": "Talk to the showroom team directly."
+        }
+      }
+    },
+    "insta": {
+      "eyebrow": "Instagram",
+      "heading": "Follow the showroom",
+      "open": "Open Instagram",
+      "editor_note": "Sample photos. Add Post image blocks with your own Instagram photos."
+    },
+    "newsletter": {
+      "heading": "New pieces, first.",
+      "text": "Leave your email to hear about new collections and showroom updates.",
+      "label": "Email address",
+      "submit": "Subscribe",
+      "success": "Thank you. You are on the list."
+    }
+  },
+  "showroom": {
+    "title": "Virtual Showroom",
+    "aria": "Interactive showroom",
+    "rooms": "Rooms",
+    "all_rooms": "All rooms",
+    "catalog": "Browse catalog",
+    "overview": "Choose a room",
+    "hint": "Click a glowing point to move closer to a piece, or a doorway to walk to the next room.",
+    "hint_mobile": "Tap a point to see a piece · drag to look around",
+    "shop_room": "Shop this room",
+    "back_to_room": "Back to the room",
+    "view_product": "View product",
+    "pick_product": "Pick a product for this hotspot",
+    "no_rooms": "Add a Room block to start your showroom.",
+    "position": "Position",
+    "pieces": {
+      "zero": "No pieces yet",
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    }
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "in_stock": "In stock",
+    "on_sale": "Sale",
+    "from_price": "From {{ price }}",
+    "sale_price": "Sale price",
+    "regular_price": "Regular price",
+    "quick_add": "Add to cart",
+    "choose_options": "Choose options",
+    "quantity": "Quantity",
+    "qty_minus": "Decrease quantity",
+    "qty_plus": "Increase quantity",
+    "details": "Product details",
+    "materials": "Materials",
+    "dimensions": "Dimensions",
+    "finish": "Finish",
+    "care": "Care and assembly",
+    "assembly": "Assembly",
+    "shipping_returns": "Shipping and returns",
+    "gallery": "Product images",
+    "thumbnails": "Image thumbnails",
+    "show_image": "Show image {{ n }}",
+    "zoom": "Zoom image",
+    "see_in_room": "See it in a furnished room",
+    "related": "You may also like",
+    "tax_note": "Taxes calculated at checkout."
+  },
+  "collections": {
+    "all": "All collections",
+    "filter": "Filter",
+    "sort": "Sort by",
+    "from": "From",
+    "to": "To",
+    "clear": "Clear all",
+    "remove": "Remove filter",
+    "show_results": "Show results",
+    "count": {
+      "zero": "No products",
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "empty": "No products match these filters.",
+    "no_filters": "No filters available for this collection.",
+    "load_more": "Load more",
+    "page_of": "Page {{ page }} of {{ pages }}"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "checkout": "Check out",
+    "view": "View cart",
+    "note": "Order note",
+    "added": "Added to your cart",
+    "error": "Something went wrong. Please try again.",
+    "taxes_included_shipping_at_checkout": "Taxes included. Shipping calculated at checkout.",
+    "taxes_included_shipping_at_checkout_with_policy_html": "Taxes included. <a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+    "taxes_shipping_at_checkout": "Taxes and shipping calculated at checkout.",
+    "taxes_shipping_at_checkout_with_policy_html": "Taxes and <a href=\"{{ link }}\">shipping</a> calculated at checkout."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search chairs, tables, colours…",
+    "submit": "Search",
+    "results_for": "Results for “{{ terms }}”",
+    "no_results": "No results for “{{ terms }}”.",
+    "suggestions": "Suggestions",
+    "collections": "Collections",
+    "products": "Products",
+    "view_all": "See all results for “{{ terms }}”"
+  },
+  "notfound": {
+    "eyebrow": "Page not found",
+    "title": "This room does not exist.",
+    "text": "The page you were looking for has moved or never existed. The furniture is still where you left it.",
+    "shop": "Explore collection",
+    "search": "Search"
+  },
+  "blog": {
+    "empty": "No posts yet.",
+    "back": "Back to the journal"
+  }
+}

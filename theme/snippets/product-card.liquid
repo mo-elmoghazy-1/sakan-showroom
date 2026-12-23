@@ -1,0 +1,72 @@
+{%- comment -%}
+  Product card. Params: product, sizes, priority (bool), show_quick_add (bool)
+{%- endcomment -%}
+{%- liquid
+  assign card_sizes = sizes | default: '(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw'
+  assign color_names = 'color,colour,اللون,لون,الالوان,الألوان' | split: ','
+  assign color_option = nil
+  for option in product.options_with_values
+    assign oname = option.name | downcase | strip
+    if color_names contains oname
+      assign color_option = option
+    endif
+  endfor
+  assign first_variant = product.selected_or_first_available_variant
+  assign second_image = product.media[1].preview_image
+-%}
+<article class="card reveal" data-product-card>
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {%- if priority -%}
+        {{ product.featured_media.preview_image | image_url: width: 1200 | image_tag: widths: '360, 540, 720, 960, 1200', sizes: card_sizes, alt: product.title, class: 'card__img', loading: 'eager', data-card-img: '' }}
+      {%- else -%}
+        {{ product.featured_media.preview_image | image_url: width: 1200 | image_tag: widths: '360, 540, 720, 960, 1200', sizes: card_sizes, alt: product.title, class: 'card__img', loading: 'lazy', data-card-img: '' }}
+      {%- endif -%}
+      {%- if second_image -%}
+        {{ second_image | image_url: width: 1200 | image_tag: widths: '360, 540, 720, 960, 1200', sizes: card_sizes, alt: '', class: 'card__img card__img--hover', loading: 'lazy' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    {%- if product.compare_at_price > product.price -%}<span class="card__tag">{{ 'products.on_sale' | t }}</span>{%- endif -%}
+    {%- unless product.available -%}<span class="card__tag card__tag--muted">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+  </a>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {% render 'price', product: product %}
+    {%- if color_option and color_option.values.size > 1 -%}
+      <div class="card__swatches" role="group" aria-label="{{ color_option.name | escape }}">
+        {%- for value in color_option.values limit: 6 -%}
+          {%- liquid
+            assign v_match = nil
+            for v in product.variants
+              if v.options contains value
+                assign v_match = v
+                break
+              endif
+            endfor
+            assign v_img = ''
+            if v_match.featured_media
+              assign v_img = v_match.featured_media.preview_image | image_url: width: 900
+            endif
+          -%}
+          <button type="button" class="swatch{% if forloop.first %} is-on{% endif %}" style="--sw: {% render 'swatch', value: value %}"
+            data-swatch data-variant-id="{{ v_match.id }}" data-available="{{ v_match.available }}" {% if v_img != blank %}data-img="{{ v_img }}"{% endif %}
+            aria-label="{{ value | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+        {%- endfor -%}
+        {%- if color_option.values.size > 6 -%}<span class="swatch-more">+{{ color_option.values.size | minus: 6 }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if show_quick_add and product.available -%}
+      {%- if product.options.size == 1 -%}
+        <form class="card__add" method="post" action="{{ routes.cart_add_url }}" data-ajax-add>
+          <input type="hidden" name="id" value="{{ first_variant.id }}" data-card-variant>
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="link-btn" data-add-btn>{% render 'icon', icon: 'plus' %}<span>{{ 'products.quick_add' | t }}</span></button>
+        </form>
+      {%- else -%}
+        <a class="link-btn card__add" href="{{ product.url }}">{{ 'products.choose_options' | t }}{% render 'icon', icon: 'arrow' %}</a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</article>

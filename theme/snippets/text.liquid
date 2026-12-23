@@ -1,0 +1,5 @@
+{%- comment -%}
+  Prints a merchant setting when it is filled in, otherwise the built-in text for the current language.
+  Usage: {% render 'text', value: section.settings.heading, key: 'sections.hero.heading' %}
+{%- endcomment -%}
+{%- if value != blank -%}{{ value }}{%- else -%}{{ key | t }}{%- endif -%}

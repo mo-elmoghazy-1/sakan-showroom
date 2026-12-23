@@ -1,0 +1,16 @@
+<section class="page-w section">
+  <header class="sec-head"><h1 class="h-display">{{ 'collections.all' | t }}</h1></header>
+  <div class="fcols__grid">
+    {%- for c in collections -%}
+      {%- if c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- assign c_img = c.image | default: c.featured_image -%}
+      <a class="fcol" href="{{ c.url }}">
+        <span class="fcol__media">{%- if c_img -%}{{ c_img | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 990px) 33vw, 90vw', alt: c.title, loading: 'lazy' }}{%- else -%}{{ 'collection-2' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}</span>
+        <span class="fcol__body"><span class="fcol__title">{{ c.title | escape }}</span><span class="fcol__text">{{ 'collections.count' | t: count: c.products_count }}</span></span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Collections list", "class": "section-list-collections", "settings": [] }
+{% endschema %}

@@ -1,0 +1,26 @@
+<section class="page-w cart-page" data-cart-page>
+  <header class="sec-head"><h1 class="h-display">{{ 'cart.title' | t }}</h1></header>
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-page__grid" data-cart-root>
+      <form action="{{ routes.cart_url }}" method="post" id="CartForm" novalidate>
+        {% render 'cart-lines' %}
+        {%- if section.settings.show_note -%}
+          <div class="field">
+            <label for="CartNote">{{ 'cart.note' | t }}</label>
+            <textarea id="CartNote" name="note" rows="3" data-cart-note>{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+        <p class="form-msg form-msg--error" data-cart-error role="alert" hidden></p>
+      </form>
+      <aside class="cart-page__aside">{% render 'cart-summary' %}<a class="link-btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}{% render 'icon', icon: 'arrow' %}</a></aside>
+    </div>
+  {%- else -%}
+    <div class="cart-empty">
+      <p class="lede">{{ 'cart.empty' | t }}</p>
+      <a class="btn btn--dark" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Cart", "class": "section-main-cart", "settings": [ { "type": "checkbox", "id": "show_note", "label": "Allow order note", "default": true } ] }
+{% endschema %}

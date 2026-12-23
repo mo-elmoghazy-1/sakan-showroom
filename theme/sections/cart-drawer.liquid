@@ -1,0 +1,28 @@
+<dialog class="drawer drawer--end cart-drawer" id="CartDrawer" data-drawer="cart-drawer" aria-label="{{ 'cart.title' | t }}">
+  <div class="drawer__panel" data-cart-root>
+    <div class="drawer__head">
+      <span class="drawer__title" tabindex="-1" autofocus>{{ 'cart.title' | t }} <span class="muted">({{ cart.item_count }})</span></span>
+      <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    </div>
+    <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" class="drawer__body" novalidate>
+      {%- if cart.item_count > 0 -%}
+        {% render 'cart-lines', compact: true %}
+        <p class="form-msg form-msg--error" data-cart-error role="alert" hidden></p>
+      {%- else -%}
+        <div class="cart-empty">
+          <p class="h-section">{{ 'cart.empty' | t }}</p>
+          <a class="btn btn--line" href="{{ routes.all_products_collection_url }}" data-close>{{ 'cart.continue' | t }}</a>
+        </div>
+      {%- endif -%}
+    </form>
+    {%- if cart.item_count > 0 -%}
+      <div class="drawer__foot">
+        {% render 'cart-summary', form_id: 'CartDrawerForm' %}
+        <a class="link-btn cart-drawer__page" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+{% schema %}
+{ "name": "Cart drawer", "class": "section-cart-drawer", "settings": [] }
+{% endschema %}

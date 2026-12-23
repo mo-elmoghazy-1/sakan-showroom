@@ -1,0 +1,65 @@
+<section class="section craft" data-craft>
+  <div class="page-w craft__inner">
+    <header class="sec-head craft__head reveal">
+      <p class="eyebrow"><span class="num">06</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.craft.eyebrow' %}</p>
+      <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.craft.heading' %}</h2>
+      <p class="lede">{% render 'text', value: section.settings.text, key: 'sections.craft.text' %}</p>
+    </header>
+    <div class="craft__stage" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        {%- assign fb = 'craft-' | append: block.settings.topic | append: '.webp' -%}
+        <figure class="craft__fig{% if forloop.first %} is-on{% endif %}" data-craft-fig="{{ forloop.index0 }}">
+          {% render 'image', image: block.settings.image, fallback: fb, fallback_width: 800, fallback_height: 800, alt: '', sizes: '(min-width: 990px) 40vw, 90vw' %}
+        </figure>
+      {%- endfor -%}
+    </div>
+    <ol class="craft__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign t_key = 'sections.craft.topics.' | append: block.settings.topic | append: '.title'
+          assign x_key = 'sections.craft.topics.' | append: block.settings.topic | append: '.text'
+          assign fb = 'craft-' | append: block.settings.topic | append: '.webp'
+        -%}
+        <li class="craft__item reveal{% if forloop.first %} is-on{% endif %}" data-craft-item="{{ forloop.index0 }}" tabindex="0" {{ block.shopify_attributes }}>
+          <span class="craft__no">{{ forloop.index | prepend: '0' }}</span>
+          <div>
+            <h3 class="craft__title">{% render 'text', value: block.settings.title, key: t_key %}</h3>
+            <p class="craft__text">{% render 'text', value: block.settings.text, key: x_key %}</p>
+          </div>
+          <span class="craft__thumb" aria-hidden="true">{% render 'image', image: block.settings.image, fallback: fb, fallback_width: 800, fallback_height: 800, alt: '', sizes: '40vw' %}</span>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Craftsmanship",
+  "class": "section-craft",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "paragraph", "content": "Only describe materials and processes the workshop really uses. Built-in texts stay general on purpose." }
+  ],
+  "blocks": [
+    { "type": "topic", "name": "Material or step", "settings": [
+      { "type": "select", "id": "topic", "label": "Topic (sets the built-in text and sample photo)", "default": "wood", "options": [
+        { "value": "wood", "label": "Wood" }, { "value": "upholstery", "label": "Upholstery" }, { "value": "finishing", "label": "Finishing" },
+        { "value": "comfort", "label": "Comfort" }, { "value": "quality", "label": "Making and quality" } ] },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [ { "name": "Craftsmanship", "blocks": [
+    { "type": "topic", "settings": { "topic": "wood" } },
+    { "type": "topic", "settings": { "topic": "upholstery" } },
+    { "type": "topic", "settings": { "topic": "finishing" } },
+    { "type": "topic", "settings": { "topic": "comfort" } },
+    { "type": "topic", "settings": { "topic": "quality" } }
+  ] } ]
+}
+{% endschema %}

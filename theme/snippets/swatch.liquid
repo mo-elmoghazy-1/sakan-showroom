@@ -1,0 +1,24 @@
+{%- comment -%}
+  Prints the CSS background for one colour value.
+  Uses Shopify's own swatch when the merchant set one, otherwise the colour list in Theme settings › Products.
+{%- endcomment -%}
+{%- liquid
+  assign sw = ''
+  if value.swatch.image
+    assign sw = value.swatch.image | image_url: width: 72 | prepend: 'url(' | append: ') center/cover'
+  elsif value.swatch.color
+    assign sw = value.swatch.color
+  else
+    assign needle = value | downcase | strip
+    assign lines = settings.swatch_colors | newline_to_br | split: '<br />'
+    for line in lines
+      assign pair = line | split: ':'
+      assign name = pair.first | downcase | strip
+      if name == needle
+        assign sw = pair.last | strip
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if sw != blank -%}{{ sw }}{%- else -%}var(--c-wood){%- endif -%}

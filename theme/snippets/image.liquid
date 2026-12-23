@@ -1,0 +1,35 @@
+{%- comment -%}
+  Responsive image. Uses a Shopify image when one is set, otherwise a fallback file shipped in assets/.
+  Params: image, fallback (asset file name, has a "-900" smaller twin when fallback_small is true), alt, sizes,
+          widths, class, loading ('lazy' or 'eager'), priority (true for the first big image on a page)
+{%- endcomment -%}
+{%- liquid
+  assign img_sizes = sizes | default: '100vw'
+  assign img_widths = widths | default: '480, 720, 960, 1280, 1600, 2000'
+  assign img_loading = loading | default: 'lazy'
+  assign img_class = class | default: ''
+-%}
+{%- if image != blank -%}
+  {%- assign img_alt = alt | default: image.alt | escape -%}
+  {%- if priority -%}
+    {{ image | image_url: width: 2000 | image_tag: widths: img_widths, sizes: img_sizes, alt: img_alt, class: img_class, loading: 'eager', fetchpriority: 'high' }}
+  {%- else -%}
+    {{ image | image_url: width: 2000 | image_tag: widths: img_widths, sizes: img_sizes, alt: img_alt, class: img_class, loading: img_loading }}
+  {%- endif -%}
+{%- elsif fallback != blank -%}
+  {%- liquid
+    assign fb_small = fallback | replace: '.webp', '-900.webp'
+    assign fb_w = fallback_width | default: 1417
+    assign fb_h = fallback_height | default: 850
+  -%}
+  <img
+    src="{{ fallback | asset_url }}"
+    {% if fallback_small %}srcset="{{ fb_small | asset_url }} 900w, {{ fallback | asset_url }} {{ fb_w }}w" sizes="{{ img_sizes }}"{% endif %}
+    width="{{ fb_w }}" height="{{ fb_h }}"
+    alt="{{ alt | escape }}"
+    class="{{ img_class }}"
+    {% if priority %}loading="eager" fetchpriority="high"{% else %}loading="{{ img_loading }}"{% endif %}
+    decoding="async">
+{%- else -%}
+  {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+{%- endif -%}

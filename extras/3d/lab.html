@@ -1,8 +1,0 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#000}#h{position:fixed;inset:0}.sk-canvas{width:100%;height:100%;display:block}.sk-overlay{position:absolute;inset:0;pointer-events:none}.sk-dot,.sk-door{position:absolute;left:0;top:0}</style></head>
-<body><div id="h"></div><script type="module">
-import { ShowroomEngine } from './src/three/engine.ts';
-import { SHOWROOM } from './src/data/seed/showroom.ts';
-import { PRODUCTS } from './src/data/seed/catalog.ts';
-const e = new ShowroomEngine(document.getElementById('h'), structuredClone(SHOWROOM), PRODUCTS, new URLSearchParams(location.search).get('q')||'high');
-window.E = e; e.buildAll(); e.start();
-</script></body></html>

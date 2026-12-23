@@ -1,0 +1,13 @@
+{%- if paginate.pages > 1 -%}
+  <nav class="pager" aria-label="{{ 'general.pagination' | t }}" data-pager>
+    {%- if paginate.next -%}
+      <a class="btn btn--line pager__more" href="{{ paginate.next.url }}" data-load-more>{{ 'collections.load_more' | t }}</a>
+    {%- endif -%}
+    <p class="pager__status">{{ 'collections.page_of' | t: page: paginate.current_page, pages: paginate.pages }}</p>
+    <ul class="pager__list" role="list">
+      {%- for part in paginate.parts -%}
+        <li>{%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page -%}<span aria-current="page">{{ part.title }}</span>{%- else -%}<span>{{ part.title }}</span>{%- endif -%}</li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}

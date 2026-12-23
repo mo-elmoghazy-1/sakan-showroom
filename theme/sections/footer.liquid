@@ -1,0 +1,82 @@
+<footer class="site-footer">
+  <div class="page-w">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="{{ routes.root_url }}" class="logo logo--footer" aria-label="{{ shop.name | escape }}">
+          {%- if section.settings.logo != blank -%}
+            {{ section.settings.logo | image_url: width: 320 | image_tag: width: 160, alt: shop.name, loading: 'lazy' }}
+          {%- else -%}
+            <span class="logo__word">{{ shop.name }}</span>
+            <span class="logo__sub">{{ 'header.tagline' | t }}</span>
+          {%- endif -%}
+        </a>
+        <p class="footer__about">{% render 'text', value: section.settings.about, key: 'footer.about' %}</p>
+        {% render 'social-links' %}
+      </div>
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            {%- assign m = linklists[block.settings.menu] -%}
+            <nav class="footer__col" aria-label="{{ block.settings.title | default: m.title | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="footer__title">{{ block.settings.title | default: m.title }}</h2>
+              <ul role="list">
+                {%- for link in m.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            </nav>
+          {%- when 'contact' -%}
+            {%- if settings.contact_phone == blank and settings.contact_whatsapp == blank and settings.contact_email == blank and settings.contact_address == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+            <div class="footer__col" {{ block.shopify_attributes }}>
+              <h2 class="footer__title">{% render 'text', value: block.settings.title, key: 'footer.contact' %}</h2>
+              <ul role="list" class="footer__contact">
+                {%- if settings.contact_phone != blank -%}<li><a href="tel:{{ settings.contact_phone | remove: ' ' }}" dir="ltr">{{ settings.contact_phone }}</a></li>{%- endif -%}
+                {%- if settings.contact_whatsapp != blank -%}<li><a href="https://wa.me/{{ settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' }}" target="_blank" rel="noopener">WhatsApp</a></li>{%- endif -%}
+                {%- if settings.contact_email != blank -%}<li><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>{%- endif -%}
+                {%- if settings.contact_address != blank -%}<li>{{ settings.contact_address }}</li>{%- endif -%}
+                {%- if settings.contact_hours != blank -%}<li>{{ settings.contact_hours }}</li>{%- endif -%}
+              </ul>
+              {%- if request.design_mode and settings.contact_phone == blank and settings.contact_email == blank -%}<p class="editor-note">{{ 'sections.trust.contact_missing' | t }}</p>{%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}</p>
+      {%- if shop.policies.size > 0 -%}
+        <ul class="footer__policies" role="list">
+          {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
+        <ul class="footer__pay" role="list" aria-label="{{ 'footer.payment' | t }}">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'pay-icon' }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 5,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "textarea", "id": "about", "label": "Short text about the brand" },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true, "info": "Shows only the methods turned on in Shopify › Payments." }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menu", "settings": [
+      { "type": "text", "id": "title", "label": "Heading" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] },
+    { "type": "contact", "name": "Contact details", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Heading" },
+      { "type": "paragraph", "content": "Edit the details in Theme settings › Contact." }
+    ] }
+  ],
+  "presets": [ { "name": "Footer" } ]
+}
+{% endschema %}

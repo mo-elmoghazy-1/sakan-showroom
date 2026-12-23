@@ -1,0 +1,15 @@
+<article class="page-w section article">
+  <header class="article__head">
+    <p class="eyebrow">{{ article.published_at | time_tag: format: 'date' }}{% if article.author %} · {{ article.author }}{% endif %}</p>
+    <h1 class="h-display">{{ article.title | escape }}</h1>
+  </header>
+  {%- if article.image -%}
+    <div class="article__media">{{ article.image | image_url: width: 2000 | image_tag: widths: '800, 1200, 1600, 2000', sizes: '(min-width: 1200px) 1100px, 100vw', alt: article.image.alt | default: article.title, loading: 'eager' }}</div>
+  {%- endif -%}
+  <div class="rte rte--wide article__body">{{ article.content }}</div>
+  <a class="link-btn" href="{{ blog.url }}">{{ 'blog.back' | t }}{% render 'icon', icon: 'arrow' %}</a>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{ "name": "Blog post", "class": "section-main-article", "settings": [] }
+{% endschema %}

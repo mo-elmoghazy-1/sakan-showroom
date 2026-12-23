@@ -1,0 +1,39 @@
+{%- if predictive_search.performed -%}
+  {%- assign res = predictive_search.resources -%}
+  {%- assign total = res.products.size | plus: res.collections.size | plus: res.queries.size -%}
+  <div class="pred" id="PredictiveSearchResults">
+    {%- if total == 0 -%}
+      <p class="pred__empty">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- else -%}
+      <div class="pred__grid">
+        {%- if res.queries.size > 0 or res.collections.size > 0 -%}
+          <div class="pred__side">
+            {%- if res.queries.size > 0 -%}
+              <p class="eyebrow">{{ 'search.suggestions' | t }}</p>
+              <ul role="list">{%- for q in res.queries -%}<li><a href="{{ q.url }}">{{ q.styled_text }}</a></li>{%- endfor -%}</ul>
+            {%- endif -%}
+            {%- if res.collections.size > 0 -%}
+              <p class="eyebrow">{{ 'search.collections' | t }}</p>
+              <ul role="list">{%- for c in res.collections -%}<li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>{%- endfor -%}</ul>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if res.products.size > 0 -%}
+          <div class="pred__main">
+            <p class="eyebrow">{{ 'search.products' | t }}</p>
+            <ul role="list" class="pred__products">
+              {%- for p in res.products -%}
+                <li><a class="pred__item" href="{{ p.url }}">
+                  <span class="pred__img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '64px', alt: '', loading: 'lazy' }}{%- endif -%}</span>
+                  <span class="pred__name">{{ p.title | escape }}</span>
+                  <span class="pred__price">{{ p.price | money }}</span>
+                </a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+      <a class="link-btn pred__all" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">{{ 'search.view_all' | t: terms: predictive_search.terms }}{% render 'icon', icon: 'arrow' %}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

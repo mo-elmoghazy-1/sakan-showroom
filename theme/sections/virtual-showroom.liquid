@@ -1,0 +1,328 @@
+{%- comment -%}
+  Virtual showroom: real room photographs with product hotspots and doorways between rooms.
+  Rooms, hotspots and doorways are blocks, so the owner edits everything in the Theme Editor.
+  Hotspot and doorway positions are percentages of the photo (0 = left/top, 100 = right/bottom).
+  In the Theme Editor, click anywhere on the photo to see its position.
+{%- endcomment -%}
+{%- liquid
+  assign known_rooms = 'living,lounge,dining,office' | split: ','
+  assign color_names = 'color,colour,اللون,لون,الالوان,الألوان' | split: ','
+  assign start_room = section.settings.start_room | default: 'living' | handleize
+  assign room_count = 0
+  for block in section.blocks
+    if block.type == 'room'
+      assign room_count = room_count | plus: 1
+    endif
+  endfor
+-%}
+<section class="vs{% if section.settings.full_height %} vs--full{% endif %}" id="Showroom-{{ section.id }}" data-showroom data-start="{{ start_room }}"
+  aria-roledescription="{{ 'showroom.aria' | t }}" aria-label="{{ 'showroom.title' | t }}">
+  <div class="vs__stage" data-stage>
+    {%- for block in section.blocks -%}
+      {%- if block.type != 'room' -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign rid = block.settings.room_id | handleize
+        assign fallback = ''
+        if known_rooms contains rid
+          assign fallback = 'showroom-' | append: rid | append: '.webp'
+        endif
+        assign name_key = 'rooms.' | append: rid | append: '.name'
+        assign is_start = false
+        if rid == start_room
+          assign is_start = true
+        endif
+      -%}
+      <div class="vs-room{% if is_start %} is-current{% endif %}" data-room="{{ rid }}" data-fx="{{ block.settings.focus_x }}" data-fy="{{ block.settings.focus_y }}" {{ block.shopify_attributes }}>
+        <div class="vs-frame" data-frame>
+          <div class="vs-drift">
+            <div class="vs-cam" data-cam>
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 2400 | image_tag: widths: '900, 1400, 1900, 2400', sizes: '100vw', alt: block.settings.title, class: 'vs-photo', loading: 'lazy', data-photo: '', draggable: 'false' }}
+              {%- elsif fallback != blank -%}
+                <img class="vs-photo" data-photo draggable="false" src="{{ fallback | asset_url }}"
+                  srcset="{{ fallback | replace: '.webp', '-900.webp' | asset_url }} 900w, {{ fallback | asset_url }} 1417w" sizes="100vw"
+                  width="1417" height="850" alt="{{ name_key | t | escape }}" loading="lazy" decoding="async">
+              {%- else -%}
+                <div class="vs-photo vs-photo--empty" data-photo>{{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+              {%- endif -%}
+              <div class="vs-marks" data-marks>
+                {%- for hb in section.blocks -%}
+                  {%- if hb.type == 'hotspot' -%}
+                    {%- assign hroom = hb.settings.room_id | handleize -%}
+                    {%- if hroom != rid -%}{%- continue -%}{%- endif -%}
+                    {%- liquid
+                      assign hp = hb.settings.product
+                      if hp == blank and hb.settings.product_handle != blank
+                        assign hp = all_products[hb.settings.product_handle]
+                      endif
+                    -%}
+                    {%- if hp != blank and hp.id -%}
+                      <button type="button" class="vs-dot" style="--x:{{ hb.settings.x }}%;--y:{{ hb.settings.y }}%" data-hotspot="{{ hp.handle }}" data-x="{{ hb.settings.x }}" data-y="{{ hb.settings.y }}"
+                        aria-label="{{ hp.title | escape }}, {{ hp.price | money_without_trailing_zeros | strip_html }}" {{ hb.shopify_attributes }}>
+                        <i aria-hidden="true"></i>
+                        <span class="vs-tip" aria-hidden="true"><b>{{ hp.title | escape }}</b><span>{{ hp.price | money_without_trailing_zeros }}</span></span>
+                      </button>
+                    {%- elsif request.design_mode -%}
+                      <span class="vs-dot vs-dot--empty" style="--x:{{ hb.settings.x }}%;--y:{{ hb.settings.y }}%" {{ hb.shopify_attributes }}><i></i><span class="vs-tip vs-tip--on"><b>{{ 'showroom.pick_product' | t }}</b></span></span>
+                    {%- endif -%}
+                  {%- elsif hb.type == 'doorway' -%}
+                    {%- assign droom = hb.settings.room_id | handleize -%}
+                    {%- if droom != rid -%}{%- continue -%}{%- endif -%}
+                    {%- assign to = hb.settings.to_room | handleize -%}
+                    {%- assign to_key = 'rooms.' | append: to | append: '.name' -%}
+                    {%- assign to_label = hb.settings.label -%}
+                    {%- if to_label == blank -%}
+                      {%- for rb in section.blocks -%}
+                        {%- assign rb_id = rb.settings.room_id | handleize -%}
+                        {%- if rb.type == 'room' and rb_id == to -%}{%- assign to_label = rb.settings.title -%}{%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                    {%- if to_label == blank -%}{%- assign to_label = to_key | t -%}{%- endif -%}
+                    <button type="button" class="vs-door" style="--x:{{ hb.settings.x }}%;--y:{{ hb.settings.y }}%" data-go="{{ to }}" data-x="{{ hb.settings.x }}" data-y="{{ hb.settings.y }}" {{ hb.shopify_attributes }}>
+                      <span class="vs-door__ring" aria-hidden="true"></span><span class="vs-door__label">{{ to_label | escape }}</span>
+                    </button>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+    {%- if room_count == 0 -%}
+      <div class="vs-empty"><p>{{ 'showroom.no_rooms' | t }}</p></div>
+    {%- endif -%}
+  </div>
+  <div class="vs__shade" aria-hidden="true"></div>
+
+  <div class="vs__hud">
+    <div class="vs__top page-w">
+      <div class="vs__title" aria-live="polite">
+        <p class="eyebrow eyebrow--light"><span class="num" data-room-no>01</span>{{ 'showroom.title' | t }}</p>
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'room' -%}{%- continue -%}{%- endif -%}
+          {%- assign rid = block.settings.room_id | handleize -%}
+          {%- assign name_key = 'rooms.' | append: rid | append: '.name' -%}
+          {%- assign line_key = 'rooms.' | append: rid | append: '.line' -%}
+          <div class="vs__room-text" data-room-text="{{ rid }}"{% unless rid == start_room %} hidden{% endunless %}>
+            <h2 class="vs__room-name">{% render 'text', value: block.settings.title, key: name_key %}</h2>
+            <p class="vs__room-line">{% render 'text', value: block.settings.subtitle, key: line_key %}</p>
+            {%- if block.settings.collection != blank -%}
+              <a class="link-btn link-btn--light" href="{{ block.settings.collection.url }}">{{ 'showroom.shop_room' | t }}{% render 'icon', icon: 'arrow' %}</a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="vs__tools">
+        <button type="button" class="vs-chip" data-overview-open aria-controls="Overview-{{ section.id }}" aria-expanded="false">{% render 'icon', icon: 'grid' %}<span>{{ 'showroom.all_rooms' | t }}</span></button>
+        <a class="vs-chip vs-chip--ghost" href="{{ section.settings.catalog_link | default: routes.all_products_collection_url }}">{{ 'showroom.catalog' | t }}</a>
+      </div>
+    </div>
+
+    <div class="vs__bottom page-w">
+      <p class="vs__hint" data-hint><span class="pulse" aria-hidden="true"></span><span class="vs__hint-desk">{{ 'showroom.hint' | t }}</span><span class="vs__hint-mob">{{ 'showroom.hint_mobile' | t }}</span></p>
+      <nav class="vs__tabs" aria-label="{{ 'showroom.rooms' | t }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'room' -%}{%- continue -%}{%- endif -%}
+          {%- assign rid = block.settings.room_id | handleize -%}
+          {%- assign name_key = 'rooms.' | append: rid | append: '.name' -%}
+          <button type="button" class="vs-tab{% if rid == start_room %} is-on{% endif %}" data-go="{{ rid }}"{% if rid == start_room %} aria-current="true"{% endif %}>{% render 'text', value: block.settings.title, key: name_key %}</button>
+        {%- endfor -%}
+      </nav>
+    </div>
+  </div>
+
+  <div class="vs-overview" id="Overview-{{ section.id }}" data-overview hidden>
+    <div class="vs-overview__inner page-w">
+      <div class="vs-overview__head">
+        <h2 class="h-section h-section--light">{{ 'showroom.overview' | t }}</h2>
+        <button type="button" class="icon-btn icon-btn--light" data-overview-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+      </div>
+      <ul class="vs-overview__grid" role="list">
+        {%- assign n = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'room' -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign n = n | plus: 1
+            assign rid = block.settings.room_id | handleize
+            assign name_key = 'rooms.' | append: rid | append: '.name'
+            assign fb = ''
+            if known_rooms contains rid
+              assign fb = 'showroom-' | append: rid | append: '.webp'
+            endif
+            assign pieces = 0
+            for hb in section.blocks
+              assign hbr = hb.settings.room_id | handleize
+              if hb.type == 'hotspot' and hbr == rid
+                assign pieces = pieces | plus: 1
+              endif
+            endfor
+          -%}
+          <li>
+            <button type="button" class="vs-ov-card" data-go="{{ rid }}">
+              <span class="vs-ov-card__img">{% render 'image', image: block.settings.image, fallback: fb, fallback_small: true, alt: '', sizes: '(min-width: 990px) 25vw, 50vw' %}</span>
+              <span class="vs-ov-card__no">{{ n | prepend: '0' }}</span>
+              <span class="vs-ov-card__name">{% render 'text', value: block.settings.title, key: name_key %}</span>
+              <span class="vs-ov-card__count">{{ 'showroom.pieces' | t: count: pieces }}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+
+  <aside class="vs-panel" data-panel aria-hidden="true" aria-labelledby="PanelTitle-{{ section.id }}" tabindex="-1">
+    <div class="vs-panel__grip" aria-hidden="true"></div>
+    <button type="button" class="icon-btn vs-panel__close" data-panel-close aria-label="{{ 'showroom.back_to_room' | t }}">{% render 'icon', icon: 'close' %}</button>
+    <div class="vs-panel__body" data-panel-body></div>
+  </aside>
+
+  <template data-panel-template>
+    <div class="vp">
+      <div class="vp__gallery" data-vp-gallery></div>
+      <div class="vp__info">
+        <p class="vp__type" data-vp-type></p>
+        <h2 class="vp__title" id="PanelTitle-{{ section.id }}" data-vp-title></h2>
+        <div class="vp__price" data-vp-price></div>
+        <div class="vp__opts" data-vp-options></div>
+        <p class="vp__desc" data-vp-desc></p>
+        <dl class="vp__specs" data-vp-specs></dl>
+        <p class="vp__stock" data-vp-stock></p>
+        <div class="vp__actions">
+          <form method="post" action="{{ routes.cart_add_url }}" data-ajax-add data-vp-form>
+            <input type="hidden" name="id" value="" data-vp-variant>
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn--dark btn--block" data-add-btn data-vp-add>{{ 'products.add_to_cart' | t }}</button>
+          </form>
+          <a class="btn btn--line btn--block" href="#" data-vp-link>{{ 'showroom.view_product' | t }}</a>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  {%- comment -%} Product data for the panel. Prices come from Shopify, formatted in the store's currency. {%- endcomment -%}
+  <script type="application/json" data-showroom-products>
+    {
+    {%- assign first = true -%}
+    {%- for hb in section.blocks -%}
+      {%- if hb.type != 'hotspot' -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign hp = hb.settings.product
+        if hp == blank and hb.settings.product_handle != blank
+          assign hp = all_products[hb.settings.product_handle]
+        endif
+      -%}
+      {%- if hp == blank or hp.id == nil -%}{%- continue -%}{%- endif -%}
+      {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+      {{ hp.handle | json }}: {
+        "title": {{ hp.title | json }},
+        "url": {{ hp.url | json }},
+        "type": {{ hp.type | json }},
+        "desc": {{ hp.description | strip_html | strip_newlines | truncatewords: 34 | json }},
+        "materials": {{ hp.metafields.custom.materials.value | default: '' | json }},
+        "dimensions": {{ hp.metafields.custom.dimensions.value | default: '' | json }},
+        "swatches": {
+          {%- assign sw_first = true -%}
+          {%- for o in hp.options_with_values -%}
+            {%- assign on = o.name | downcase | strip -%}
+            {%- if color_names contains on -%}
+              {%- for val in o.values -%}
+                {%- capture sw -%}{% render 'swatch', value: val %}{%- endcapture -%}
+                {%- unless sw_first -%},{%- endunless -%}{%- assign sw_first = false -%}{{ val | json }}: {{ sw | strip | json }}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        },
+        "options": [{%- for o in hp.options_with_values -%}{"name": {{ o.name | json }}, "values": {{ o.values | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+        "images": [{%- for m in hp.media limit: 8 -%}{{ m.preview_image | image_url: width: 900 | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+        "variants": [{%- for v in hp.variants -%}{
+          "id": {{ v.id }}, "available": {{ v.available }}, "options": {{ v.options | json }},
+          "price": {{ v.price | money | json }}, "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},
+          "image": {% if v.featured_media %}{{ v.featured_media.preview_image | image_url: width: 900 | json }}{% else %}null{% endif %}
+        }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+      }
+    {%- endfor -%}
+    }
+  </script>
+  <script type="application/json" data-showroom-strings>
+    {
+      "available": {{ 'products.in_stock' | t | json }},
+      "soldOut": {{ 'products.sold_out' | t | json }},
+      "addToCart": {{ 'products.add_to_cart' | t | json }},
+      "materials": {{ 'products.materials' | t | json }},
+      "dimensions": {{ 'products.dimensions' | t | json }},
+      "position": {{ 'showroom.position' | t | json }},
+      "colorNames": ["color", "colour", "اللون", "لون", "الألوان"]
+    }
+  </script>
+</section>
+
+<script src="{{ 'showroom.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Virtual showroom",
+  "class": "section-showroom",
+  "settings": [
+    { "type": "text", "id": "start_room", "label": "First room (room ID)", "default": "living" },
+    { "type": "checkbox", "id": "full_height", "label": "Fill the screen", "default": true },
+    { "type": "url", "id": "catalog_link", "label": "Catalog link", "info": "The \"Browse catalog\" button. Defaults to all products." },
+    { "type": "paragraph", "content": "Add a Room for each photo, then add Hotspots (a product placed on the photo) and Doorways (a link to another room). Hotspots and doorways belong to the room whose ID you type. Positions are percentages of the photo: X from the left, Y from the top. In the editor, click the photo to see the position under your pointer." }
+  ],
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room",
+      "settings": [
+        { "type": "text", "id": "room_id", "label": "Room ID", "default": "living", "info": "Short and unique, e.g. living, lounge, dining, office. These four have built-in names and sample photos." },
+        { "type": "image_picker", "id": "image", "label": "Room photo", "info": "Landscape, at least 2000 px wide." },
+        { "type": "text", "id": "title", "label": "Name" },
+        { "type": "text", "id": "subtitle", "label": "Short line" },
+        { "type": "range", "id": "focus_x", "label": "Photo focus X (phones)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50, "info": "Which part of the photo stays in view on narrow screens." },
+        { "type": "range", "id": "focus_y", "label": "Photo focus Y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60 },
+        { "type": "collection", "id": "collection", "label": "\"Shop this room\" collection" }
+      ]
+    },
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        { "type": "text", "id": "room_id", "label": "Room ID", "default": "living" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "product_handle", "label": "Or product handle", "info": "Used when no product is picked, e.g. shell-armchair-wood-legs." },
+        { "type": "range", "id": "x", "label": "Position X", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "y", "label": "Position Y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60 }
+      ]
+    },
+    {
+      "type": "doorway",
+      "name": "Doorway",
+      "settings": [
+        { "type": "text", "id": "room_id", "label": "In room (ID)", "default": "living" },
+        { "type": "text", "id": "to_room", "label": "Leads to room (ID)", "default": "dining" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Empty uses the other room's name." },
+        { "type": "range", "id": "x", "label": "Position X", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "y", "label": "Position Y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 45 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Virtual showroom",
+      "blocks": [
+        { "type": "room", "settings": { "room_id": "living", "focus_x": 62 } },
+        { "type": "room", "settings": { "room_id": "lounge", "focus_x": 50 } },
+        { "type": "room", "settings": { "room_id": "dining", "focus_x": 52 } },
+        { "type": "room", "settings": { "room_id": "office", "focus_x": 55 } },
+        { "type": "doorway", "settings": { "room_id": "living", "to_room": "lounge", "x": 13, "y": 45 } },
+        { "type": "doorway", "settings": { "room_id": "living", "to_room": "dining", "x": 48, "y": 42 } },
+        { "type": "doorway", "settings": { "room_id": "lounge", "to_room": "living", "x": 70, "y": 40 } },
+        { "type": "doorway", "settings": { "room_id": "dining", "to_room": "living", "x": 13, "y": 45 } },
+        { "type": "doorway", "settings": { "room_id": "dining", "to_room": "office", "x": 87, "y": 62 } },
+        { "type": "doorway", "settings": { "room_id": "office", "to_room": "dining", "x": 13, "y": 52 } },
+        { "type": "doorway", "settings": { "room_id": "office", "to_room": "lounge", "x": 86, "y": 30 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

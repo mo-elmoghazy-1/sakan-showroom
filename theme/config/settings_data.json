@@ -1,0 +1,18 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_copper": "#B8753D",
+      "color_charcoal": "#252525",
+      "color_ivory": "#F1EAE0",
+      "color_wood": "#98775A",
+      "color_white": "#FFFFFF",
+      "color_mute": "#6B655E",
+      "page_width": 1520,
+      "radius": 2,
+      "header_transparent_home": true,
+      "animations": true,
+      "social_instagram": "https://www.instagram.com/wood.decor.eg/"
+    }
+  }
+}

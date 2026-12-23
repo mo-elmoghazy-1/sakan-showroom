@@ -1,0 +1,66 @@
+<section class="section rooms" data-section-id="{{ section.id }}">
+  <div class="page-w">
+    <header class="sec-head reveal">
+      <p class="eyebrow"><span class="num">03</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.rooms.eyebrow' %}</p>
+      <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.rooms.heading' %}</h2>
+    </header>
+    <div class="rooms__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign r = block.settings.room
+          assign title_key = 'rooms.' | append: r | append: '.name'
+          assign text_key = 'rooms.' | append: r | append: '.line'
+          assign fallback = 'showroom-' | append: r | append: '.webp'
+          assign link = block.settings.link
+          if link == blank
+            assign link = '/pages/showroom?room=' | append: r
+          endif
+        -%}
+        <a class="room-card reveal room-card--{{ forloop.index }}" href="{{ link }}" {{ block.shopify_attributes }}>
+          <span class="room-card__media">{% render 'image', image: block.settings.image, fallback: fallback, fallback_small: true, alt: '', sizes: '(min-width: 990px) 50vw, 100vw' %}</span>
+          <span class="room-card__meta">
+            <span class="room-card__no">{{ forloop.index | prepend: '0' }}</span>
+            <span class="room-card__title">{% render 'text', value: block.settings.title, key: title_key %}</span>
+            <span class="room-card__line">{% render 'text', value: block.settings.text, key: text_key %}</span>
+            <span class="room-card__go">{{ 'sections.rooms.enter' | t }}{% render 'icon', icon: 'arrow' %}</span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by room",
+  "class": "section-rooms",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "text", "id": "heading", "label": "Heading" }
+  ],
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room",
+      "settings": [
+        { "type": "select", "id": "room", "label": "Room", "default": "living", "options": [
+          { "value": "living", "label": "Living room" }, { "value": "dining", "label": "Dining room" },
+          { "value": "office", "label": "Office" }, { "value": "lounge", "label": "Lounge" } ] },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Short line" },
+        { "type": "url", "id": "link", "label": "Link", "info": "A collection, or leave empty to open this room in the showroom." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Shop by room", "blocks": [
+      { "type": "room", "settings": { "room": "living" } },
+      { "type": "room", "settings": { "room": "dining" } },
+      { "type": "room", "settings": { "room": "office" } },
+      { "type": "room", "settings": { "room": "lounge" } }
+    ] }
+  ]
+}
+{% endschema %}

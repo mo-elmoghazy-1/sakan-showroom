@@ -1,0 +1,7 @@
+<article class="page-w section page-body">
+  <header class="sec-head"><h1 class="h-display">{{ page.title | escape }}</h1></header>
+  <div class="rte rte--wide">{{ page.content }}</div>
+</article>
+{% schema %}
+{ "name": "Page content", "class": "section-main-page", "settings": [] }
+{% endschema %}

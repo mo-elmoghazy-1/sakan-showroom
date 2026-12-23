@@ -1,0 +1,21 @@
+<section class="page-w section blog">
+  <header class="sec-head"><h1 class="h-display">{{ blog.title | escape }}</h1></header>
+  {%- paginate blog.articles by 9 -%}
+    <div class="blog__grid">
+      {%- for article in blog.articles -%}
+        <a class="post reveal" href="{{ article.url }}">
+          <span class="post__media">{%- if article.image -%}{{ article.image | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 990px) 33vw, 90vw', alt: article.image.alt | default: article.title, loading: 'lazy' }}{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}</span>
+          <span class="eyebrow">{{ article.published_at | time_tag: format: 'date' }}</span>
+          <span class="post__title">{{ article.title | escape }}</span>
+          <span class="muted">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</span>
+        </a>
+      {%- else -%}
+        <p class="muted">{{ 'blog.empty' | t }}</p>
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Blog posts", "class": "section-main-blog", "settings": [] }
+{% endschema %}

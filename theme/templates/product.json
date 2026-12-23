@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "showroom_link": "/pages/showroom"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

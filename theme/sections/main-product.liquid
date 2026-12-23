@@ -1,0 +1,211 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign color_names = 'color,colour,اللون,لون,الالوان,الألوان' | split: ','
+  assign form_id = 'ProductForm-' | append: section.id
+  assign mf = product.metafields.custom
+-%}
+<section class="pdp page-w" data-product-section data-section="{{ section.id }}" data-url="{{ product.url }}">
+  <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+    {%- if collection -%}<span aria-hidden="true">/</span><a href="{{ collection.url }}">{{ collection.title | escape }}</a>{%- endif -%}
+    <span aria-hidden="true">/</span><span aria-current="page">{{ product.title | escape }}</span>
+  </nav>
+
+  <div class="pdp__grid">
+    {%- comment -%} Gallery {%- endcomment -%}
+    <div class="pdp__gallery" data-gallery>
+      <div class="gallery__main" data-gallery-track tabindex="0" aria-label="{{ 'products.gallery' | t }}">
+        {%- for media in product.media -%}
+          <figure class="gallery__slide" data-media-id="{{ media.id }}" id="Media-{{ section.id }}-{{ media.id }}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}
+                <button type="button" class="gallery__zoom" data-zoom="{{ media.preview_image | image_url: width: 2400 }}" aria-label="{{ 'products.zoom' | t }}">
+                  {%- if forloop.first -%}
+                    {{ media | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 990px) 55vw, 100vw', alt: media.alt | default: product.title, loading: 'eager', fetchpriority: 'high' }}
+                  {%- else -%}
+                    {{ media | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 990px) 55vw, 100vw', alt: media.alt | default: product.title, loading: 'lazy' }}
+                  {%- endif -%}
+                  <span class="gallery__zoom-ic" aria-hidden="true">{% render 'icon', icon: 'zoom' %}</span>
+                </button>
+              {%- when 'video' -%}
+                {{ media | video_tag: controls: true, playsinline: true, preload: 'metadata', image_size: '1600x' }}
+              {%- when 'external_video' -%}
+                <div class="gallery__embed">{{ media | external_video_tag: loading: 'lazy' }}</div>
+              {%- when 'model' -%}
+                <div class="gallery__embed">{{ media | model_viewer_tag: reveal: 'interaction', toggleable: true }}</div>
+              {%- else -%}
+                {{ media | media_tag }}
+            {%- endcase -%}
+          </figure>
+        {%- else -%}
+          <figure class="gallery__slide">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</figure>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="gallery__thumbs" role="list" aria-label="{{ 'products.thumbnails' | t }}">
+          {%- for media in product.media -%}
+            <button type="button" role="listitem" class="gallery__thumb{% if forloop.first %} is-on{% endif %}" data-thumb="{{ media.id }}" aria-label="{{ 'products.show_image' | t: n: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+              {{ media.preview_image | image_url: width: 200 | image_tag: widths: '120, 200', sizes: '90px', alt: '', loading: 'lazy' }}
+              {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}<span class="gallery__play" aria-hidden="true"></span>{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+        <div class="gallery__dots" aria-hidden="true">
+          {%- for media in product.media -%}<span class="gallery__dot{% if forloop.first %} is-on{% endif %}"></span>{%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Information {%- endcomment -%}
+    <div class="pdp__info">
+      <div class="pdp__sticky">
+        {%- if product.type != blank -%}<p class="eyebrow">{{ product.type | escape }}</p>{%- endif -%}
+        <h1 class="pdp__title">{{ product.title | escape }}</h1>
+        <div class="pdp__price" data-pdp-price>{% render 'price', product: product, variant: current_variant %}</div>
+        {%- if section.settings.show_tax_note and cart.taxes_included == false -%}
+          <p class="pdp__note">{{ 'products.tax_note' | t }}</p>
+        {%- endif -%}
+
+        {%- form 'product', product, id: form_id, class: 'pdp__form', novalidate: 'novalidate', data-product-form: '', data-ajax-add: '' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-input>
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              {%- assign oname = option.name | downcase | strip -%}
+              <fieldset class="opt" data-option-index="{{ forloop.index0 }}">
+                <legend class="opt__legend">{{ option.name | escape }}: <span data-option-value>{{ option.selected_value | escape }}</span></legend>
+                <div class="opt__values{% if color_names contains oname %} opt__values--swatch{% endif %}">
+                  {%- for value in option.values -%}
+                    {%- assign input_id = section.id | append: '-' | append: forloop.parentloop.index0 | append: '-' | append: forloop.index0 -%}
+                    <input type="radio" class="visually-hidden" id="Opt-{{ input_id }}" name="option-{{ forloop.parentloop.index0 }}-{{ section.id }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %} data-option-input>
+                    {%- if color_names contains oname -%}
+                      <label for="Opt-{{ input_id }}" class="opt__swatch" style="--sw: {% render 'swatch', value: value %}" title="{{ value | escape }}"><span class="visually-hidden">{{ value | escape }}</span></label>
+                    {%- else -%}
+                      <label for="Opt-{{ input_id }}" class="opt__pill">{{ value | escape }}</label>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <div class="pdp__buy">
+            <div class="qty" data-qty>
+              <button type="button" class="qty__btn" data-qty-minus aria-label="{{ 'products.qty_minus' | t }}">{% render 'icon', icon: 'minus' %}</button>
+              <label for="Qty-{{ section.id }}" class="visually-hidden">{{ 'products.quantity' | t }}</label>
+              <input id="Qty-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric" class="qty__input">
+              <button type="button" class="qty__btn" data-qty-plus aria-label="{{ 'products.qty_plus' | t }}">{% render 'icon', icon: 'plus' %}</button>
+            </div>
+            <button type="submit" name="add" class="btn btn--dark btn--grow" data-add-btn{% unless current_variant.available %} disabled{% endunless %}>
+              <span data-add-label>{%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
+            </button>
+          </div>
+          {%- if section.settings.show_dynamic_checkout -%}
+            <div class="pdp__dynamic">{{ form | payment_button }}</div>
+          {%- endif -%}
+          <p class="form-msg form-msg--error" data-form-error role="alert" hidden></p>
+        {%- endform -%}
+
+        <p class="pdp__stock" data-stock>
+          {%- if current_variant.available -%}
+            <span class="dot dot--ok" aria-hidden="true"></span>{{ 'products.in_stock' | t }}
+          {%- else -%}
+            <span class="dot" aria-hidden="true"></span>{{ 'products.sold_out' | t }}
+          {%- endif -%}
+        </p>
+
+        {%- if product.description != blank -%}
+          <div class="pdp__lead rte">{{ product.description | strip_html | truncatewords: 40 }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.showroom_link != blank -%}
+          <a class="pdp__showroom" href="{{ section.settings.showroom_link }}?product={{ product.handle }}">
+            {% render 'icon', icon: 'door' %}<span>{{ 'products.see_in_room' | t }}</span>{% render 'icon', icon: 'arrow' %}
+          </a>
+        {%- endif -%}
+
+        <div class="pdp__acc">
+          {%- if product.description != blank -%}
+            <details class="acc" open>
+              <summary>{{ 'products.details' | t }}{% render 'icon', icon: 'plus' %}</summary>
+              <div class="acc__body rte">{{ product.description }}</div>
+            </details>
+          {%- endif -%}
+          {%- if mf.materials != blank or mf.finish != blank -%}
+            <details class="acc">
+              <summary>{{ 'products.materials' | t }}{% render 'icon', icon: 'plus' %}</summary>
+              <div class="acc__body rte">
+                {%- if mf.materials != blank -%}<p>{{ mf.materials | metafield_tag }}</p>{%- endif -%}
+                {%- if mf.finish != blank -%}<p><strong>{{ 'products.finish' | t }}:</strong> {{ mf.finish | metafield_tag }}</p>{%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
+          {%- if mf.dimensions != blank -%}
+            <details class="acc">
+              <summary>{{ 'products.dimensions' | t }}{% render 'icon', icon: 'plus' %}</summary>
+              <div class="acc__body rte"><p>{{ mf.dimensions | metafield_tag }}</p></div>
+            </details>
+          {%- endif -%}
+          {%- if mf.care_instructions != blank or mf.assembly != blank -%}
+            <details class="acc">
+              <summary>{{ 'products.care' | t }}{% render 'icon', icon: 'plus' %}</summary>
+              <div class="acc__body rte">
+                {%- if mf.care_instructions != blank -%}<p>{{ mf.care_instructions | metafield_tag }}</p>{%- endif -%}
+                {%- if mf.assembly != blank -%}<p><strong>{{ 'products.assembly' | t }}:</strong> {{ mf.assembly | metafield_tag }}</p>{%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
+          {%- if shop.shipping_policy.body != blank or shop.refund_policy.body != blank -%}
+            <details class="acc">
+              <summary>{{ 'products.shipping_returns' | t }}{% render 'icon', icon: 'plus' %}</summary>
+              <div class="acc__body rte">
+                {%- if shop.shipping_policy.body != blank -%}<p>{{ shop.shipping_policy.body | strip_html | truncatewords: 40 }} <a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title }}</a></p>{%- endif -%}
+                {%- if shop.refund_policy.body != blank -%}<p>{{ shop.refund_policy.body | strip_html | truncatewords: 40 }} <a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title }}</a></p>{%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Sticky purchase bar on phones {%- endcomment -%}
+  <div class="buybar" data-buybar aria-hidden="true">
+    <div class="buybar__info">
+      <span class="buybar__title">{{ product.title | escape }}</span>
+      <span class="buybar__price" data-buybar-price>{{ current_variant.price | money }}</span>
+    </div>
+    <button type="submit" form="{{ form_id }}" class="btn btn--dark" data-add-btn tabindex="-1"{% unless current_variant.available %} disabled{% endunless %}>{{ 'products.add_to_cart' | t }}</button>
+  </div>
+
+  <dialog class="zoom" data-zoom-dialog aria-label="{{ 'products.zoom' | t }}">
+    <button type="button" class="icon-btn icon-btn--light zoom__close" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    <div class="zoom__stage" data-zoom-stage><img alt="" width="2000" height="2000" data-zoom-img></div>
+  </dialog>
+
+  <script type="application/json" data-product-json>
+    {
+      "variants": [{%- for v in product.variants -%}{
+        "id": {{ v.id }}, "available": {{ v.available }}, "options": {{ v.options | json }},
+        "price": {{ v.price | money | json }}, "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},
+        "media": {% if v.featured_media %}{{ v.featured_media.id }}{% else %}null{% endif %}
+      }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+    }
+  </script>
+</section>
+
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
+    { "type": "checkbox", "id": "show_tax_note", "label": "Show tax note", "default": false },
+    { "type": "url", "id": "showroom_link", "label": "\"See it in a room\" link", "info": "Your showroom page. The product opens in its room when it has a hotspot." },
+    { "type": "paragraph", "content": "Materials, dimensions, finish, care and assembly come from product metafields: custom.materials, custom.dimensions, custom.finish, custom.care_instructions, custom.assembly. A tab only shows when its metafield is filled in." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{%- comment -%} Renders a product or variant price from Shopify data. Never hardcoded. {%- endcomment -%}
+{%- liquid
+  if variant
+    assign p_price = variant.price
+    assign p_compare = variant.compare_at_price
+    assign p_available = variant.available
+    assign p_varies = false
+  else
+    assign p_price = product.price
+    assign p_compare = product.compare_at_price
+    assign p_available = product.available
+    assign p_varies = product.price_varies
+  endif
+  assign p_now = p_price | money
+  if p_varies
+    assign p_now = 'products.from_price' | t: price: p_now
+  endif
+-%}
+<div class="price{% if p_compare > p_price %} price--sale{% endif %}{% unless p_available %} price--soldout{% endunless %}" data-price>
+  {%- if p_compare > p_price -%}
+    <span class="visually-hidden">{{ 'products.sale_price' | t }}</span>
+    <span class="price__now">{{ p_now }}</span>
+    <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
+    <s class="price__was">{{ p_compare | money }}</s>
+  {%- else -%}
+    <span class="price__now">{{ p_now }}</span>
+  {%- endif -%}
+  {%- unless p_available -%}<span class="price__badge">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+</div>

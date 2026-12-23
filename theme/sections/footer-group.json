@@ -1,0 +1,18 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "newsletter": { "type": "newsletter" },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-shop": { "type": "menu", "settings": { "menu": "main-menu", "title": "" } },
+        "menu-info": { "type": "menu", "settings": { "menu": "footer", "title": "" } },
+        "contact": { "type": "contact", "settings": { "title": "" } }
+      },
+      "block_order": ["menu-shop", "menu-info", "contact"],
+      "settings": { "show_payment": true }
+    }
+  },
+  "order": ["newsletter", "footer"]
+}

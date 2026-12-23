@@ -1,0 +1,26 @@
+<section class="section section--tight recs" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="page-w">
+      <header class="sec-head sec-head--split">
+        <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'products.related' %}</h2>
+      </header>
+      <div class="product-grid product-grid--4">
+        {%- for product in recommendations.products -%}
+          {% render 'product-card', product: product, show_quick_add: true %}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "class": "section-recs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "paragraph", "content": "Chosen automatically by Shopify. Fine-tune with the Search & Discovery app." }
+  ]
+}
+{% endschema %}

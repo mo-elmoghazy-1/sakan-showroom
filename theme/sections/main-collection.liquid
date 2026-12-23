@@ -1,0 +1,47 @@
+{%- liquid
+  assign sort_current = collection.sort_by | default: collection.default_sort_by
+-%}
+<div data-results-section="{{ section.id }}">
+  <header class="col-hero{% if section.settings.show_banner and collection.image %} col-hero--image{% endif %}">
+    {%- if section.settings.show_banner and collection.image -%}
+      <div class="col-hero__media">{{ collection.image | image_url: width: 2400 | image_tag: widths: '800, 1200, 1600, 2400', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}</div>
+    {%- endif -%}
+    <div class="page-w col-hero__inner">
+      <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span aria-hidden="true">/</span><a href="{{ routes.collections_url }}">{{ 'collections.all' | t }}</a></nav>
+      <h1 class="h-display">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}<div class="col-hero__text rte">{{ collection.description }}</div>{%- endif -%}
+    </div>
+  </header>
+
+  <section class="page-w col-body">
+    {%- paginate collection.products by section.settings.per_page -%}
+      {% render 'facets', results: collection, url: collection.url, sort_options: collection.sort_options, sort_by: sort_current, count: collection.products_count %}
+      <div class="product-grid product-grid--{{ section.settings.columns }}" data-results-grid>
+        {%- for product in collection.products -%}
+          {%- if forloop.index < 5 -%}{%- assign prio = true -%}{%- else -%}{%- assign prio = false -%}{%- endif -%}
+          {% render 'product-card', product: product, show_quick_add: section.settings.quick_add, priority: prio %}
+        {%- else -%}
+          <div class="empty">
+            <p>{{ 'collections.empty' | t }}</p>
+            <a class="btn btn--line" href="{{ collection.url }}" data-facet-link>{{ 'collections.clear' | t }}</a>
+          </div>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "checkbox", "id": "show_banner", "label": "Show collection image", "default": true },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "4", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "checkbox", "id": "quick_add", "label": "Show quick add", "default": true },
+    { "type": "paragraph", "content": "Filters come from the Shopify Search & Discovery app (price, product type, availability, colour and more)." }
+  ]
+}
+{% endschema %}

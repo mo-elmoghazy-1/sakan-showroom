@@ -1,83 +1,164 @@
-# SAKAN — Interactive furniture showroom (concept build)
+# WOOD DECOR · ثيم Shopify ومعاينة التصميم
 
-> **Dec 22 update — photo showroom (no 3D).** The visitor site no longer uses real-time 3D. Each room is a real
-> photograph with product hotspots (`src/data/seed/showroom.ts`, edit in Admin > Showroom), animated with a slow
-> camera drift, a push-through transition between rooms and a zoom onto the piece that is opened, with an exact return.
-> The previous three.js apartment is kept in `extras/3d/` (not part of the build).
->
-> **Sample photos:** all images in `public/photos/` are freely licensed Unsplash photos (Unsplash License), used only
-> until the showroom's own photos arrive. Room sources: lounge wWdPUbK1Qd0, living yxO8YG082v8, dining ycfQwGfN5h4,
-> bedroom u-RIsXlI8Q8, office N-nT0x1N3qo (unsplash.com/photos/<id>). Product images are crops of those room photos.
->
-> **Size/speed (gzip, headless Chrome; phone = 4 Mbps, 100 ms, 4x slower CPU):** single-file page 1.83 MB → 0.48 MB
-> (gzip 389 KB → 160 KB); showroom ready 6.2 s → 0.2 s on desktop and 10.7 s → 0.7 s on the phone profile;
-> JavaScript work 11.5 s → 0.25 s; memory 32 MB → 10 MB.
+**المعاينة (نسخة ستاتيك):** https://mo-elmoghazy-1.github.io/sakan-showroom/docs/
 
-An interactive, cinematic apartment where visitors walk room to room, tap a sofa or a table,
-get close to it, see its real price, colours and materials, and add it to **My Collection** —
-plus a full catalogue, checkout, order tracking and an admin dashboard with a showroom editor.
+المعاينة دي بتعرض التصميم بس، بالمنتجات الحقيقية وأسعار عيّنة. السلة والبحث والفلاتر شغالين جوه المتصفح، لكن الطلب والدفع الحقيقيين بيشتغلوا على متجر Shopify بس.
 
-`SAKAN · سَكَن` is a placeholder brand. Change it in **Admin › Settings**.
-All products, prices and pictures are **sample data** (marked "Sample product" on the site).
+**الثيم الحقيقي:** في فولدر `theme/`. بيترفع على Shopify بالملف `wood-decor-theme.zip`، ومش بيشتغل من GitHub Pages.
 
-## Rendering strategy (hybrid)
-| Mode | When | What |
+**نسخة SAKAN القديمة:** محفوظة كاملة في فرع `sakan` في نفس الريبو.
+
+| الفولدر أو الملف | المحتوى |
+|---|---|
+| `theme/` | ثيم Shopify Online Store 2.0 |
+| `wood-decor-theme.zip` | نفس الثيم مضغوط، جاهز للرفع على Shopify |
+| `docs/` | المعاينة الستاتيك اللي بتظهر على GitHub Pages |
+| `tools/` | أدوات المعاينة المحلية والاختبارات |
+| `TEST-REPORT.md` | تقرير الاختبار |
+| `screenshots/` | صور من المعاينة |
+
+---
+
+## ثيم WOOD DECOR لـ Shopify (Online Store 2.0)
+
+ثيم Shopify كامل لـ WOOD DECOR، مبني من فكرة موقع SAKAN: معرض افتراضي بصور حقيقية للغرف، وكتالوج، وصفحة منتج، وسلة، وبحث. كل ده شغال على بيانات Shopify نفسها، مش بيانات تجريبية.
+
+- **الثيم:** فولدر `theme/`، ونفس الملفات مضغوطة في `wood-decor-theme.zip` جاهزة للرفع على Shopify.
+- **تقرير الاختبار:** `TEST-REPORT.md`.
+- **صور من المعاينة:** فولدر `screenshots/`. الأسعار فيها أسعار عيّنة للمعاينة بس.
+
+---
+
+## 1. تركيب الثيم على المتجر (من غير ما يتنشر)
+
+1. من لوحة Shopify افتح **Online Store › Themes**.
+2. في جزء **Theme library** اختار **Add theme › Upload zip file**، وارفع `wood-decor-theme.zip`.
+3. الثيم هيتضاف للمكتبة **من غير ما يتنشر**، والمتجر الحالي يفضل زي ما هو.
+4. اضغط **Customize** عشان تفتحه في محرر الثيم وتجربه. ولما الشكل يعجبكم، اضغطوا **Publish**.
+
+> الرفع نفسه مش بيغير حاجة في المتجر المنشور. النشر خطوة منفصلة بتعملها أنت أو صاحب المتجر.
+
+## 2. التشغيل المحلي (للمطور)
+
+محتاج [Shopify CLI](https://shopify.dev/docs/api/shopify-cli)، وحساب عليه صلاحية على المتجر أو على متجر تطوير.
+
+```bash
+cd theme
+shopify theme dev --store <اسم-المتجر>.myshopify.com   # معاينة محلية متوصلة ببيانات المتجر
+shopify theme check                                    # فحص الكود
+shopify theme push --unpublished                       # رفع كنسخة مش منشورة
+```
+
+## 3. إضافة المنتجات
+
+- كل الأسعار والمخزون والخيارات بتيجي من Shopify. مفيش ولا سعر مكتوب جوه الثيم.
+- عندنا ملف جاهز فيه الـ 22 منتج كـ Draft، وهو `furniture-shopify/shopify-products-draft.csv`. الأسعار والكميات فيه فاضية، فلازم تتملي قبل الاستيراد من **Products › Import**.
+- اسم خيار اللون في المنتجات «اللون». الثيم بيتعرّف عليه وبيعرضه كدواير ألوان، وبيتعرّف كمان على Color وColour.
+- **ألوان الدواير:** لو اللون ليه swatch في Shopify، الثيم بيستخدمه. لو مالوش، بياخد اللون من **Theme settings › Products › Colour swatches**، وهي قائمة فيها كل ألوان المعرض الحالية.
+
+### بيانات إضافية للأثاث (Metafields)
+
+من **Settings › Custom data › Products › Add definition** اعمل التعريفات دي، وكلها من نوع *Multi-line text*:
+
+| الاسم | Namespace and key | بيظهر في |
 |---|---|---|
-| Full 3D (Three.js) | desktops and capable phones | real-time apartment, click-to-walk, camera approach, live colour change |
-| Light mode | weak GPUs, low memory, no WebGL, or the visitor's choice | stills rendered from the same 3D scene (landscape + portrait), same hotspots, cinematic cross-dissolves and zoom-to-product |
+| Materials | `custom.materials` | تبويب «الخامات» في صفحة المنتج ولوحة المعرض |
+| Dimensions | `custom.dimensions` | تبويب «المقاسات» ولوحة المعرض |
+| Finish | `custom.finish` | تبويب «الخامات» |
+| Care instructions | `custom.care_instructions` | تبويب «العناية والتركيب» |
+| Assembly | `custom.assembly` | تبويب «العناية والتركيب» |
 
-Device tier is detected on load (`src/three/quality.ts`): `high` = shadows + full resolution, `mid` = no shadow maps + capped resolution,
-`low` = light mode. Rooms are built on demand (current room + neighbours first, the rest in idle time); textures are small greyscale maps
-tinted per material; the renderer draws only when something changes and stops when the tab is hidden or the stage is off-screen.
+أي تبويب بيتخفي لوحده لو البيان بتاعه فاضي، عشان مفيش حاجة تظهر من غير ما تكون مكتوبة فعلًا.
 
-## Structure
+## 4. المجموعات (Collections)
+
+- اعمل مجموعة لكل نوع، مثلًا: كراسي، كراسي مكتب، كراسي بار، طقم ترابيزات. حط لكل واحدة صورة ووصف.
+- اعمل مجموعة اسمها «Best sellers» واختارها في قسم **Best sellers** في الرئيسية.
+- **الفلاتر:** نزّل تطبيق **Shopify Search & Discovery**، وشغّل منه فلاتر السعر والتوفر ونوع المنتج واللون. الفلاتر بتغير النتائج فعلًا، مش شكلها بس.
+
+## 5. الصفحة الرئيسية
+
+افتح **Customize**. الأقسام بالترتيب، وكلها بتتعدل وتترتب وتتشال من المحرر:
+
+1. **Cinematic hero:** صورة أو فيديو، وعنوان، ونص، وزرارين.
+2. **Showroom gateway:** بوابة المعرض.
+3. **Shop by room:** الغرف الأربعة، وكل غرفة ليها صورة ولينك لمجموعة أو للغرفة في المعرض.
+4. **Featured collections:** المجموعات المختارة.
+5. **Best sellers:** المنتجات الأكثر مبيعًا.
+6. **Craftsmanship:** الخامات والصنعة.
+7. **Brand story:** قصة البراند.
+8. **Trust and service:** الجودة والشحن وخدمة العملاء والتواصل.
+9. **Instagram:** صور من إنستجرام.
+10. **Newsletter + Footer:** في الهيدر والفوتر.
+
+أي نص تسيبه فاضي بيظهر مكانه النص الجاهز بالعربي والإنجليزي حسب لغة الزائر. أول ما تكتب نص، اللي كتبته هو اللي بيظهر.
+
+**بيانات التواصل:** من **Theme settings › Contact** حط التليفون وواتساب والإيميل والعنوان والمواعيد. أي خانة فاضية مش بتظهر خالص. محطّتش أي رقم أو عنوان من عندي.
+
+**اللوجو:** من قسم **Header**، فيه خانة للوجو على الخلفية الفاتحة وخانة على الخلفية الغامقة (فوق الصورة). لحد ما يترفع لوجو، بيظهر اسم المتجر مكتوب.
+
+## 6. المعرض الافتراضي: الغرف والنقط
+
+1. من **Online Store › Pages** اعمل صفحة اسمها مثلًا «المعرض» (الرابط `showroom`)، واختار لها القالب **page.showroom**.
+2. افتحها في المحرر. القسم **Virtual showroom** فيه 3 أنواع blocks:
+   - **Room:** غرفة. ليها ID قصير زي `living` أو `dining`، وصورة عرضية عرضها 2000px على الأقل، واسم، وسطر وصف، ومجموعة لزرار «تسوّق هذه الغرفة».
+   - **Hotspot:** نقطة منتج على الصورة. بتكتب فيها ID الغرفة، وتختار المنتج، والموضع X من الشمال وY من فوق كنسبة من الصورة.
+   - **Doorway:** باب لغرفة تانية. بتكتب فيه ID الغرفة اللي هو فيها وID الغرفة اللي بيودّي لها والموضع.
+3. **علشان تعرف الموضع:** جوه المحرر، اضغط على أي مكان في الصورة، وهيظهر لك X وY للنقطة دي بالظبط.
+4. القالب جاهز بأربع غرف وعشر نقط وسبع أبواب. النقط مربوطة بالـ handles بتاعة المنتجات الحقيقية، فهتشتغل لوحدها أول ما المنتجات تتستورد بنفس الـ handles.
+5. ممكن تبعت لينك مباشر لغرفة أو لقطعة: `/pages/showroom?room=dining` أو `/pages/showroom?product=shell-armchair-wood-legs`.
+6. **صور الغرف الحالية** عيّنة من Unsplash (ترخيص Unsplash). لازم تتبدل بصور غرف المعرض نفسه، وبعدها النقط تتظبط على أماكن القطع في الصور الجديدة.
+
+من صفحة أي منتج فيه زرار «شاهدها في غرفة مفروشة». بيفتح المعرض على القطعة دي، ولينكه بيتظبط من قسم **Product information**.
+
+## 7. العربي والإنجليزي
+
+- الثيم فيه ملفين لغة: `locales/ar.json` و`locales/en.default.json`. لما اللغة تكون عربي، الصفحة كلها بتتقلب يمين لشمال: الترتيب والقوايم والسلة والمعرض، مش محاذاة النص بس.
+- **تشغيل اللغتين:** من **Settings › Languages** ضيف العربي والإنجليزي وانشرهم، وزرار تغيير اللغة هيظهر لوحده في الهيدر.
+- **ترجمة النصوص اللي بتكتبها في المحرر** (زي عناوين الأقسام): بتتعمل من تطبيق **Translate & Adapt** بتاع Shopify.
+- **النصوص الثابتة** زي «أضف إلى السلة»: بتتعدل من **Themes › … › Edit default theme content**، أو من ملفات `locales`.
+- العملة بتمشي حسب إعدادات المتجر نفسه، يعني الجنيه المصري لو المتجر عليه.
+
+## 8. اللي محتاجينه من صاحب المعرض
+
+- **اللوجو:** نسخة للخلفية الفاتحة ونسخة للغامقة، ويفضل SVG أو PNG شفاف.
+- **صور الغرف:** صور حقيقية لغرف المعرض، عرضية، 2000px أو أكبر، وبعدها نظبط النقط عليها.
+- **صورة أو فيديو للواجهة:** لقسم الـ hero.
+- **الأسعار والكميات:** لكل منتج ولكل لون.
+- **المقاسات والخامات والتشطيب والعناية:** لكل منتج، عشان تتحط في الـ metafields.
+- **سياسات المتجر:** الشحن والاسترجاع والضمان، من **Settings › Policies**. لحد دلوقتي مفيش ولا وعد بمدة توصيل أو شحن مجاني أو ضمان.
+- **بيانات التواصل:** التليفون وواتساب والإيميل والعنوان ومواعيد المعرض.
+- **قصة البراند:** النص الحالي عام ومبني على وصف البراند بس، فممكن يتكتب أحسن من صاحب المعرض.
+- **صور إنستجرام:** صور مختارة لقسم إنستجرام، لأن مفيش ربط تلقائي مضمون من غير تطبيق.
+- **تعديلات على المنتجات:** هل الترابيزات بتتباع طقم بس ولا فردي، وهل رِجل طقم الأرو الفاتح دهبي ولا خشب.
+
+## 9. حاجات محتاجة متجر متوصل عشان تتجرب
+
+اتجرب محليًا كل اللي ينفع يتجرب من غير متجر. اللي محتاج متجر حقيقي:
+
+- صفحة الدفع (Checkout) وزرار Buy it now.
+- الفلاتر الحقيقية من Search & Discovery.
+- ترشيحات «قد يعجبك أيضًا» من Shopify.
+- نموذج النشرة البريدية.
+- حسابات العملاء.
+- تبديل اللغة عن طريق Shopify Markets.
+- الضرائب والخصومات.
+
+الخطوات في `TEST-REPORT.md`.
+
+## 10. بنية الثيم
+
 ```
-src/
-  data/        types.ts · source.ts (DataSource interface) · local.ts (demo backend) · supabase.ts (production backend)
-               seed/catalog.ts (sample products) · seed/showroom.ts (the apartment as data) · seed/site.ts · seed/lite-manifest.json
-  three/       engine.ts (ShowroomEngine: renderer, CameraController, hotspots, picking) · architecture.ts · materials.ts
-               furniture/builders.ts (procedural furniture models) · quality.ts
-  store/       data.ts (catalogue state) · ui.ts (cart, favourites, compare, language, exploration session)
-  ui/components ShowroomViewer · LiteViewer · ProductDetailsPanel · ProductGallery · Chrome (LuxuryHeader, CollectionDrawer, Toast) · bits
-  ui/pages     Home (CinematicHero + scroll story) · Showroom (HUD, RoomNavigator) · Catalog · Shop (PDP, cart, checkout, orders, about, contact)
-               admin/ (Overview, Products + Shopify CSV import, Orders, Customers, Showroom editor, Content, Settings)
-supabase/      migrations (tables + RLS) · functions (create-order, find-orders, update-order)
-scripts/       render-assets.mjs (product images + light-mode stills from the 3D models) · e2e.mjs (functional test) · app-shot.mjs
+theme/
+  layout/theme.liquid          الهيكل العام: RTL/LTR، الخطوط، السلة الجانبية
+  config/                      إعدادات الثيم (الألوان، التواصل، السوشيال، ألوان الدواير)
+  locales/ar.json, en.default.json
+  sections/                    25 قسم (الرئيسية، المعرض، المنتج، المجموعة، السلة، البحث، الصفحات، المدونة، 404)
+  snippets/                    كارت المنتج، السعر، الفلاتر، الصور، الأيقونات، السلة
+  templates/*.json             11 قالب، منهم page.showroom
+  assets/                      theme.css, theme.js, product.js, showroom.js، الخطوط، صور العيّنة
 ```
 
-## Routes (hash routes, because the site runs as static files)
-`#home` `#showroom` `#showroom-<room>` `#collections` `#category-<slug>` `#product-<slug>` `#search` `#favorites` `#cart` `#checkout` `#about` `#contact` `#orders` `#admin` `#admin-<section>`
-
-## Run
-```
-npm install
-npm run dev          # http://localhost:5173
-npm run build        # static site in dist/
-npx vite & npm run renders   # re-render product images and light-mode stills (needs the dev server)
-node scripts/e2e.mjs http://localhost:5173/   # 22 functional checks in headless Chrome
-```
-
-## Demo mode vs production
-Without Supabase keys the site runs in **demo mode**: data lives in the visitor's browser (localStorage + IndexedDB for uploaded
-images). Orders are validated and re-priced the same way the server function does, but nothing leaves the device and the admin sign-in
-(`demo@showroom.local` / `showroom`) is a demo gate, **not security**.
-
-### To go live
-1. Create a Supabase project. Run `supabase/migrations/*.sql`.
-2. Create the owner account in Auth, then `insert into profiles (id, email, role) values ('<auth user id>', '<email>', 'owner');`
-3. Load categories/products (Admin › Products › Import Shopify CSV works against Supabase too) and the three `site_docs`
-   (`showroom`, `content`, `settings` — the seed files in `src/data/seed/` are the starting JSON).
-4. `supabase functions deploy create-order find-orders update-order` and set secrets `SUPABASE_SERVICE_ROLE_KEY`, `SITE_ORIGIN`.
-5. Put `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env`, `npm run build`, host `dist/` (Vercel, Netlify, Cloudflare Pages).
-6. Online payment: choose a gateway (Paymob, Fawry, Kashier or Stripe), add its keys as function secrets and a `create-payment`
-   function. Until then the site offers cash on delivery and bank transfer only and never simulates a payment.
-
-Status: the Supabase layer is written to this contract but has **not** been run against a live project (no credentials were available).
-Test it end-to-end before launch.
-
-## What the client needs to provide
-- Brand name, logo, colours (if different), phone/WhatsApp/email/address, delivery fees and areas, warranty text.
-- Products: the Shopify export (Products › Export › CSV) — names, descriptions, prices, variants, stock and images come in automatically.
-- Photos: white-background shots (catalogue) and in-room shots (lifestyle). For pieces without photos, the 3D model renders are a stand-in.
-- Which of his pieces should stand in the virtual apartment (the editor maps any product to any spot).
-- Payment gateway account if he wants online payment; a Supabase (or similar) account for the live backend; a domain.
+- مفيش أي مكتبة خارجية: لا jQuery، ولا three.js، ولا GSAP.
+- حجم الجافاسكريبت كله حوالي 17KB مضغوط، والـ CSS حوالي 12.5KB.
+- الخطوط محفوظة جوه الثيم نفسه، ومش بتتحمل من Google.
