@@ -397,6 +397,19 @@
     io.observe(el);
   });
 
+  /* ---------- an image that fails to load gets one more try, then hides its broken icon ---------- */
+  const retryImg = (img) => {
+    if (img.dataset.retried) { if (/[?&]r=\d/.test(img.src)) img.classList.add('is-failed'); return; }
+    img.dataset.retried = '1';
+    const url = img.currentSrc || img.src; if (!url) return;
+    setTimeout(() => { img.removeAttribute('srcset'); img.src = url + (url.includes('?') ? '&' : '?') + 'r=' + Date.now(); }, 800);
+  };
+  $$('img').forEach((img) => {
+    img.addEventListener('error', () => retryImg(img));
+    img.addEventListener('load', () => img.classList.remove('is-failed'));
+    if (img.complete && img.naturalWidth === 0 && (img.currentSrc || img.src)) retryImg(img);
+  });
+
   /* ---------- quiet WhatsApp button: after scroll, never over the footer or the product's own ask ---------- */
   const wa = document.querySelector('[data-wa-float]');
   if (wa) {
