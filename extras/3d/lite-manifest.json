@@ -1,0 +1,749 @@
+{
+ "aspect": 1.6,
+ "nodes": {
+  "liv-entry": {
+   "img": "renders/nodes/liv-entry.webp",
+   "dots": [
+    {
+     "p": "rug-liv",
+     "x": 0.4517,
+     "y": 0.754
+    },
+    {
+     "p": "sofa",
+     "x": 0.5038,
+     "y": 0.461
+    },
+    {
+     "p": "chair-r",
+     "x": 0.7239,
+     "y": 0.6808
+    },
+    {
+     "p": "coffee",
+     "x": 0.4539,
+     "y": 0.609
+    },
+    {
+     "p": "lamp",
+     "x": 0.266,
+     "y": 0.3374
+    }
+   ],
+   "links": [
+    {
+     "n": "liv-window",
+     "x": 0.2993,
+     "y": 0.5575
+    }
+   ]
+  },
+  "liv-window": {
+   "img": "renders/nodes/liv-window.webp",
+   "dots": [
+    {
+     "p": "rug-liv",
+     "x": 0.5221,
+     "y": 0.7544
+    },
+    {
+     "p": "sofa",
+     "x": 0.3955,
+     "y": 0.5502
+    },
+    {
+     "p": "chair-l",
+     "x": 0.8608,
+     "y": 0.5477
+    },
+    {
+     "p": "chair-r",
+     "x": 0.5315,
+     "y": 0.4915
+    },
+    {
+     "p": "coffee",
+     "x": 0.5168,
+     "y": 0.6319
+    },
+    {
+     "p": "lamp",
+     "x": 0.7346,
+     "y": 0.4045
+    }
+   ],
+   "links": [
+    {
+     "n": "liv-entry",
+     "x": 0.6483,
+     "y": 0.6108
+    },
+    {
+     "n": "liv-lounge",
+     "x": 0.3535,
+     "y": 0.5921
+    }
+   ]
+  },
+  "liv-lounge": {
+   "img": "renders/nodes/liv-lounge.webp",
+   "dots": [
+    {
+     "p": "rug-liv",
+     "x": 0.4708,
+     "y": 0.7019
+    },
+    {
+     "p": "sofa",
+     "x": 0.5989,
+     "y": 0.4789
+    },
+    {
+     "p": "chair-l",
+     "x": 0.2654,
+     "y": 0.4699
+    },
+    {
+     "p": "chair-r",
+     "x": 0.2104,
+     "y": 0.5909
+    },
+    {
+     "p": "coffee",
+     "x": 0.4772,
+     "y": 0.5835
+    },
+    {
+     "p": "lamp",
+     "x": 0.5401,
+     "y": 0.3597
+    },
+    {
+     "p": "media",
+     "x": 0.3515,
+     "y": 0.4391
+    }
+   ],
+   "links": [
+    {
+     "n": "liv-window",
+     "x": 0.6302,
+     "y": 0.556
+    }
+   ]
+  },
+  "din-entry": {
+   "img": "renders/nodes/din-entry.webp",
+   "dots": [
+    {
+     "p": "table",
+     "x": 0.5,
+     "y": 0.4411
+    },
+    {
+     "p": "ch1",
+     "x": 0.3109,
+     "y": 0.5952
+    },
+    {
+     "p": "ch2",
+     "x": 0.5,
+     "y": 0.5952
+    },
+    {
+     "p": "ch3",
+     "x": 0.6891,
+     "y": 0.5952
+    },
+    {
+     "p": "ch4",
+     "x": 0.3871,
+     "y": 0.4802
+    },
+    {
+     "p": "ch5",
+     "x": 0.5,
+     "y": 0.4802
+    },
+    {
+     "p": "ch6",
+     "x": 0.6129,
+     "y": 0.4802
+    }
+   ],
+   "links": [
+    {
+     "n": "din-window",
+     "x": 0.709,
+     "y": 0.569
+    }
+   ]
+  },
+  "din-window": {
+   "img": "renders/nodes/din-window.webp",
+   "dots": [
+    {
+     "p": "table",
+     "x": 0.4642,
+     "y": 0.5165
+    },
+    {
+     "p": "ch1",
+     "x": 0.4725,
+     "y": 0.5447
+    },
+    {
+     "p": "ch2",
+     "x": 0.3765,
+     "y": 0.5651
+    },
+    {
+     "p": "ch3",
+     "x": 0.2531,
+     "y": 0.5913
+    },
+    {
+     "p": "ch4",
+     "x": 0.6983,
+     "y": 0.6135
+    },
+    {
+     "p": "ch5",
+     "x": 0.5967,
+     "y": 0.657
+    },
+    {
+     "p": "ch6",
+     "x": 0.448,
+     "y": 0.7207
+    },
+    {
+     "p": "pendant",
+     "x": 0.4624,
+     "y": 0.0789
+    }
+   ],
+   "links": [
+    {
+     "n": "liv-lounge",
+     "x": 0.7299,
+     "y": 0.4595
+    },
+    {
+     "n": "din-entry",
+     "x": 0.2404,
+     "y": 0.6465
+    }
+   ]
+  },
+  "hall-living": {
+   "img": "renders/nodes/hall-living.webp",
+   "dots": [
+    {
+     "p": "console",
+     "x": 0.4207,
+     "y": 0.5176
+    },
+    {
+     "p": "mirror",
+     "x": 0.4107,
+     "y": 0.4746
+    }
+   ],
+   "links": [
+    {
+     "n": "hall-mid",
+     "x": 0.5,
+     "y": 0.8912
+    }
+   ]
+  },
+  "hall-mid": {
+   "img": "renders/nodes/hall-mid.webp",
+   "dots": [
+    {
+     "p": "console",
+     "x": 0.3677,
+     "y": 0.5257
+    },
+    {
+     "p": "mirror",
+     "x": 0.3513,
+     "y": 0.4563
+    }
+   ],
+   "links": [
+    {
+     "n": "hall-entrance",
+     "x": 0.6105,
+     "y": 0.8236
+    },
+    {
+     "n": "off-entry",
+     "x": 0.9399,
+     "y": 0.6011
+    }
+   ]
+  },
+  "hall-entrance": {
+   "img": "renders/nodes/hall-entrance.webp",
+   "dots": [
+    {
+     "p": "console",
+     "x": 0.5112,
+     "y": 0.4931
+    },
+    {
+     "p": "mirror",
+     "x": 0.4878,
+     "y": 0.3379
+    }
+   ],
+   "links": []
+  },
+  "bed-entry": {
+   "img": "renders/nodes/bed-entry.webp",
+   "dots": [
+    {
+     "p": "bed",
+     "x": 0.4924,
+     "y": 0.3668
+    },
+    {
+     "p": "ns-1",
+     "x": 0.8001,
+     "y": 0.4477
+    },
+    {
+     "p": "ns-2",
+     "x": 0.4117,
+     "y": 0.3895
+    },
+    {
+     "p": "bench",
+     "x": 0.2496,
+     "y": 0.7254
+    }
+   ],
+   "links": []
+  },
+  "bed-corner": {
+   "img": "renders/nodes/bed-corner.webp",
+   "dots": [
+    {
+     "p": "bed",
+     "x": 0.4184,
+     "y": 0.4231
+    },
+    {
+     "p": "ns-1",
+     "x": 0.499,
+     "y": 0.4467
+    },
+    {
+     "p": "ns-2",
+     "x": 0.2471,
+     "y": 0.4656
+    },
+    {
+     "p": "bench",
+     "x": 0.5036,
+     "y": 0.5906
+    }
+   ],
+   "links": [
+    {
+     "n": "bed-entry",
+     "x": 0.8182,
+     "y": 0.6905
+    }
+   ]
+  },
+  "off-entry": {
+   "img": "renders/nodes/off-entry.webp",
+   "dots": [
+    {
+     "p": "desk",
+     "x": 0.4801,
+     "y": 0.3544
+    },
+    {
+     "p": "task",
+     "x": 0.4711,
+     "y": 0.3804
+    }
+   ],
+   "links": [
+    {
+     "n": "off-window",
+     "x": 0.0997,
+     "y": 0.6221
+    }
+   ]
+  },
+  "off-window": {
+   "img": "renders/nodes/off-window.webp",
+   "dots": [
+    {
+     "p": "desk",
+     "x": 0.4454,
+     "y": 0.4708
+    },
+    {
+     "p": "task",
+     "x": 0.2595,
+     "y": 0.5562
+    },
+    {
+     "p": "siena",
+     "x": 0.4021,
+     "y": 0.4648
+    }
+   ],
+   "links": [
+    {
+     "n": "off-entry",
+     "x": 0.874,
+     "y": 0.7217
+    }
+   ]
+  }
+ },
+ "portraitAspect": 0.5625,
+ "portrait": {
+  "liv-entry": {
+   "img": "renders/nodes/liv-entry-p.webp",
+   "dots": [
+    {
+     "p": "rug-liv",
+     "x": 0.4006,
+     "y": 0.6837
+    },
+    {
+     "p": "sofa",
+     "x": 0.5078,
+     "y": 0.4718
+    },
+    {
+     "p": "chair-r",
+     "x": 0.9605,
+     "y": 0.6307
+    },
+    {
+     "p": "coffee",
+     "x": 0.4051,
+     "y": 0.5788
+    }
+   ],
+   "links": [
+    {
+     "n": "liv-window",
+     "x": 0.0872,
+     "y": 0.5416
+    }
+   ]
+  },
+  "liv-window": {
+   "img": "renders/nodes/liv-window-p.webp",
+   "dots": [
+    {
+     "p": "rug-liv",
+     "x": 0.5454,
+     "y": 0.684
+    },
+    {
+     "p": "sofa",
+     "x": 0.285,
+     "y": 0.5363
+    },
+    {
+     "p": "chair-r",
+     "x": 0.5648,
+     "y": 0.4939
+    },
+    {
+     "p": "coffee",
+     "x": 0.5346,
+     "y": 0.5954
+    }
+   ],
+   "links": [
+    {
+     "n": "liv-entry",
+     "x": 0.8051,
+     "y": 0.5801
+    },
+    {
+     "n": "liv-lounge",
+     "x": 0.1986,
+     "y": 0.5666
+    }
+   ]
+  },
+  "liv-lounge": {
+   "img": "renders/nodes/liv-lounge-p.webp",
+   "dots": [
+    {
+     "p": "rug-liv",
+     "x": 0.4399,
+     "y": 0.646
+    },
+    {
+     "p": "sofa",
+     "x": 0.7035,
+     "y": 0.4847
+    },
+    {
+     "p": "coffee",
+     "x": 0.4531,
+     "y": 0.5604
+    },
+    {
+     "p": "lamp",
+     "x": 0.5825,
+     "y": 0.3986
+    },
+    {
+     "p": "media",
+     "x": 0.1947,
+     "y": 0.456
+    }
+   ],
+   "links": [
+    {
+     "n": "liv-window",
+     "x": 0.7678,
+     "y": 0.5405
+    }
+   ]
+  },
+  "din-entry": {
+   "img": "renders/nodes/din-entry-p.webp",
+   "dots": [
+    {
+     "p": "table",
+     "x": 0.5,
+     "y": 0.4574
+    },
+    {
+     "p": "ch1",
+     "x": 0.111,
+     "y": 0.5689
+    },
+    {
+     "p": "ch2",
+     "x": 0.5,
+     "y": 0.5689
+    },
+    {
+     "p": "ch3",
+     "x": 0.889,
+     "y": 0.5689
+    },
+    {
+     "p": "ch4",
+     "x": 0.2678,
+     "y": 0.4856
+    },
+    {
+     "p": "ch5",
+     "x": 0.5,
+     "y": 0.4856
+    },
+    {
+     "p": "ch6",
+     "x": 0.7322,
+     "y": 0.4856
+    },
+    {
+     "p": "pendant",
+     "x": 0.5,
+     "y": 0.1434
+    }
+   ],
+   "links": [
+    {
+     "n": "din-window",
+     "x": 0.9299,
+     "y": 0.5499
+    }
+   ]
+  },
+  "din-window": {
+   "img": "renders/nodes/din-window-p.webp",
+   "dots": [
+    {
+     "p": "table",
+     "x": 0.4264,
+     "y": 0.5119
+    },
+    {
+     "p": "ch1",
+     "x": 0.4435,
+     "y": 0.5323
+    },
+    {
+     "p": "ch2",
+     "x": 0.2461,
+     "y": 0.5471
+    },
+    {
+     "p": "ch4",
+     "x": 0.9079,
+     "y": 0.582
+    },
+    {
+     "p": "ch5",
+     "x": 0.6989,
+     "y": 0.6135
+    },
+    {
+     "p": "ch6",
+     "x": 0.3931,
+     "y": 0.6596
+    },
+    {
+     "p": "pendant",
+     "x": 0.4227,
+     "y": 0.1955
+    }
+   ],
+   "links": [
+    {
+     "n": "liv-lounge",
+     "x": 0.9729,
+     "y": 0.4707
+    }
+   ]
+  },
+  "hall-living": {
+   "img": "renders/nodes/hall-living-p.webp",
+   "dots": [
+    {
+     "p": "console",
+     "x": 0.3368,
+     "y": 0.5127
+    },
+    {
+     "p": "mirror",
+     "x": 0.3163,
+     "y": 0.4816
+    }
+   ],
+   "links": [
+    {
+     "n": "hall-mid",
+     "x": 0.5,
+     "y": 0.7829
+    }
+   ]
+  },
+  "hall-mid": {
+   "img": "renders/nodes/hall-mid-p.webp",
+   "dots": [
+    {
+     "p": "console",
+     "x": 0.2278,
+     "y": 0.5186
+    },
+    {
+     "p": "mirror",
+     "x": 0.1941,
+     "y": 0.4684
+    }
+   ],
+   "links": [
+    {
+     "n": "hall-entrance",
+     "x": 0.7272,
+     "y": 0.734
+    }
+   ]
+  },
+  "hall-entrance": {
+   "img": "renders/nodes/hall-entrance-p.webp",
+   "dots": [
+    {
+     "p": "console",
+     "x": 0.5231,
+     "y": 0.495
+    },
+    {
+     "p": "mirror",
+     "x": 0.4748,
+     "y": 0.3828
+    }
+   ],
+   "links": []
+  },
+  "bed-entry": {
+   "img": "renders/nodes/bed-entry-p.webp",
+   "dots": [
+    {
+     "p": "bed",
+     "x": 0.4844,
+     "y": 0.4037
+    },
+    {
+     "p": "ns-2",
+     "x": 0.3183,
+     "y": 0.4201
+    }
+   ],
+   "links": []
+  },
+  "bed-corner": {
+   "img": "renders/nodes/bed-corner-p.webp",
+   "dots": [
+    {
+     "p": "bed",
+     "x": 0.3322,
+     "y": 0.4444
+    },
+    {
+     "p": "ns-1",
+     "x": 0.498,
+     "y": 0.4615
+    },
+    {
+     "p": "bench",
+     "x": 0.5074,
+     "y": 0.5655
+    }
+   ],
+   "links": []
+  },
+  "off-entry": {
+   "img": "renders/nodes/off-entry-p.webp",
+   "dots": [
+    {
+     "p": "desk",
+     "x": 0.4591,
+     "y": 0.3947
+    },
+    {
+     "p": "task",
+     "x": 0.4405,
+     "y": 0.4135
+    }
+   ],
+   "links": []
+  },
+  "off-window": {
+   "img": "renders/nodes/off-window-p.webp",
+   "dots": [
+    {
+     "p": "desk",
+     "x": 0.3877,
+     "y": 0.4789
+    },
+    {
+     "p": "siena",
+     "x": 0.2987,
+     "y": 0.4745
+    }
+   ],
+   "links": []
+  }
+ }
+}
