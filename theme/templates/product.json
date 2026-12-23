@@ -2,9 +2,7 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {
-        "showroom_link": "/pages/showroom"
-      }
+      "settings": {}
     },
     "related": {
       "type": "product-recommendations",

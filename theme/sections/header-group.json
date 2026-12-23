@@ -2,7 +2,7 @@
   "type": "header",
   "name": "Header group",
   "sections": {
-    "header": { "type": "header", "settings": { "menu": "main-menu", "show_showroom_link": true, "showroom_link": "/pages/showroom", "show_language": true, "sticky": true, "logo_width": 132 } }
+    "header": { "type": "header", "settings": { "menu": "main-menu", "show_feature": true, "show_language": true, "sticky": true, "logo_width": 132 } }
   },
   "order": ["header"]
 }

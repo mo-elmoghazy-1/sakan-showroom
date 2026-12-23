@@ -118,11 +118,6 @@
           <div class="pdp__lead rte">{{ product.description | strip_html | truncatewords: 40 }}</div>
         {%- endif -%}
 
-        {%- if section.settings.showroom_link != blank -%}
-          <a class="pdp__showroom" href="{{ section.settings.showroom_link }}?product={{ product.handle }}">
-            {% render 'icon', icon: 'door' %}<span>{{ 'products.see_in_room' | t }}</span>{% render 'icon', icon: 'arrow' %}
-          </a>
-        {%- endif -%}
 
         <div class="pdp__acc">
           {%- if product.description != blank -%}
@@ -204,7 +199,6 @@
   "settings": [
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
     { "type": "checkbox", "id": "show_tax_note", "label": "Show tax note", "default": false },
-    { "type": "url", "id": "showroom_link", "label": "\"See it in a room\" link", "info": "Your showroom page. The product opens in its room when it has a hotspot." },
     { "type": "paragraph", "content": "Materials, dimensions, finish, care and assembly come from product metafields: custom.materials, custom.dimensions, custom.finish, custom.care_instructions, custom.assembly. A tab only shows when its metafield is filled in." }
   ]
 }

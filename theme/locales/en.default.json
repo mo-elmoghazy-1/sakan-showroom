@@ -24,9 +24,9 @@
       "one": "{{ count }} item",
       "other": "{{ count }} items"
     },
-    "showroom": "Virtual Showroom",
-    "showroom_eyebrow": "Walk through the rooms",
-    "tagline": "Decor & Furniture"
+    "tagline": "Decor & Furniture",
+    "feature_eyebrow": "Shop",
+    "feature": "All pieces"
   },
   "footer": {
     "about": "Modern, elegant and practical furniture, designed and made in Egypt with a focus on quality, comfort and design.",
@@ -57,20 +57,19 @@
       "heading": "Furniture That Defines Your Space.",
       "text": "Discover furniture designed to bring comfort, elegance, and character into your home.",
       "primary": "Explore Collection",
-      "secondary": "Enter Virtual Showroom",
+      "secondary": "View collections",
       "caption": "Scroll to explore"
     },
-    "gateway": {
-      "eyebrow": "The showroom",
-      "heading": "More Than Furniture. Experience Your Space.",
-      "text": "Walk through furnished rooms, move closer to any piece, try its colours and add it to your cart without leaving the room.",
-      "cta": "Explore the Showroom",
-      "hint": "Four furnished rooms"
+    "manifesto": {
+      "eyebrow": "Our approach",
+      "text": "We design furniture to be lived with every day: warm wood, comfortable upholstery and a finish you feel before you see it. Modern, quiet pieces, designed and made in Egypt.",
+      "cta": "Read our story",
+      "band": "Wood, Upholstery, Finishing, Comfort, Made in Egypt"
     },
     "rooms": {
       "eyebrow": "Shop by room",
       "heading": "Furnish one room at a time",
-      "enter": "Enter the room"
+      "enter": "Explore pieces"
     },
     "collections": {
       "eyebrow": "Collections",
@@ -84,6 +83,12 @@
       "heading": "Pieces our customers choose",
       "view_all": "View all",
       "placeholder": "Your product"
+    },
+    "spotlight": {
+      "eyebrow": "Featured piece",
+      "cta": "Discover the piece",
+      "more": "Shop the collection",
+      "empty": "Choose a product for this section in the theme editor."
     },
     "craft": {
       "eyebrow": "Craftsmanship",
@@ -157,27 +162,6 @@
       "success": "Thank you. You are on the list."
     }
   },
-  "showroom": {
-    "title": "Virtual Showroom",
-    "aria": "Interactive showroom",
-    "rooms": "Rooms",
-    "all_rooms": "All rooms",
-    "catalog": "Browse catalog",
-    "overview": "Choose a room",
-    "hint": "Click a glowing point to move closer to a piece, or a doorway to walk to the next room.",
-    "hint_mobile": "Tap a point to see a piece · drag to look around",
-    "shop_room": "Shop this room",
-    "back_to_room": "Back to the room",
-    "view_product": "View product",
-    "pick_product": "Pick a product for this hotspot",
-    "no_rooms": "Add a Room block to start your showroom.",
-    "position": "Position",
-    "pieces": {
-      "zero": "No pieces yet",
-      "one": "{{ count }} piece",
-      "other": "{{ count }} pieces"
-    }
-  },
   "products": {
     "add_to_cart": "Add to cart",
     "sold_out": "Sold out",
@@ -203,7 +187,6 @@
     "thumbnails": "Image thumbnails",
     "show_image": "Show image {{ n }}",
     "zoom": "Zoom image",
-    "see_in_room": "See it in a furnished room",
     "related": "You may also like",
     "tax_note": "Taxes calculated at checkout."
   },

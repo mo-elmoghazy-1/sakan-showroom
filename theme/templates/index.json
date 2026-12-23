@@ -1,19 +1,20 @@
 {
   "sections": {
-    "hero": { "type": "hero", "settings": { "secondary_link": "/pages/showroom" } },
-    "gateway": { "type": "showroom-gateway", "settings": { "link": "/pages/showroom" } },
+    "hero": { "type": "hero", "settings": {} },
+    "statement": { "type": "manifesto", "settings": { "show_band": true } },
     "rooms": {
       "type": "shop-by-room",
       "blocks": {
-        "room-living": { "type": "room", "settings": { "room": "living" } },
-        "room-dining": { "type": "room", "settings": { "room": "dining" } },
-        "room-office": { "type": "room", "settings": { "room": "office" } },
-        "room-lounge": { "type": "room", "settings": { "room": "lounge" } }
+        "room-living": { "type": "room", "settings": { "room": "living", "link": "/collections/all" } },
+        "room-dining": { "type": "room", "settings": { "room": "dining", "link": "/collections/chairs" } },
+        "room-office": { "type": "room", "settings": { "room": "office", "link": "/collections/office-chairs" } },
+        "room-lounge": { "type": "room", "settings": { "room": "lounge", "link": "/collections/nesting-tables" } }
       },
       "block_order": ["room-living", "room-dining", "room-office", "room-lounge"]
     },
     "collections": { "type": "featured-collections", "settings": { "limit": 3 } },
     "best-sellers": { "type": "featured-products", "settings": { "limit": 8, "quick_add": true } },
+    "spotlight": { "type": "product-spotlight", "settings": { "product": "upholstered-chair-wood-legs", "collection": "chairs", "number": "06" } },
     "craft": {
       "type": "craftsmanship",
       "blocks": {
@@ -38,5 +39,5 @@
     },
     "instagram": { "type": "instagram" }
   },
-  "order": ["hero", "gateway", "rooms", "collections", "best-sellers", "craft", "story", "trust", "instagram"]
+  "order": ["hero", "statement", "rooms", "collections", "best-sellers", "spotlight", "craft", "story", "trust", "instagram"]
 }

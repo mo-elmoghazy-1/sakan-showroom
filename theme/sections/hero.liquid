@@ -7,10 +7,10 @@
       {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '2000x', class: 'hero__video' }}
     {%- else -%}
       {%- if section.settings.image_mobile != blank -%}
-        <div class="hero__img hero__img--desk">{% render 'image', image: section.settings.image, fallback: 'showroom-living.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
+        <div class="hero__img hero__img--desk">{% render 'image', image: section.settings.image, fallback: 'room-living.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
         <div class="hero__img hero__img--mob">{% render 'image', image: section.settings.image_mobile, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
       {%- else -%}
-        <div class="hero__img">{% render 'image', image: section.settings.image, fallback: 'showroom-living.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
+        <div class="hero__img">{% render 'image', image: section.settings.image, fallback: 'room-living.webp', fallback_small: true, alt: section.settings.image_alt, priority: true, sizes: '100vw' %}</div>
       {%- endif -%}
     {%- endif -%}
   </div>
@@ -23,7 +23,7 @@
       <p class="hero__text hero__in" style="--i:2">{% render 'text', value: section.settings.text, key: 'sections.hero.text' %}</p>
       <div class="hero__ctas hero__in" style="--i:3">
         <a class="btn btn--light" href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}">{% render 'text', value: section.settings.primary_label, key: 'sections.hero.primary' %}</a>
-        <a class="btn btn--ghost-light" href="{{ section.settings.secondary_link | default: '/pages/showroom' }}">{% render 'icon', icon: 'door' %}{% render 'text', value: section.settings.secondary_label, key: 'sections.hero.secondary' %}</a>
+        <a class="btn btn--ghost-light" href="{{ section.settings.secondary_link | default: routes.collections_url }}">{% render 'text', value: section.settings.secondary_label, key: 'sections.hero.secondary' %}</a>
       </div>
     </div>
     <div class="hero__aside hero__in" style="--i:4" aria-hidden="true">
@@ -56,7 +56,7 @@
     { "type": "text", "id": "primary_label", "label": "First button label" },
     { "type": "url", "id": "primary_link", "label": "First button link" },
     { "type": "text", "id": "secondary_label", "label": "Second button label" },
-    { "type": "url", "id": "secondary_link", "label": "Second button link", "info": "Point it at your showroom page." }
+    { "type": "url", "id": "secondary_link", "label": "Second button link", "info": "Defaults to all collections." }
   ],
   "presets": [ { "name": "Cinematic hero" } ]
 }

@@ -17,7 +17,7 @@ for (let i = 0; i < 10; i++) await fetch(B + '/cart/change.js', { method: 'POST'
 
 // 1 home: sections render, no overflow
 let pg = await page('/en');
-ok('home renders 9 sections', (await pg.$$('main > .shopify-section')).length === 9);
+ok('home renders 10 sections', (await pg.$$('main > .shopify-section')).length === 10);
 ok('home no horizontal overflow (desktop)', await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 ok('transparent header over hero', await pg.evaluate(() => document.querySelector('[data-header]').classList.contains('is-clear')));
 await pg.evaluate(() => scrollTo(0, 900)); await wait(400);
@@ -114,31 +114,33 @@ ok('checkout button posts to /cart with name=checkout', await pg.evaluate(() => 
 await pg.screenshot({ path: '/tmp/shots/e2e-cart.png' });
 await pg.close();
 
-// 6 showroom: walk, focus, add, overview, deep link, escape
-pg = await page('/en/pages/showroom');
-await click(pg, '.vs-room.is-current .vs-door[data-go="dining"]'); await wait(2200);
-ok('doorway walks to dining', await pg.evaluate(() => document.querySelector('.vs-room.is-current').dataset.room === 'dining'));
-ok('room title follows', await pg.evaluate(() => !document.querySelector('[data-room-text="dining"]').hidden));
-ok('showroom not scrolled sideways', await pg.evaluate(() => document.querySelector('[data-showroom]').scrollLeft === 0));
-await click(pg, '.vs-room.is-current .vs-dot'); await wait(1600);
-ok('hotspot opens panel', await pg.evaluate(() => document.querySelector('[data-panel]').classList.contains('is-open')));
-ok('panel shows Shopify price', await pg.evaluate(() => /LE/.test(document.querySelector('[data-vp-price]').textContent)));
-await pg.evaluate(() => document.querySelectorAll('.vp__vals button')[1].click()); await wait(300);
-ok('panel colour switch changes variant', await pg.evaluate(() => document.querySelector('[data-vp-variant]').value !== ''));
-await click(pg, '[data-vp-add]'); await wait(1500);
-ok('panel add to cart updates count', await pg.evaluate(() => Number(document.querySelector('[data-cart-count]').textContent) >= 3));
-await pg.keyboard.press('Escape'); await wait(1300);
-ok('Escape returns camera to room', await pg.evaluate(() => !document.querySelector('[data-showroom]').classList.contains('is-focused')));
-await click(pg, '[data-overview-open]'); await wait(500);
-ok('overview opens', await pg.evaluate(() => !document.querySelector('[data-overview]').hidden));
-await click(pg, '.vs-ov-card[data-go="office"]'); await wait(2200);
-ok('overview card walks to office', await pg.evaluate(() => document.querySelector('.vs-room.is-current').dataset.room === 'office'));
+// 6 home sections that replaced the showroom: statement, materials band, product spotlight
+pg = await page('/en');
+ok('no links to the old showroom page', await pg.evaluate(() => !document.querySelector('a[href*="/pages/showroom"]')));
+ok('statement words split for the scroll effect', await pg.evaluate(() => document.querySelectorAll('.manifesto__text .mw').length > 10));
+ok('statement keeps full text for screen readers', await pg.evaluate(() => document.querySelector('.manifesto__text .visually-hidden').textContent.length > 60));
+const lit0 = await pg.evaluate(() => document.querySelectorAll('.manifesto__text .mw.is-lit').length);
+await pg.evaluate(() => { const e = document.querySelector('.manifesto__text'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * 0.3); }); await wait(900);
+const lit1 = await pg.evaluate(() => document.querySelectorAll('.manifesto__text .mw.is-lit').length);
+ok('statement words light up while scrolling', lit1 > lit0, `${lit0} -> ${lit1}`);
+ok('materials band moves', await pg.evaluate(() => getComputedStyle(document.querySelector('.band__track')).animationName === 'band'));
+await pg.evaluate(() => { const e = document.querySelector('.spot'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 40); }); await wait(600);
+const f0 = await pg.evaluate(() => [...document.querySelectorAll('[data-spot-fig]')].findIndex((f) => f.classList.contains('is-on')));
+await wait(5600);
+const f1 = await pg.evaluate(() => [...document.querySelectorAll('[data-spot-fig]')].findIndex((f) => f.classList.contains('is-on')));
+ok('spotlight changes colour on its own', f1 !== f0, `${f0} -> ${f1}`);
+await pg.evaluate(() => document.querySelectorAll('[data-spot-pick]')[2].click()); await wait(300);
+ok('spotlight colour pick shows that colour', await pg.evaluate(() => document.querySelectorAll('[data-spot-fig]')[2].classList.contains('is-on') && document.querySelectorAll('[data-spot-pick]')[2].getAttribute('aria-pressed') === 'true'));
+await wait(4300);
+ok('spotlight stays on the picked colour', await pg.evaluate(() => document.querySelectorAll('[data-spot-fig]')[2].classList.contains('is-on')));
+ok('spotlight button opens the product', await pg.evaluate(() => /\/products\/upholstered-chair-wood-legs$/.test(document.querySelector('.spot__ctas .btn').getAttribute('href'))));
+ok('room cards link to collections', await pg.evaluate(() => [...document.querySelectorAll('.room-card')].every((a) => /\/collections\//.test(a.getAttribute('href')))));
 await pg.close();
-pg = await page('/en/pages/showroom?product=shell-armchair-wood-legs'); await wait(2200);
-ok('deep link opens the product in its room', await pg.evaluate(() => document.querySelector('.vs-room.is-current').dataset.room === 'dining' && document.querySelector('[data-panel]').classList.contains('is-open')));
+pg = await page('/', true);
+ok('phone home with new sections: no overflow', await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 await pg.close();
-pg = await page('/pages/showroom', true);
-ok('phone showroom: no page overflow', await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+pg = await page('/en/products/shell-armchair-wood-legs');
+ok('product page has no showroom link', await pg.evaluate(() => !document.querySelector('.pdp__showroom')));
 await pg.close();
 // reduced motion
 pg = await b.newPage(); await pg.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);

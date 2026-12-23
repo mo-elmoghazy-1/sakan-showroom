@@ -1,0 +1,47 @@
+{%- comment -%}
+  Brand statement. The words light up one by one as the visitor scrolls, then a slow band of materials runs underneath.
+{%- endcomment -%}
+<section class="manifesto" data-manifesto>
+  <div class="page-w manifesto__inner">
+    <p class="eyebrow reveal"><span class="num">02</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.manifesto.eyebrow' %}</p>
+    <p class="manifesto__text" data-words>{% render 'text', value: section.settings.text, key: 'sections.manifesto.text' %}</p>
+    <div class="manifesto__foot reveal">
+      <span class="manifesto__mark" aria-hidden="true">{{ shop.name | default: 'WOOD DECOR' }}</span>
+      {%- assign m_link = section.settings.link | default: '/pages/about' -%}
+      <a class="link-btn" href="{{ m_link }}">{% render 'text', value: section.settings.label, key: 'sections.manifesto.cta' %}{% render 'icon', icon: 'arrow' %}</a>
+    </div>
+  </div>
+
+  {%- if section.settings.show_band -%}
+    {%- capture band_items -%}{% render 'text', value: section.settings.band, key: 'sections.manifesto.band' %}{%- endcapture -%}
+    {%- assign band = band_items | split: ',' -%}
+    <div class="band" aria-hidden="true">
+      <div class="band__track">
+        {%- for round in (1..2) -%}
+          <span class="band__set">
+            {%- for item in band -%}
+              <span class="band__item">{{ item | strip }}</span><span class="band__dot"></span>
+            {%- endfor -%}
+          </span>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Brand statement",
+  "class": "section-manifesto",
+  "settings": [
+    { "type": "paragraph", "content": "Leave text empty to use the built-in Arabic and English text." },
+    { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "textarea", "id": "text", "label": "Statement" },
+    { "type": "text", "id": "label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link", "info": "Defaults to /pages/about." },
+    { "type": "checkbox", "id": "show_band", "label": "Show the moving materials band", "default": true },
+    { "type": "text", "id": "band", "label": "Band words", "info": "Separate with commas." }
+  ],
+  "presets": [ { "name": "Brand statement" } ]
+}
+{% endschema %}

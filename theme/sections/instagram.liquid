@@ -7,13 +7,13 @@
       assign has_images = true
     endif
   endfor
-  assign fallbacks = 'craft-upholstery.webp,showroom-office.webp,craft-wood.webp,showroom-dining.webp,craft-finishing.webp' | split: ','
+  assign fallbacks = 'craft-upholstery.webp,room-office.webp,craft-wood.webp,room-dining.webp,craft-finishing.webp' | split: ','
 -%}
 <section class="section insta">
   <div class="page-w">
     <header class="sec-head sec-head--split reveal">
       <div>
-        <p class="eyebrow"><span class="num">09</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.insta.eyebrow' %}</p>
+        <p class="eyebrow"><span class="num">10</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.insta.eyebrow' %}</p>
         <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.insta.heading' %}</h2>
       </div>
       <a class="btn btn--line" href="{{ ig }}" target="_blank" rel="noopener">{% render 'icon', icon: 'instagram' %}<span dir="ltr">{{ handle }}</span></a>
@@ -29,7 +29,7 @@
         {%- endfor -%}
       {%- else -%}
         {%- for f in fallbacks -%}
-          {%- if f contains 'showroom' -%}{%- assign fw = 1417 -%}{%- assign fh = 850 -%}{%- else -%}{%- assign fw = 800 -%}{%- assign fh = 800 -%}{%- endif -%}
+          {%- if f contains 'room-' -%}{%- assign fw = 1417 -%}{%- assign fh = 850 -%}{%- else -%}{%- assign fw = 800 -%}{%- assign fh = 800 -%}{%- endif -%}
           <a class="insta__tile reveal" href="{{ ig }}" target="_blank" rel="noopener" aria-label="{{ 'sections.insta.open' | t }}">
             {% render 'image', fallback: f, fallback_width: fw, fallback_height: fh, alt: '', sizes: '(min-width: 990px) 20vw, 45vw' %}
             <span class="insta__icon" aria-hidden="true">{% render 'icon', icon: 'instagram' %}</span>

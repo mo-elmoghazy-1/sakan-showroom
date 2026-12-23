@@ -19,7 +19,7 @@ const fix = (html) => html
   .replace(/"(\/(?:img|products|collections|pages|cart|search|en)[^"]*)"/g, (m, p1) => `"${BASE}${p1}"`)
   .replace(new RegExp(`${BASE.replace(/\//g, '\\/')}${BASE.replace(/\//g, '\\/')}`, 'g'), BASE);
 
-const pages = ['/', '/pages/showroom', '/pages/about', '/collections', '/collections/all', ...H.COLS.map((c) => `/collections/${c.handle}`), '/cart', '/search', ...H.PRODUCTS.map((p) => `/products/${p.handle}`)];
+const pages = ['/', '/pages/about', '/collections', '/collections/all', ...H.COLS.map((c) => `/collections/${c.handle}`), '/cart', '/search', ...H.PRODUCTS.map((p) => `/products/${p.handle}`)];
 let n = 0;
 for (const lang of ['ar', 'en']) {
   for (const p of pages) {

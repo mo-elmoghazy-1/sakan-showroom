@@ -1,6 +1,5 @@
 {%- liquid
   assign menu = linklists[section.settings.menu]
-  assign showroom_url = section.settings.showroom_link | default: '/pages/showroom'
 -%}
 <header class="site-header" data-header {% if section.settings.sticky %}data-sticky{% endif %}>
   <div class="header__bar page-w">
@@ -60,9 +59,6 @@
             {%- endif -%}
           </li>
         {%- endfor -%}
-        {%- if section.settings.show_showroom_link -%}
-          <li class="nav-item"><a class="nav-link nav-link--showroom" href="{{ showroom_url }}">{% render 'icon', icon: 'door' %}{{ 'header.showroom' | t }}</a></li>
-        {%- endif -%}
       </ul>
     </nav>
 
@@ -101,10 +97,10 @@
       <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
     </div>
     <nav class="drawer__body m-nav" aria-label="{{ 'header.main_nav' | t }}">
-      {%- if section.settings.show_showroom_link -%}
-        <a class="m-nav__feature" href="{{ showroom_url }}">
-          <span class="eyebrow">{{ 'header.showroom_eyebrow' | t }}</span>
-          <span class="m-nav__feature-title">{{ 'header.showroom' | t }}{% render 'icon', icon: 'arrow' %}</span>
+      {%- if section.settings.show_feature -%}
+        <a class="m-nav__feature" href="{{ section.settings.feature_link | default: routes.all_products_collection_url }}">
+          <span class="eyebrow">{{ 'header.feature_eyebrow' | t }}</span>
+          <span class="m-nav__feature-title">{{ 'header.feature' | t }}{% render 'icon', icon: 'arrow' %}</span>
         </a>
       {%- endif -%}
       <ul role="list">
@@ -160,11 +156,11 @@
   "enabled_on": { "groups": ["header"] },
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo (for light backgrounds)" },
-    { "type": "image_picker", "id": "logo_light", "label": "Logo for dark backgrounds", "info": "Used over the hero and in the showroom while the header is see-through." },
+    { "type": "image_picker", "id": "logo_light", "label": "Logo for dark backgrounds", "info": "Used over the hero while the header is see-through." },
     { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 260, "step": 4, "unit": "px", "default": 132 },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
-    { "type": "checkbox", "id": "show_showroom_link", "label": "Show Virtual Showroom link", "default": true },
-    { "type": "url", "id": "showroom_link", "label": "Showroom page", "info": "Create a page that uses the template \"page.showroom\". Defaults to /pages/showroom." },
+    { "type": "checkbox", "id": "show_feature", "label": "Show the \"all pieces\" card in the mobile menu", "default": true },
+    { "type": "url", "id": "feature_link", "label": "Mobile menu card link", "info": "Defaults to all products." },
     { "type": "checkbox", "id": "show_language", "label": "Show language switch", "default": true },
     { "type": "checkbox", "id": "sticky", "label": "Keep header on screen while scrolling", "default": true }
   ]

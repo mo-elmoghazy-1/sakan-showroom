@@ -62,7 +62,7 @@
       const y = scrollY;
       const anyMega = header.querySelector('.nav-item.is-open');
       header.classList.toggle('is-clear', transparent && y < 40 && !anyMega);
-      if (header.hasAttribute('data-sticky') && !document.body.classList.contains('tpl-page--showroom')) {
+      if (header.hasAttribute('data-sticky')) {
         header.classList.toggle('is-hidden', y > 420 && y > lastY + 4 && !anyMega);
         if (y < lastY - 4) header.classList.remove('is-hidden');
       }
@@ -129,7 +129,7 @@
   };
   const refreshCount = () => fetch(`${T.routes.cart}.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json()).then((c) => setCount(c.item_count)).catch(() => {});
 
-  // Add to cart: any form with data-ajax-add (cards, product page, showroom panel)
+  // Add to cart: any form with data-ajax-add (cards and product page)
   document.addEventListener('submit', async (e) => {
     const form = e.target.closest('form[data-ajax-add]');
     if (!form) return;
@@ -148,8 +148,7 @@
       applyCartSections(data.sections);
       await refreshCount();
       document.dispatchEvent(new CustomEvent('cart:added', { detail: data }));
-      if (form.closest('[data-showroom]')) T.toast(T.strings.added);
-      else T.openDrawer('cart-drawer');
+      T.openDrawer('cart-drawer');
     } catch (err) {
       if (errEl) { errEl.textContent = err.message; errEl.hidden = false; } else T.toast(err.message || T.strings.error);
     } finally {
@@ -309,20 +308,61 @@
     bindFacets();
   }
 
-  /* ---------- gateway: the frame opens like a doorway while you scroll ---------- */
-  const gw = $('[data-gateway-frame]');
-  if (gw && !reduce()) {
-    let ticking = false;
+  /* ---------- brand statement: the words light up while you scroll ---------- */
+  $$('[data-manifesto]').forEach((sec) => {
+    const el = $('[data-words]', sec);
+    if (!el || reduce() || !document.body.classList.contains('anim')) return;
+    const text = el.textContent.trim();
+    const sr = document.createElement('span'); sr.className = 'visually-hidden'; sr.textContent = text;
+    const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+    text.split(/\s+/).forEach((w) => { const s = document.createElement('span'); s.className = 'mw'; s.textContent = w; vis.append(s, ' '); });
+    el.textContent = ''; el.append(sr, vis); el.classList.add('is-split');
+    const words = $$('.mw', vis);
+    let lit = -1; let ticking = false;
     const upd = () => {
       ticking = false;
-      const r = gw.getBoundingClientRect(); const vh = innerHeight;
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.85)));
-      gw.style.setProperty('--clip', `${(12 * (1 - p)).toFixed(2)}%`);
-      gw.style.setProperty('--zoom', (1.12 - 0.1 * p).toFixed(3));
+      const r = el.getBoundingClientRect(); const vh = innerHeight;
+      const start = vh * 0.85; const end = vh * 0.4;
+      const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
+      const n = Math.round(p * words.length);
+      if (n !== lit) { words.forEach((w, i) => w.classList.toggle('is-lit', i < n)); lit = n; }
     };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
-  }
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd();
+  });
+
+  /* ---------- product spotlight: colours change slowly on their own ---------- */
+  $$('[data-spotlight]').forEach((sec) => {
+    const figs = $$('[data-spot-fig]', sec); const picks = $$('[data-spot-pick]', sec); const stage = $('[data-spot-stage]', sec);
+    const DUR = 3800; sec.style.setProperty('--spot-dur', `${DUR}ms`);
+    let i = 0; let timer = null; let visible = false; let hold = false; let chosen = false;
+    const running = () => visible && !hold && !chosen && figs.length > 1 && !reduce();
+    const show = (k) => {
+      i = k;
+      figs.forEach((f, j) => f.classList.toggle('is-on', j === k));
+      picks.forEach((b, j) => { b.classList.toggle('is-on', j === k); b.setAttribute('aria-pressed', String(j === k)); b.classList.toggle('is-timing', false); });
+      if (picks[k] && running()) { void picks[k].offsetWidth; picks[k].classList.add('is-timing'); }
+    };
+    const loop = () => {
+      clearTimeout(timer);
+      if (!running()) { picks.forEach((b) => b.classList.toggle('is-timing', false)); return; }
+      timer = setTimeout(() => { show((i + 1) % figs.length); loop(); }, DUR);
+    };
+    const restart = () => { show(i); loop(); };
+    picks.forEach((b) => b.addEventListener('click', () => { chosen = true; show(Number(b.dataset.spotPick)); loop(); }));
+    sec.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hold = true; loop(); } });
+    sec.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hold = false; restart(); } });
+    sec.addEventListener('focusin', () => { hold = true; loop(); });
+    sec.addEventListener('focusout', () => { hold = false; restart(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((en) => { visible = en[0].isIntersecting; restart(); }, { threshold: 0.35 }).observe(sec);
+    }
+    if (stage && !reduce()) {
+      let ticking = false;
+      const upd = () => { ticking = false; const r = stage.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); stage.style.setProperty('--p', p.toFixed(3)); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    }
+  });
 
   /* ---------- craftsmanship list ---------- */
   $$('[data-craft]').forEach((sec) => {

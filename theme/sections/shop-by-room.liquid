@@ -10,10 +10,10 @@
           assign r = block.settings.room
           assign title_key = 'rooms.' | append: r | append: '.name'
           assign text_key = 'rooms.' | append: r | append: '.line'
-          assign fallback = 'showroom-' | append: r | append: '.webp'
+          assign fallback = 'room-' | append: r | append: '.webp'
           assign link = block.settings.link
           if link == blank
-            assign link = '/pages/showroom?room=' | append: r
+            assign link = routes.all_products_collection_url
           endif
         -%}
         <a class="room-card reveal room-card--{{ forloop.index }}" href="{{ link }}" {{ block.shopify_attributes }}>
@@ -50,7 +50,7 @@
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "text", "label": "Short line" },
-        { "type": "url", "id": "link", "label": "Link", "info": "A collection, or leave empty to open this room in the showroom." }
+        { "type": "url", "id": "link", "label": "Link", "info": "Usually a collection. Empty opens all products." }
       ]
     }
   ],

@@ -1,0 +1,101 @@
+{%- comment -%}
+  One piece, shown large. Its colours change slowly on their own while the section is on screen,
+  and the visitor can pick a colour by name. Price and buying stay on the product page.
+{%- endcomment -%}
+{%- liquid
+  assign sp = section.settings.product
+  if sp == blank
+    assign sp = collections.all.products.first
+  endif
+  assign color_names = 'color,colour,اللون,لون,الالوان,الألوان' | split: ','
+  assign color_option = nil
+  for option in sp.options_with_values
+    assign oname = option.name | downcase | strip
+    if color_names contains oname
+      assign color_option = option
+    endif
+  endfor
+-%}
+<section class="section spot" data-spotlight data-section-id="{{ section.id }}">
+  <div class="page-w spot__inner">
+    {%- if sp != blank -%}
+      <div class="spot__stage" data-spot-stage>
+        <span class="spot__ghost" aria-hidden="true">{{ section.settings.number | default: '06' }}</span>
+        {%- assign shown = 0 -%}
+        {%- if color_option and color_option.values.size > 1 -%}
+          {%- for value in color_option.values limit: 5 -%}
+            {%- liquid
+              assign v_match = nil
+              for v in sp.variants
+                if v.options contains value
+                  assign v_match = v
+                  break
+                endif
+              endfor
+              assign v_media = v_match.featured_media | default: sp.featured_media
+            -%}
+            <figure class="spot__fig{% if forloop.first %} is-on{% endif %}" data-spot-fig>
+              {{ v_media.preview_image | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 52vw, 92vw', alt: sp.title, loading: 'lazy' }}
+            </figure>
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endfor -%}
+        {%- else -%}
+          <figure class="spot__fig is-on" data-spot-fig>
+            {{ sp.featured_media.preview_image | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 52vw, 92vw', alt: sp.title, loading: 'lazy' }}
+          </figure>
+        {%- endif -%}
+      </div>
+
+      <div class="spot__copy">
+        <p class="eyebrow reveal"><span class="num">{{ section.settings.number | default: '06' }}</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.spotlight.eyebrow' %}</p>
+        <h2 class="h-section spot__title reveal">{{ sp.title | escape }}</h2>
+        {%- if sp.description != blank -%}
+          <p class="lede spot__lede reveal">{{ sp.description | strip_html | truncatewords: 34 }}</p>
+        {%- endif -%}
+
+        {%- if shown > 1 -%}
+          <div class="spot__colors reveal" role="group" aria-label="{{ color_option.name | escape }}">
+            {%- for value in color_option.values limit: 5 -%}
+              <button type="button" class="spot__color{% if forloop.first %} is-on{% endif %}" data-spot-pick="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                <span class="spot__dot" style="--sw: {% render 'swatch', value: value %}"></span>{{ value | escape }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if sp.metafields.custom.materials != blank or sp.metafields.custom.dimensions != blank -%}
+          <dl class="spot__facts reveal">
+            {%- if sp.metafields.custom.materials != blank -%}<div><dt>{{ 'products.materials' | t }}</dt><dd>{{ sp.metafields.custom.materials | metafield_tag }}</dd></div>{%- endif -%}
+            {%- if sp.metafields.custom.dimensions != blank -%}<div><dt>{{ 'products.dimensions' | t }}</dt><dd>{{ sp.metafields.custom.dimensions | metafield_tag }}</dd></div>{%- endif -%}
+          </dl>
+        {%- endif -%}
+
+        <div class="spot__ctas reveal">
+          <a class="btn btn--dark" href="{{ sp.url }}">{% render 'text', value: section.settings.label, key: 'sections.spotlight.cta' %}</a>
+          {%- if section.settings.collection != blank -%}
+            <a class="link-btn" href="{{ section.settings.collection.url }}">{% render 'text', value: section.settings.collection_label, key: 'sections.spotlight.more' %}{% render 'icon', icon: 'arrow' %}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      <p class="empty-note">{{ 'sections.spotlight.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product spotlight",
+  "class": "section-spotlight",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Empty shows the first product in your store." },
+    { "type": "collection", "id": "collection", "label": "Second link: collection" },
+    { "type": "paragraph", "content": "Leave text empty to use the built-in Arabic and English text." },
+    { "type": "text", "id": "number", "label": "Section number", "default": "06" },
+    { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "text", "id": "label", "label": "Button label" },
+    { "type": "text", "id": "collection_label", "label": "Second link label" }
+  ],
+  "presets": [ { "name": "Product spotlight" } ]
+}
+{% endschema %}
