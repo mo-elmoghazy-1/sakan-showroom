@@ -24,16 +24,10 @@
               </ul>
             </nav>
           {%- when 'contact' -%}
-            {%- if settings.contact_phone == blank and settings.contact_whatsapp == blank and settings.contact_email == blank and settings.contact_address == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+            {%- if settings.contact_phone == blank and settings.contact_phone_2 == blank and settings.contact_whatsapp == blank and settings.contact_email == blank and settings.contact_address == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
             <div class="footer__col" {{ block.shopify_attributes }}>
               <h2 class="footer__title">{% render 'text', value: block.settings.title, key: 'footer.contact' %}</h2>
-              <ul role="list" class="footer__contact">
-                {%- if settings.contact_phone != blank -%}<li><a href="tel:{{ settings.contact_phone | remove: ' ' }}" dir="ltr">{{ settings.contact_phone }}</a></li>{%- endif -%}
-                {%- if settings.contact_whatsapp != blank -%}<li><a href="https://wa.me/{{ settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' }}" target="_blank" rel="noopener">WhatsApp</a></li>{%- endif -%}
-                {%- if settings.contact_email != blank -%}<li><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>{%- endif -%}
-                {%- if settings.contact_address != blank -%}<li>{{ settings.contact_address }}</li>{%- endif -%}
-                {%- if settings.contact_hours != blank -%}<li>{{ settings.contact_hours }}</li>{%- endif -%}
-              </ul>
+              {% render 'contact-list', class: 'footer__contact', show_hours: true %}
               {%- if request.design_mode and settings.contact_phone == blank and settings.contact_email == blank -%}<p class="editor-note">{{ 'sections.trust.contact_missing' | t }}</p>{%- endif -%}
             </div>
         {%- endcase -%}

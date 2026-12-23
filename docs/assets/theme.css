@@ -678,6 +678,20 @@ input:focus-visible + .opt__swatch, input:focus-visible + .opt__pill { outline: 
 .article__media { margin-block-end: 48px; }
 .article__body { margin-inline: auto; margin-block-end: 48px; }
 
+
+/* contact list + floating WhatsApp */
+.contact-list { display: grid; gap: 4px; }
+.contact-list li { display: flex; align-items: flex-start; gap: 10px; padding-block: 4px; }
+.contact-list .icon { flex: none; margin-block-start: 3px; opacity: .7; }
+.contact-list a:hover { color: var(--c-copper-ink); }
+.footer__contact.contact-list a:hover { color: var(--paper); }
+.wa-float { position: fixed; z-index: 60; inset-inline-end: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 0; height: 52px; min-width: 52px; padding-inline: 15px; border-radius: 30px; background: var(--ink); color: var(--paper); box-shadow: 0 10px 30px rgba(20,18,16,.22); transition: transform .4s var(--ease), background-color .3s; }
+.wa-float .icon { width: 22px; height: 22px; color: #25D366; }
+.wa-float__label { font-size: 14px; max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .5s var(--ease), margin .5s var(--ease); }
+.wa-float:hover, .wa-float:focus-visible { background: var(--c-copper-ink); }
+.wa-float:hover .wa-float__label, .wa-float:focus-visible .wa-float__label { max-width: 200px; margin-inline-start: 10px; }
+@media (max-width: 749px) { .tpl-product .wa-float { bottom: calc(88px + env(safe-area-inset-bottom)); } }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

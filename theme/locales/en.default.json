@@ -8,6 +8,14 @@
     "meta": {
       "tags": "Tagged \"{{ tags }}\"",
       "page": "Page {{ page }}"
+    },
+    "contact": {
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "address": "Address",
+      "hours": "Opening hours",
+      "whatsapp_chat": "Chat on WhatsApp"
     }
   },
   "accessibility": {

@@ -89,6 +89,11 @@
 
     {% section 'cart-drawer' %}
 
+    {%- if settings.whatsapp_float and settings.contact_whatsapp != blank -%}
+      <a class="wa-float" href="https://wa.me/{{ settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' }}" target="_blank" rel="noopener" aria-label="{{ 'general.contact.whatsapp_chat' | t }}">
+        {% render 'icon', icon: 'whatsapp' %}<span class="wa-float__label">{{ 'general.contact.whatsapp_chat' | t }}</span>
+      </a>
+    {%- endif -%}
     <div class="toast" role="status" aria-live="polite" data-toast></div>
   </body>
 </html>

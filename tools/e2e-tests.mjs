@@ -142,6 +142,11 @@ await pg.close();
 pg = await page('/en/products/shell-armchair-wood-legs');
 ok('product page has no showroom link', await pg.evaluate(() => !document.querySelector('.pdp__showroom')));
 await pg.close();
+pg = await page('/en');
+ok('footer shows both phone numbers', await pg.evaluate(() => JSON.stringify([...document.querySelectorAll('footer a[href^="tel:"]')].map((a) => a.getAttribute('href'))) === JSON.stringify(['tel:01096798665', 'tel:01015915117'])));
+ok('WhatsApp button opens the WhatsApp number', await pg.evaluate(() => document.querySelector('.wa-float').getAttribute('href') === 'https://wa.me/201070901978'));
+ok('Facebook and TikTok links in footer', await pg.evaluate(() => document.querySelector('footer a[aria-label="Facebook"]').href.includes('facebook.com/wood.decor.eg') && document.querySelector('footer a[aria-label="TikTok"]').href.includes('tiktok.com/@wooddecor.eg')));
+await pg.close();
 // reduced motion
 pg = await b.newPage(); await pg.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 await pg.setViewport({ width: 1440, height: 900 }); await pg.goto(B + '/en', { waitUntil: 'networkidle0' }); await wait(500);

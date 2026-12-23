@@ -12,7 +12,14 @@
       "radius": 2,
       "header_transparent_home": true,
       "animations": true,
-      "social_instagram": "https://www.instagram.com/wood.decor.eg/"
+      "social_instagram": "https://www.instagram.com/wood.decor.eg/",
+      "contact_phone": "01096798665",
+      "contact_phone_2": "01015915117",
+      "contact_whatsapp": "+20 10 70901978",
+      "whatsapp_float": true,
+      "contact_address": "الخصوص – محطة الشجرة – بجوار فستان السوري",
+      "social_facebook": "https://www.facebook.com/wood.decor.eg/",
+      "social_tiktok": "https://www.tiktok.com/@wooddecor.eg"
     }
   }
 }

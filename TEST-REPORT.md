@@ -11,7 +11,7 @@
 | Theme Check (فحص Shopify الرسمي، الإصدار 4.2) | ✅ 0 أخطاء، 0 تحذيرات، 0 ملاحظات |
 | صحة ملفات JSON (القوالب والإعدادات واللغات) | ✅ كلها سليمة |
 | مفاتيح الترجمة | ✅ كل مفتاح مستخدم موجود بالعربي والإنجليزي |
-| اختبارات تشغيل تلقائية (موبايل وكمبيوتر، عربي وإنجليزي) | ✅ 45 من 45 |
+| اختبارات تشغيل تلقائية (موبايل وكمبيوتر، عربي وإنجليزي) | ✅ 48 من 48 |
 | أخطاء جافاسكريبت في الكونسول | ✅ ولا خطأ |
 | فحص الوصول (axe-core، WCAG 2 A/AA) على 6 صفحات | ✅ نضيف، ما عدا كلمات جملة البراند وهي لسه باهتة قبل السكرول (شوف تحت) |
 | السرعة (موبايل 4Mbps ومعالج أبطأ 4 مرات) | ✅ LCP: الرئيسية 1 ثانية، صفحة كل المنتجات 0.6 ثانية |
@@ -64,6 +64,9 @@
 | ✅ | room cards link to collections |
 | ✅ | phone home with new sections: no overflow |
 | ✅ | product page has no showroom link |
+| ✅ | footer shows both phone numbers |
+| ✅ | WhatsApp button opens the WhatsApp number |
+| ✅ | Facebook and TikTok links in footer |
 | ✅ | reduced motion shows content without animation |
 | ✅ | language switch goes to Arabic |
 

@@ -16,12 +16,7 @@
           <h3 class="trust__title">{% render 'text', value: block.settings.title, key: t_key %}</h3>
           <p class="trust__text">{% render 'text', value: block.settings.text, key: x_key %}</p>
           {%- if k == 'contact' -%}
-            <ul class="trust__contact" role="list">
-              {%- if settings.contact_phone != blank -%}<li><a href="tel:{{ settings.contact_phone | remove: ' ' }}" dir="ltr">{{ settings.contact_phone }}</a></li>{%- endif -%}
-              {%- if settings.contact_email != blank -%}<li><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>{%- endif -%}
-              {%- if settings.contact_whatsapp != blank -%}<li><a href="https://wa.me/{{ settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' }}" target="_blank" rel="noopener">WhatsApp</a></li>{%- endif -%}
-              {%- if settings.contact_address != blank -%}<li>{{ settings.contact_address }}</li>{%- endif -%}
-            </ul>
+            {% render 'contact-list', class: 'trust__contact' %}
             {%- if request.design_mode and settings.contact_phone == blank and settings.contact_email == blank and settings.contact_whatsapp == blank -%}
               <p class="editor-note">{{ 'sections.trust.contact_missing' | t }}</p>
             {%- endif -%}

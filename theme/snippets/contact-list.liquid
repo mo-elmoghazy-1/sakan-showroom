@@ -1,0 +1,27 @@
+{%- comment -%}
+  The store's contact details from Theme settings › Contact. Empty fields are left out.
+  Params: class (list class), show_hours (bool)
+{%- endcomment -%}
+{%- liquid
+  assign wa = settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-'
+-%}
+<ul class="contact-list {{ class }}" role="list">
+  {%- if settings.contact_phone != blank -%}
+    <li>{% render 'icon', icon: 'phone' %}<span class="visually-hidden">{{ 'general.contact.phone' | t }}</span><a href="tel:{{ settings.contact_phone | remove: ' ' | remove: '-' }}" dir="ltr">{{ settings.contact_phone }}</a></li>
+  {%- endif -%}
+  {%- if settings.contact_phone_2 != blank -%}
+    <li>{% render 'icon', icon: 'phone' %}<span class="visually-hidden">{{ 'general.contact.phone' | t }}</span><a href="tel:{{ settings.contact_phone_2 | remove: ' ' | remove: '-' }}" dir="ltr">{{ settings.contact_phone_2 }}</a></li>
+  {%- endif -%}
+  {%- if settings.contact_whatsapp != blank -%}
+    <li>{% render 'icon', icon: 'whatsapp' %}<span class="visually-hidden">{{ 'general.contact.whatsapp' | t }}</span><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" dir="ltr">{{ settings.contact_whatsapp }}</a></li>
+  {%- endif -%}
+  {%- if settings.contact_email != blank -%}
+    <li>{% render 'icon', icon: 'mail' %}<span class="visually-hidden">{{ 'general.contact.email' | t }}</span><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>
+  {%- endif -%}
+  {%- if settings.contact_address != blank -%}
+    <li>{% render 'icon', icon: 'pin' %}<span class="visually-hidden">{{ 'general.contact.address' | t }}</span><span>{{ settings.contact_address | escape | newline_to_br }}</span></li>
+  {%- endif -%}
+  {%- if show_hours and settings.contact_hours != blank -%}
+    <li>{% render 'icon', icon: 'clock' %}<span class="visually-hidden">{{ 'general.contact.hours' | t }}</span><span>{{ settings.contact_hours }}</span></li>
+  {%- endif -%}
+</ul>

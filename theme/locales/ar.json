@@ -8,6 +8,14 @@
     "meta": {
       "tags": "الوسم \"{{ tags }}\"",
       "page": "صفحة {{ page }}"
+    },
+    "contact": {
+      "phone": "هاتف",
+      "whatsapp": "واتساب",
+      "email": "البريد الإلكتروني",
+      "address": "العنوان",
+      "hours": "المواعيد",
+      "whatsapp_chat": "كلّمنا على واتساب"
     }
   },
   "accessibility": {
