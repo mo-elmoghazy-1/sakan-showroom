@@ -53,6 +53,31 @@
     ]
   },
   {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Arabic: Alexandria for headings, IBM Plex Sans Arabic for text and buttons, Aref Ruqaa for short artistic lines. English words, numbers and prices: Manrope."
+      },
+      {
+        "type": "select",
+        "id": "type_latin_heading",
+        "label": "English headings",
+        "options": [
+          {
+            "value": "manrope",
+            "label": "Manrope (clean, matches Arabic)"
+          },
+          {
+            "value": "serif",
+            "label": "Instrument Serif (editorial)"
+          }
+        ],
+        "default": "manrope"
+      }
+    ]
+  },
+  {
     "name": "Layout",
     "settings": [
       {

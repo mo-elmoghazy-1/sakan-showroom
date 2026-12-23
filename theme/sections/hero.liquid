@@ -20,6 +20,7 @@
     <div class="hero__copy">
       <p class="eyebrow eyebrow--light hero__in" style="--i:0">{% render 'text', value: section.settings.eyebrow, key: 'sections.hero.eyebrow' %}</p>
       <h2 class="hero__title hero__title--{{ heading_size }} hero__in" style="--i:1">{% render 'text', value: section.settings.heading, key: 'sections.hero.heading' %}</h2>
+      {% render 'accent', value: section.settings.accent, key: 'sections.hero.accent', light: true, extra: 'hero__in', i: 2 %}
       <p class="hero__text hero__in" style="--i:2">{% render 'text', value: section.settings.text, key: 'sections.hero.text' %}</p>
       <div class="hero__ctas hero__in" style="--i:3">
         <a class="btn btn--light" href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}">{% render 'text', value: section.settings.primary_label, key: 'sections.hero.primary' %}</a>
@@ -48,6 +49,7 @@
     { "type": "select", "id": "height", "label": "Height", "default": "full", "options": [ { "value": "full", "label": "Full screen" }, { "value": "large", "label": "Large" } ] },
     { "type": "header", "content": "Text", "info": "Leave a field empty to use the built-in Arabic and English text." },
     { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
+    { "type": "text", "id": "accent", "label": "Artistic Arabic line (Aref Ruqaa)", "info": "A short phrase only. Leave empty for the built-in line, or type - to hide it." },
     { "type": "textarea", "id": "heading", "label": "Heading" },
     { "type": "select", "id": "heading_size", "label": "Heading size", "default": "lg", "options": [ { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" } ] },
     { "type": "textarea", "id": "text", "label": "Text" },

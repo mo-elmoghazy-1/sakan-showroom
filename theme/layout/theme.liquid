@@ -36,12 +36,10 @@
     {% render 'meta-tags' %}
 
     {%- if dir == 'rtl' -%}
-      {{ 'f-el-messiri-normal-400-600-arabic.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {{ 'f-alexandria-500-700-arabic.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
       {{ 'f-ibm-plex-sans-arabic-normal-400-arabic.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-    {%- else -%}
-      {{ 'f-instrument-serif-normal-400-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-      {{ 'f-manrope-normal-400-600-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- endif -%}
+    {{ 'f-manrope-400-700-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 
     {%- render 'theme-styles' -%}
     {{ 'theme.css' | asset_url | stylesheet_tag }}

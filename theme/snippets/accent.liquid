@@ -1,0 +1,12 @@
+{%- comment -%}
+  A short artistic line in Aref Ruqaa (Arabic only). The merchant can write their own in the section, or clear it.
+  Usage: {% render 'accent', value: section.settings.accent, key: 'sections.hero.accent', light: true %}
+{%- endcomment -%}
+{%- liquid
+  if value == blank
+    assign value = key | t
+  endif
+-%}
+{%- if value != blank and value != '-' -%}
+  <p class="accent{% if light %} accent--light{% endif %}{% if extra != blank %} {{ extra }}{% endif %}"{% if i != blank %} style="--i:{{ i }}"{% endif %} lang="ar">{{ value }}</p>
+{%- endif -%}

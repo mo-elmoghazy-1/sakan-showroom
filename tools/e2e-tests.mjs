@@ -154,6 +154,15 @@ await pg.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'i
 ok('WhatsApp button hides over the footer', await pg.evaluate(() => !document.querySelector('.wa-float').classList.contains('is-on')));
 ok('Facebook and TikTok links in footer', await pg.evaluate(() => document.querySelector('footer a[aria-label="Facebook"]').href.includes('facebook.com/wood.decor.eg') && document.querySelector('footer a[aria-label="TikTok"]').href.includes('tiktok.com/@wooddecor.eg')));
 await pg.close();
+pg = await page('/');
+await pg.evaluate(() => document.fonts.ready);
+ok('Arabic headings use Alexandria, text uses IBM Plex, accents use Ruqaa', await pg.evaluate(() => getComputedStyle(document.querySelector('.h-section')).fontFamily.includes('WD Head') && getComputedStyle(document.body).fontFamily.includes('WD Body') && [...document.querySelectorAll('.accent')].length === 3 && [...document.querySelectorAll('.accent')].every((a) => getComputedStyle(a).fontFamily.includes('WD Art'))));
+ok('the four fonts load', await pg.evaluate(() => { const l = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')); return ['WD Head', 'WD Body', 'WD Art', 'Manrope'].every((f) => l.includes(f)); }));
+ok('accents never clip their letters', await pg.evaluate(() => [...document.querySelectorAll('.accent')].every((a) => a.scrollHeight <= a.clientHeight + 1)));
+await pg.close();
+pg = await page('/en');
+ok('English page shows no Arabic accent line', await pg.evaluate(() => !document.querySelector('.accent')));
+await pg.close();
 // reduced motion
 pg = await b.newPage(); await pg.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 await pg.setViewport({ width: 1440, height: 900 }); await pg.goto(B + '/en', { waitUntil: 'networkidle0' }); await wait(500);

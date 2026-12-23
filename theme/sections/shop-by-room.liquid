@@ -3,6 +3,7 @@
     <header class="sec-head reveal">
       <p class="eyebrow"><span class="num">03</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.rooms.eyebrow' %}</p>
       <h2 class="h-section">{% render 'text', value: section.settings.heading, key: 'sections.rooms.heading' %}</h2>
+      {% render 'accent', value: section.settings.accent, key: 'sections.rooms.accent', extra: 'reveal' %}
     </header>
     <div class="rooms__grid">
       {%- for block in section.blocks -%}
@@ -37,6 +38,7 @@
   "max_blocks": 6,
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small line" },
+    { "type": "text", "id": "accent", "label": "Artistic Arabic line (Aref Ruqaa)", "info": "A short phrase only. Leave empty for the built-in line, or type - to hide it." },
     { "type": "text", "id": "heading", "label": "Heading" }
   ],
   "blocks": [

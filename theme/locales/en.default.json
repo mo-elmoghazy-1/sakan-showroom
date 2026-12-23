@@ -67,7 +67,8 @@
       "text": "Discover furniture designed to bring comfort, elegance, and character into your home.",
       "primary": "Explore Collection",
       "secondary": "View collections",
-      "caption": "Scroll to explore"
+      "caption": "Scroll to explore",
+      "accent": "-"
     },
     "manifesto": {
       "eyebrow": "Our approach",
@@ -78,7 +79,8 @@
     "rooms": {
       "eyebrow": "Shop by room",
       "heading": "Furnish one room at a time",
-      "enter": "Explore pieces"
+      "enter": "Explore pieces",
+      "accent": "-"
     },
     "collections": {
       "eyebrow": "Collections",
@@ -131,7 +133,8 @@
       "heading": "WOOD DECOR, made for real homes",
       "text_1": "WOOD DECOR is an Egyptian furniture and home décor maker. We make modern, elegant pieces that are also practical to live with.",
       "text_2": "Quality, comfort and design guide every piece, from the factory to the finished room.",
-      "cta": "Read more"
+      "cta": "Read more",
+      "accent": "-"
     },
     "trust": {
       "eyebrow": "Service",
