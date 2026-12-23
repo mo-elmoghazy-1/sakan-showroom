@@ -388,7 +388,6 @@ dialog::backdrop { background: rgba(20, 18, 16, .48); backdrop-filter: blur(2px)
 .spot__inner { display: grid; gap: clamp(28px, 5vw, 84px); align-items: center; }
 @media (min-width: 990px) { .spot__inner { grid-template-columns: 7fr 5fr; } }
 .spot__stage { position: relative; aspect-ratio: 1 / 1; max-height: 78svh; width: 100%; margin-inline: auto; }
-.spot__stage::after { content: ''; position: absolute; inset-inline: 18%; bottom: 7%; height: 7%; background: radial-gradient(closest-side, rgba(var(--c-charcoal-rgb), .2), transparent); filter: blur(6px); z-index: 0; }
 .spot__ghost { position: absolute; inset: 0; display: grid; place-items: center; font: italic 400 clamp(200px, 34vw, 520px)/1 var(--f-mark); color: rgba(var(--c-charcoal-rgb), .055); pointer-events: none; user-select: none; transform: translateY(calc((.5 - var(--p, .5)) * 14%)); }
 .spot__fig { position: absolute; inset: 5% 8% 8%; margin: 0; z-index: 1; mix-blend-mode: multiply; opacity: 0; transform: translateY(22px) scale(.965); transition: opacity 1.2s var(--ease), transform 1.5s var(--ease); }
 .spot__fig.is-on { opacity: 1; transform: none; }
