@@ -49,8 +49,9 @@
       <div class="spot__copy">
         <p class="eyebrow reveal"><span class="num">{{ section.settings.number | default: '06' }}</span>{% render 'text', value: section.settings.eyebrow, key: 'sections.spotlight.eyebrow' %}</p>
         <h2 class="h-section spot__title reveal">{{ sp.title | escape }}</h2>
-        {%- if sp.description != blank -%}
-          <p class="lede spot__lede reveal">{{ sp.description | strip_html | truncatewords: 34 }}</p>
+        {%- assign sp_lead = sp.description | replace: '</li>', '، ' | strip_html | strip | remove_last: '،' -%}
+        {%- if sp_lead != blank -%}
+          <p class="lede spot__lede reveal">{{ sp_lead | truncatewords: 34 }}</p>
         {%- endif -%}
 
         {%- if shown > 1 -%}

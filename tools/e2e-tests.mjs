@@ -75,13 +75,16 @@ const prices2 = await pg.evaluate(() => Array.from(document.querySelectorAll('[d
 ok('price filter keeps only <= 3500', prices2.length > 0 && prices2.every((p) => p <= 3500), prices2.join(','));
 await pg.close();
 pg = await page('/en/collections/all');
-// pagination: 22 products, 24 per page => no pager; use search with 24? skip if no pager
-const hasMore = await pg.$('[data-load-more]');
-ok('load more hidden when one page', !hasMore);
+// pagination: 46 real products, 24 per page => load more appears
+const n0 = (await pg.$$('[data-results-grid] [data-product-card]')).length;
+ok('load more shows with 46 products', !!(await pg.$('[data-load-more]')));
+await click(pg, '[data-load-more]'); await wait(1800);
+const n1 = (await pg.$$('[data-results-grid] [data-product-card]')).length;
+ok('load more adds the next products', n1 > n0, `${n0} -> ${n1}`);
 await pg.close();
 
 // 4 product page: variant change, add to cart, sticky bar, zoom
-pg = await page('/en/products/tufted-chair-wood-legs');
+pg = await page('/en/products/modern-dining-chair');
 const v0 = await pg.$eval('[data-variant-input]', (e) => e.value);
 await pg.evaluate(() => document.querySelectorAll('[data-option-input]')[1].click()); await wait(500);
 const v1 = await pg.$eval('[data-variant-input]', (e) => e.value);
@@ -94,12 +97,20 @@ await pg.evaluate(() => scrollTo(0, 1600)); await wait(600);
 await click(pg, '[data-zoom]'); await wait(600);
 ok('zoom dialog opens', await pg.evaluate(() => document.querySelector('[data-zoom-dialog]').open));
 await pg.close();
-pg = await page('/en/products/tufted-swivel-chair');
+pg = await page('/products/two-tier-glass-tables');
 await pg.evaluate(() => document.querySelectorAll('[data-option-input]')[1].click()); await wait(500);
-ok('sold-out variant disables add button', await pg.evaluate(() => document.querySelector('[data-product-form] [data-add-btn]').disabled));
-ok('sold-out colour is marked', await pg.evaluate(() => document.querySelectorAll('.opt__swatch.is-unavailable').length === 1));
+ok('size option shows its own price (2,750)', await pg.evaluate(() => document.querySelector('[data-pdp-price]').textContent.includes('2,750')));
 await pg.close();
-pg = await page('/products/tufted-chair-wood-legs', true);
+pg = await page('/products/tulip-dining-chair');
+ok('price on request: no price, no add to cart, WhatsApp ask instead', await pg.evaluate(() => document.querySelector('[data-pdp-price]').textContent.includes('السعر عند الطلب') && !document.querySelector('[data-product-form] [data-add-btn]') && !document.querySelector('[data-buybar]') && /wa\.me\/201070901978\?text=/.test(document.querySelector('.pdp__ask--main').href)));
+await pg.close();
+pg = await page('/products/kitchen-bar-table');
+ok('priced product without photo shows a calm placeholder and its sizes', await pg.evaluate(() => !!document.querySelector('.pdp__gallery .soon') && document.querySelector('[data-pdp-price]').textContent.includes('1,600') && document.querySelectorAll('.acc__body li').length === 3));
+await pg.close();
+pg = await page('/collections/all');
+ok('real prices from the price lists on the cards', await pg.evaluate(() => [...document.querySelectorAll('[data-product-card]')].some((c) => c.textContent.includes('طقم ترابيزات معدن كيج') && c.textContent.includes('3,750'))));
+await pg.close();
+pg = await page('/products/modern-dining-chair', true);
 await pg.evaluate(() => scrollTo(0, 2400)); await wait(900);
 ok('phone sticky buy bar appears', await pg.evaluate(() => document.querySelector('[data-buybar]').classList.contains('is-on')));
 await pg.screenshot({ path: '/tmp/shots/e2e-pdp-m.png' });
@@ -129,17 +140,17 @@ const f0 = await pg.evaluate(() => [...document.querySelectorAll('[data-spot-fig
 await wait(5600);
 const f1 = await pg.evaluate(() => [...document.querySelectorAll('[data-spot-fig]')].findIndex((f) => f.classList.contains('is-on')));
 ok('spotlight changes colour on its own', f1 !== f0, `${f0} -> ${f1}`);
-await pg.evaluate(() => document.querySelectorAll('[data-spot-pick]')[2].click()); await wait(300);
-ok('spotlight colour pick shows that colour', await pg.evaluate(() => document.querySelectorAll('[data-spot-fig]')[2].classList.contains('is-on') && document.querySelectorAll('[data-spot-pick]')[2].getAttribute('aria-pressed') === 'true'));
+await pg.evaluate(() => document.querySelectorAll('[data-spot-pick]')[1].click()); await wait(300);
+ok('spotlight colour pick shows that colour', await pg.evaluate(() => document.querySelectorAll('[data-spot-fig]')[1].classList.contains('is-on') && document.querySelectorAll('[data-spot-pick]')[1].getAttribute('aria-pressed') === 'true'));
 await wait(4300);
-ok('spotlight stays on the picked colour', await pg.evaluate(() => document.querySelectorAll('[data-spot-fig]')[2].classList.contains('is-on')));
-ok('spotlight button opens the product', await pg.evaluate(() => /\/products\/upholstered-chair-wood-legs$/.test(document.querySelector('.spot__ctas .btn').getAttribute('href'))));
+ok('spotlight stays on the picked colour', await pg.evaluate(() => document.querySelectorAll('[data-spot-fig]')[1].classList.contains('is-on')));
+ok('spotlight button opens the product', await pg.evaluate(() => /\/products\/cage-nesting-tables$/.test(document.querySelector('.spot__ctas .btn').getAttribute('href'))));
 ok('room cards link to collections', await pg.evaluate(() => [...document.querySelectorAll('.room-card')].every((a) => /\/collections\//.test(a.getAttribute('href')))));
 await pg.close();
 pg = await page('/', true);
 ok('phone home with new sections: no overflow', await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 await pg.close();
-pg = await page('/en/products/shell-armchair-wood-legs');
+pg = await page('/en/products/modern-dining-chair');
 ok('product page asks about the piece on WhatsApp', await pg.evaluate(() => { const a = document.querySelector('[data-wa-ask]'); if (!a) return false; const u = new URL(a.href); return u.host === 'wa.me' && u.pathname === '/201070901978' && u.searchParams.get('text').includes(document.querySelector('.pdp h1, h1').textContent.trim()); }));
 ok('product page has no showroom link', await pg.evaluate(() => !document.querySelector('.pdp__showroom')));
 await pg.close();

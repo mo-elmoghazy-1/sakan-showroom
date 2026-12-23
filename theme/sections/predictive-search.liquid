@@ -26,7 +26,7 @@
                 <li><a class="pred__item" href="{{ p.url }}">
                   <span class="pred__img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '64px', alt: '', loading: 'lazy' }}{%- endif -%}</span>
                   <span class="pred__name">{{ p.title | escape }}</span>
-                  <span class="pred__price">{{ p.price | money }}</span>
+                  <span class="pred__price">{% if p.tags contains 'price-on-request' %}{{ 'products.price_on_request' | t }}{% else %}{{ p.price | money }}{% endif %}</span>
                 </a></li>
               {%- endfor -%}
             </ul>

@@ -23,37 +23,42 @@ const colorObj = (hex) => { const h = hex.replace('#', ''); const o = new String
 Object.keys(SETTINGS).filter((k) => k.startsWith('color_')).forEach((k) => { SETTINGS[k] = colorObj(SETTINGS[k]); });
 
 /* ---------------- products ---------------- */
-const SRC = json('/mnt/project-files/furniture-shopify/products.json');
-const CAT = { 'كراسي': 'chairs', 'كراسي مكتب': 'office-chairs', 'كراسي بار': 'bar-stools', 'طقم ترابيزات': 'nesting-tables' };
-const PRICE = { 'shell-armchair-wood-legs': 3200, 'transparent-chair-wood-legs': 2900, 'tufted-chair-wood-legs': 4200, 'tufted-swivel-chair': 4800, 'folding-chair': 1850, 'upholstered-swivel-chair': 4500, 'upholstered-chair-wood-legs': 3900, 'executive-office-chair-quilted': 9800, 'ergonomic-office-chair-headrest': 7600, 'mesh-office-chair-midback': 4300, 'mesh-office-chair-lumbar': 5200, 'mesh-office-chair-ladder': 4600, 'bar-stool-gas-lift-chrome': 2600, 'bar-stool-shell-wood-legs': 3100, 'bar-stool-upholstered-wood-legs': 3400, 'nesting-tables-marble-pedestal': 9500 };
-const img = (file, alt) => { const base = file.replace(/\.jpg$/, ''); return { src: `/img/real/${base}.webp`, width: 800, height: 800, alt, aspect_ratio: 1 }; };
+const COLL_TITLE = { chairs: 'كراسي', tables: 'ترابيزات', 'nesting-tables': 'طقم ترابيزات', 'office-chairs': 'كراسي مكتب', 'bar-stools': 'كراسي بار' };
+const SRC = json('/mnt/project-files/furniture-shopify/catalog.json');
+// Real WOOD DECOR catalogue: prices from the owner's price lists; price null = price on request.
+const img = (file, alt) => ({ src: `/img/real/${file}.webp`, width: 800, height: 800, alt, aspect_ratio: 1 });
 let mediaId = 1000; let variantId = 5000; let productId = 1;
 const PRODUCTS = SRC.map((p, pi) => {
   const media = p.images.map((im) => { const m = { id: mediaId++, media_type: 'image', alt: p.title, color: im.color }; m.preview_image = img(im.file, p.title); m.src = m.preview_image.src; return m; });
-  const price = (PRICE[p.handle] || 6500) * 100;
-  const variants = p.variants.map(([color], vi) => {
-    const fm = media.find((m) => m.color === color);
-    return { id: variantId++, title: color, options: [color], option1: color, price, compare_at_price: (pi === 3 && vi === 0) ? price + 60000 : null,
-      available: !(p.handle === 'tufted-swivel-chair' && vi === 1), featured_media: fm || null };
+  const ask = p.price == null;
+  const base = (p.price || 0) * 100;
+  const values = p.variants.length ? p.variants : ['Default Title'];
+  const variants = values.map((v) => {
+    const vp = (p.variant_prices && p.variant_prices[v] != null ? p.variant_prices[v] : p.price || 0) * 100;
+    const fm = media.find((m) => m.color === v);
+    return { id: variantId++, title: v, options: [v], option1: v, price: vp, compare_at_price: null, available: true, featured_media: fm || null };
   });
-  const values = p.variants.map((v) => v[0]);
+  const prices = variants.map((v) => v.price);
+  const tags = (p.tags ? p.tags.split(',').map((t) => t.trim()) : []).concat(ask ? ['price-on-request'] : []);
   const prod = {
-    id: productId++, handle: p.handle, title: p.title, url: `/products/${p.handle}`, type: p.type, vendor: 'WOOD DECOR',
-    description: `<p>${p.desc}</p>`, content: `<p>${p.desc}</p>`, tags: p.tags.split(',').map((t) => t.trim()),
-    media, images: media.map((m) => m.preview_image), featured_media: media[0], featured_image: media[0].preview_image,
-    variants, price, price_min: price, price_max: price, price_varies: false,
-    compare_at_price: variants[0].compare_at_price, available: variants.some((v) => v.available),
-    options: ['اللون'], options_with_values: [{ name: 'اللون', position: 1, values, selected_value: values[0] }],
-    has_only_default_variant: false, metafields: { custom: {} }, category: CAT[p.type] || 'chairs', created_at: pi,
+    id: productId++, handle: p.handle, title: p.title, url: `/products/${p.handle}`, type: COLL_TITLE[p.collection], vendor: 'WOOD DECOR',
+    description: p.desc, content: p.desc, tags,
+    media, images: media.map((m) => m.preview_image), featured_media: media[0] || null, featured_image: media[0] ? media[0].preview_image : null,
+    variants, price: Math.min(...prices), price_min: Math.min(...prices), price_max: Math.max(...prices), price_varies: Math.min(...prices) !== Math.max(...prices),
+    compare_at_price: null, available: true,
+    options: p.variants.length ? [p.option] : ['Title'], options_with_values: p.variants.length ? [{ name: p.option, position: 1, values, selected_value: values[0] }] : [],
+    has_only_default_variant: !p.variants.length, metafields: { custom: {} }, category: p.collection, created_at: pi, ask,
   };
-  prod.selected_or_first_available_variant = variants.find((v) => v.available) || variants[0];
+  prod.selected_or_first_available_variant = variants[0];
   return prod;
 });
+PRODUCTS.sort((a, b) => (!a.featured_media - !b.featured_media) || (a.ask - b.ask) || (a.created_at - b.created_at));
 const byHandle = Object.fromEntries(PRODUCTS.map((p) => [p.handle, p]));
 const COLS = [
-  { handle: 'chairs', title: { ar: 'كراسي', en: 'Chairs' }, desc: { ar: 'كراسي سفرة ومودرن بأرجل خشب وتنجيد مريح.', en: 'Dining and modern chairs with wooden legs and comfortable upholstery.' } },
+  { handle: 'chairs', title: { ar: 'كراسي', en: 'Chairs' }, desc: { ar: 'كراسي سفرة ومودرن بأرجل خشب ومعدن.', en: 'Dining and modern chairs on wood and metal legs.' } },
+  { handle: 'tables', title: { ar: 'ترابيزات', en: 'Tables' }, desc: { ar: 'ترابيزات سفرة وانتريه وبار بمقاساتها وأسعارها.', en: 'Dining, coffee and bar tables with their sizes and prices.' } },
+  { handle: 'nesting-tables', title: { ar: 'طقم ترابيزات', en: 'Nesting tables' }, desc: { ar: 'أطقم ترابيزات وترابيزات جانبية بخامات وألوان كتير.', en: 'Nesting sets and side tables in many finishes.' } },
   { handle: 'office-chairs', title: { ar: 'كراسي مكتب', en: 'Office chairs' }, desc: { ar: 'جلسة مريحة لساعات العمل.', en: 'Comfortable seating for long working days.' } },
-  { handle: 'nesting-tables', title: { ar: 'طقم ترابيزات', en: 'Nesting tables' }, desc: { ar: 'ترابيزات بتدخل جوه بعض بخامات وألوان كتير.', en: 'Nesting tables in many woods, marbles and colours.' } },
   { handle: 'bar-stools', title: { ar: 'كراسي بار', en: 'Bar stools' }, desc: { ar: 'كراسي عالية للمطبخ والبار.', en: 'High seats for the kitchen and the bar.' } },
 ];
 const collectionFor = (handle, lang) => {
@@ -144,7 +149,7 @@ function makeEngine(state) {
     constructor(token, remain, liquid) { super(token, remain, liquid); const m = token.args.match(/([\w.]+)\s+by\s+([\w.]+)/); this.path = m[1]; this.by = m[2]; this.tpls = [];
       const s = liquid.parser.parseStream(remain).on('tag:endpaginate', () => s.stop()).on('template', (t) => this.tpls.push(t)).on('end', () => { throw new Error('paginate not closed'); }); s.start(); }
     * render(ctx, emitter) {
-      const by = Number(yield this.liquid.evalValue(this.by, ctx)); const keys = this.path.split('.'); const leaf = keys.pop();
+      const by = process.env.STATIC ? 1000 : Number(yield this.liquid.evalValue(this.by, ctx)); const keys = this.path.split('.'); const leaf = keys.pop();
       const owner = yield this.liquid.evalValue(keys.join('.'), ctx); const all = owner[leaf] || [];
       const page = Math.max(1, Number(state.query.get('page') || 1)); const pages = Math.max(1, Math.ceil(all.length / by));
       owner[leaf] = all.slice((page - 1) * by, page * by);
@@ -181,19 +186,20 @@ async function renderSection(state, type, id, data, extraClass = '') {
 }
 
 /* ---------------- filters (imitates Shopify Search & Discovery) ---------------- */
+const cv = (p) => { const o = p.options_with_values.find((x) => x.name === 'اللون'); return o ? o.values : []; };
 function applyFilters(state, prods) {
   const q = state.query; const ar = state.lang === 'ar';
   const typeVals = q.getAll('filter.p.product_type'); const colorVals = q.getAll('filter.v.option.اللون'); const avail = q.getAll('filter.v.availability');
   const gte = Number(q.get('filter.v.price.gte') || 0) * 100; const lteRaw = q.get('filter.v.price.lte'); const lte = lteRaw ? Number(lteRaw) * 100 : Infinity;
-  const match = (p, skip) => (skip === 'type' || !typeVals.length || typeVals.includes(p.type)) && (skip === 'color' || !colorVals.length || p.options_with_values[0].values.some((v) => colorVals.includes(v)))
+  const match = (p, skip) => (skip === 'type' || !typeVals.length || typeVals.includes(p.type)) && (skip === 'color' || !colorVals.length || cv(p).some((v) => colorVals.includes(v)))
     && (skip === 'avail' || !avail.length || avail.includes(p.available ? '1' : '0')) && (skip === 'price' || (p.price >= gte && p.price <= lte));
   const out = prods.filter((p) => match(p));
   const base = () => new URLSearchParams(q);
   const removeUrl = (name, val) => { const u = base(); const all = u.getAll(name).filter((x) => x !== val); u.delete(name); all.forEach((x) => u.append(name, x)); u.delete('page'); return `${state.path}?${u}`; };
   const list = (label, param, values, skip, sw) => ({ label, type: 'list', param_name: param, active_values: [], values: values.map((v) => {
-    const active = q.getAll(param).includes(v); const o = { label: v, value: v, param_name: param, active, count: prods.filter((p) => match(p, skip)).filter((p) => skip === 'type' ? p.type === v : p.options_with_values[0].values.includes(v)).length, url_to_remove: removeUrl(param, v) };
+    const active = q.getAll(param).includes(v); const o = { label: v, value: v, param_name: param, active, count: prods.filter((p) => match(p, skip)).filter((p) => skip === 'type' ? p.type === v : cv(p).includes(v)).length, url_to_remove: removeUrl(param, v) };
     if (sw) o.swatch = { color: sw(v) }; return o; }) });
-  const types = [...new Set(prods.map((p) => p.type))]; const colors = [...new Set(prods.flatMap((p) => p.options_with_values[0].values))].slice(0, 14);
+  const types = [...new Set(prods.map((p) => p.type))]; const colors = [...new Set(prods.flatMap((p) => cv(p)))].slice(0, 14);
   const swLines = String(SETTINGS.swatch_colors).split('\n').map((l) => l.split(':').map((x) => x.trim()));
   const fType = list(ar ? 'نوع المنتج' : 'Product type', 'filter.p.product_type', types, 'type');
   const fColor = list(ar ? 'اللون' : 'Colour', 'filter.v.option.اللون', colors, 'color', (v) => (swLines.find((l) => l[0] === v) || [])[1] || null);
@@ -252,10 +258,10 @@ async function renderPage(state, tplName, scopeExtra, pageType, sectionId) {
   const layout = read(`${THEME}/layout/theme.liquid`);
   let html = await state.engine.parseAndRender(layout, { ...state.scope, content_for_layout: content, page_title: scopeExtra.page_title || 'WOOD DECOR' }, { globals: state.globals });
   if (process.env.STATIC) {
-    const label = state.lang === 'ar' ? 'معاينة تصميم · الأسعار عيّنة · الطلب الحقيقي من متجر Shopify' : 'Design preview · sample prices · real orders run on the Shopify store';
+    const label = state.lang === 'ar' ? 'معاينة تصميم · الأسعار من قوايم المعرض · الطلب الحقيقي من متجر Shopify' : 'Design preview · prices from the showroom price lists · real orders run on the Shopify store';
     html = html.replace('</head>', `<meta name="robots" content="noindex,nofollow"><script>window.__previewLang=${JSON.stringify(state.lang)};</script><script src="/assets/preview-data.js"></script><script src="/assets/preview-shim.js"></script></head>`);
     html = html.replace('</body>', `<div class="preview-pill" role="note">${label}</div></body>`);
-  } else html = html.replace('</body>', '<div style="position:fixed;z-index:999;bottom:8px;inset-inline-start:8px;background:#B8753D;color:#fff;font:600 10px/1 system-ui;padding:5px 8px;border-radius:3px;opacity:.85;pointer-events:none">Local preview · sample prices</div></body>');
+  } else html = html.replace('</body>', '<div style="position:fixed;z-index:999;bottom:8px;inset-inline-start:8px;background:#B8753D;color:#fff;font:600 10px/1 system-ui;padding:5px 8px;border-radius:3px;opacity:.85;pointer-events:none">Local preview</div></body>');
   return html;
 }
 
@@ -312,7 +318,7 @@ if (require.main === module) http.createServer(async (req, res) => {
       html = await renderPage(state, 'product', { product: prod, recommendations: { performed: true, products: rec, products_count: rec.length } }, 'product', sid); }
     else if (p === '/cart') html = await renderPage(state, 'cart', { page_title: ar ? 'السلة' : 'Cart' }, 'cart', sid);
     else if (p === '/search/suggest') { const q = (url.searchParams.get('q') || '').toLowerCase();
-      const prods = PRODUCTS.filter((x) => x.title.toLowerCase().includes(q) || x.type.includes(q) || x.options_with_values[0].values.some((v) => v.includes(q))).slice(0, 6);
+      const prods = PRODUCTS.filter((x) => x.title.toLowerCase().includes(q) || x.type.includes(q) || cv(x).some((v) => v.includes(q))).slice(0, 6);
       const cols = COLS.filter((c) => c.title[state.lang].toLowerCase().includes(q)).map((c) => collectionFor(c.handle, state.lang));
       html = await renderPage(state, 'search', { predictive_search: { performed: true, terms: q, resources: { products: prods, collections: cols, queries: [] } } }, 'search', 'predictive-search'); }
     else if (p === '/search') { const q = (url.searchParams.get('q') || '').toLowerCase(); const base = q ? PRODUCTS.filter((x) => x.title.toLowerCase().includes(q) || x.type.includes(q)) : [];

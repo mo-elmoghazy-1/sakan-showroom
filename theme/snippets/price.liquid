@@ -1,4 +1,7 @@
 {%- comment -%} Renders a product or variant price from Shopify data. Never hardcoded. {%- endcomment -%}
+{%- if product.tags contains 'price-on-request' -%}
+  <div class="price price--ask" data-price data-price-ask><span class="price__now">{{ 'products.price_on_request' | t }}</span></div>
+{%- else -%}
 {%- liquid
   if variant
     assign p_price = variant.price
@@ -27,3 +30,4 @@
   {%- endif -%}
   {%- unless p_available -%}<span class="price__badge">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
 </div>
+{%- endif -%}

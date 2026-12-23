@@ -203,7 +203,12 @@
     "tax_note": "Taxes calculated at checkout.",
     "whatsapp_question": "A question about size or colour?",
     "whatsapp_ask": "Ask us on WhatsApp",
-    "whatsapp_message": "Hello, I'd like to ask about {{ title }}"
+    "whatsapp_message": "Hello, I'd like to ask about {{ title }}",
+    "price_on_request": "Price on request",
+    "ask_price": "Ask us on WhatsApp",
+    "ask_price_note": "Want the price?",
+    "whatsapp_price_message": "Hello, I'd like the price of {{ title }}",
+    "photo_soon": "Photo coming soon"
   },
   "collections": {
     "all": "All collections",

@@ -38,7 +38,7 @@
             {%- endcase -%}
           </figure>
         {%- else -%}
-          <figure class="gallery__slide">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</figure>
+          <figure class="gallery__slide"><div class="soon" role="img" aria-label="{{ 'products.photo_soon' | t }}"><span class="soon__mark">WOOD DECOR</span><span class="soon__text">{{ 'products.photo_soon' | t }}</span></div></figure>
         {%- endfor -%}
       </div>
       {%- if product.media.size > 1 -%}
@@ -66,6 +66,8 @@
           <p class="pdp__note">{{ 'products.tax_note' | t }}</p>
         {%- endif -%}
 
+        {%- assign ask_only = false -%}
+        {%- if product.tags contains 'price-on-request' -%}{%- assign ask_only = true -%}{%- endif -%}
         {%- form 'product', product, id: form_id, class: 'pdp__form', novalidate: 'novalidate', data-product-form: '', data-ajax-add: '' -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-input>
 
@@ -89,6 +91,7 @@
             {%- endfor -%}
           {%- endunless -%}
 
+          {%- unless ask_only -%}
           <div class="pdp__buy">
             <div class="qty" data-qty>
               <button type="button" class="qty__btn" data-qty-minus aria-label="{{ 'products.qty_minus' | t }}">{% render 'icon', icon: 'minus' %}</button>
@@ -103,15 +106,18 @@
           {%- if section.settings.show_dynamic_checkout -%}
             <div class="pdp__dynamic">{{ form | payment_button }}</div>
           {%- endif -%}
+          {%- endunless -%}
           <p class="form-msg form-msg--error" data-form-error role="alert" hidden></p>
         {%- endform -%}
 
-        {%- if section.settings.show_whatsapp_ask and settings.contact_whatsapp != blank -%}
+        {%- assign show_ask = section.settings.show_whatsapp_ask -%}
+        {%- if ask_only -%}{%- assign show_ask = true -%}{%- endif -%}
+        {%- if show_ask and settings.contact_whatsapp != blank -%}
           {%- assign wa_num = settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' -%}
-          {%- capture wa_text -%}{{ 'products.whatsapp_message' | t: title: product.title }}{%- if shop.url != blank %} {{ shop.url }}{{ product.url }}{%- endif -%}{%- endcapture -%}
-          <a class="pdp__ask" href="https://wa.me/{{ wa_num }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener" data-wa-ask>
+          {%- capture wa_text -%}{% if ask_only %}{{ 'products.whatsapp_price_message' | t: title: product.title }}{% else %}{{ 'products.whatsapp_message' | t: title: product.title }}{% endif %}{%- if shop.url != blank %} {{ shop.url }}{{ product.url }}{%- endif -%}{%- endcapture -%}
+          <a class="pdp__ask{% if ask_only %} pdp__ask--main{% endif %}" href="https://wa.me/{{ wa_num }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener" data-wa-ask>
             <span class="pdp__ask-icon">{% render 'icon', icon: 'whatsapp' %}</span>
-            <span class="pdp__ask-text"><span class="pdp__ask-q">{{ 'products.whatsapp_question' | t }}</span><span class="pdp__ask-cta">{{ 'products.whatsapp_ask' | t }}</span></span>
+            <span class="pdp__ask-text"><span class="pdp__ask-q">{% if ask_only %}{{ 'products.ask_price_note' | t }}{% else %}{{ 'products.whatsapp_question' | t }}{% endif %}</span><span class="pdp__ask-cta">{% if ask_only %}{{ 'products.ask_price' | t }}{% else %}{{ 'products.whatsapp_ask' | t }}{% endif %}</span></span>
             {% render 'icon', icon: 'arrow' %}
           </a>
         {%- endif -%}
@@ -124,8 +130,9 @@
           {%- endif -%}
         </p>
 
-        {%- if product.description != blank -%}
-          <div class="pdp__lead rte">{{ product.description | strip_html | truncatewords: 40 }}</div>
+        {%- assign lead = product.description | split: '<ul' | first | strip_html | strip -%}
+        {%- if lead != blank -%}
+          <div class="pdp__lead rte">{{ lead | truncatewords: 40 }}</div>
         {%- endif -%}
 
 
@@ -175,6 +182,7 @@
   </div>
 
   {%- comment -%} Sticky purchase bar on phones {%- endcomment -%}
+  {%- unless product.tags contains 'price-on-request' -%}
   <div class="buybar" data-buybar aria-hidden="true">
     <div class="buybar__info">
       <span class="buybar__title">{{ product.title | escape }}</span>
@@ -182,6 +190,7 @@
     </div>
     <button type="submit" form="{{ form_id }}" class="btn btn--dark" data-add-btn tabindex="-1"{% unless current_variant.available %} disabled{% endunless %}>{{ 'products.add_to_cart' | t }}</button>
   </div>
+  {%- endunless -%}
 
   <dialog class="zoom" data-zoom-dialog aria-label="{{ 'products.zoom' | t }}">
     <button type="button" class="icon-btn icon-btn--light zoom__close" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>

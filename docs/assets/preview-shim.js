@@ -76,8 +76,8 @@
     const sort = q.get('sort_by') || 'manual';
     const cards = Array.from(grid.querySelectorAll('[data-product-card]'));
     const keep = cards.filter((card) => { const p = P[cardHandle(card)]; if (!p) return true;
-      return (!types.length || types.includes(p.type)) && (!colors.length || p.colors.some((c) => colors.includes(c))) && (!avail.length || avail.includes(p.available ? '1' : '0')) && p.price >= gte && p.price <= lte; });
-    const val = (card) => P[cardHandle(card)] || { price: 0, title: '', created: 0 };
+      return (!types.length || types.includes(p.type)) && (!colors.length || p.colors.some((c) => colors.includes(c))) && (!avail.length || avail.includes(p.available ? '1' : '0')) && ((gte === 0 && lte === Infinity) || (!p.ask && p.price >= gte && p.price <= lte)); });
+    const val = (card) => { const x = P[cardHandle(card)] || { price: 0, title: '', created: 0 }; return x.ask ? { ...x, price: sort === 'price-ascending' ? Infinity : -1 } : x; };
     keep.sort((a, b) => sort === 'price-ascending' ? val(a).price - val(b).price : sort === 'price-descending' ? val(b).price - val(a).price : sort === 'title-ascending' ? val(a).title.localeCompare(val(b).title) : sort === 'created-descending' ? val(b).created - val(a).created : 0);
     cards.forEach((c) => c.remove()); grid.querySelectorAll('.empty').forEach((e) => e.remove());
     keep.forEach((c) => grid.appendChild(c));
@@ -110,7 +110,7 @@
     if (!prods.length && !cols.length) return `<div class="pred" id="PredictiveSearchResults"><p class="pred__empty">${esc(S.no_results.replace('{{ terms }}', q))}</p></div>`;
     return `<div class="pred" id="PredictiveSearchResults"><div class="pred__grid">
       ${cols.length ? `<div class="pred__side"><p class="eyebrow">${esc(S.collections)}</p><ul role="list">${cols.map((c) => `<li><a href="${prefix}/collections/${c.handle}">${esc(c.title[L])}</a></li>`).join('')}</ul></div>` : ''}
-      ${prods.length ? `<div class="pred__main"><p class="eyebrow">${esc(S.products)}</p><ul role="list" class="pred__products">${prods.map((p) => `<li><a class="pred__item" href="${prefix}${p.path}"><span class="pred__img"><img src="${p.image}" alt="" width="160" height="160" loading="lazy"></span><span class="pred__name">${esc(p.title)}</span><span class="pred__price">${money(p.price)}</span></a></li>`).join('')}</ul></div>` : ''}
+      ${prods.length ? `<div class="pred__main"><p class="eyebrow">${esc(S.products)}</p><ul role="list" class="pred__products">${prods.map((p) => `<li><a class="pred__item" href="${prefix}${p.path}"><span class="pred__img"><img src="${p.image}" alt="" width="160" height="160" loading="lazy"></span><span class="pred__name">${esc(p.title)}</span><span class="pred__price">${p.ask ? esc(S.ask) : money(p.price)}</span></a></li>`).join('')}</ul></div>` : ''}
       </div><a class="link-btn pred__all" href="${prefix}/search?q=${encodeURIComponent(q)}">${esc(S.view_all.replace('{{ terms }}', q))}</a></div>`;
   };
 

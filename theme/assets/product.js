@@ -52,7 +52,7 @@
       }
       idInput.value = v.id;
       const priceEl = $('[data-pdp-price] [data-price]', sec);
-      if (priceEl) {
+      if (priceEl && !priceEl.hasAttribute('data-price-ask')) {
         priceEl.classList.toggle('price--sale', !!v.compare);
         priceEl.innerHTML = `<span class="price__now">${v.price}</span>${v.compare ? `<s class="price__was">${v.compare}</s>` : ''}`;
       }

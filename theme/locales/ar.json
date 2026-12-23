@@ -207,7 +207,12 @@
     "tax_note": "تُحسب الضرائب عند الدفع.",
     "whatsapp_question": "عندك سؤال عن المقاس أو اللون؟",
     "whatsapp_ask": "اسألنا على واتساب",
-    "whatsapp_message": "أهلًا، عايز أسأل عن {{ title }}"
+    "whatsapp_message": "أهلًا، عايز أسأل عن {{ title }}",
+    "price_on_request": "السعر عند الطلب",
+    "ask_price": "اسألنا على واتساب",
+    "ask_price_note": "عايز تعرف السعر؟",
+    "whatsapp_price_message": "أهلًا، عايز أعرف سعر {{ title }}",
+    "photo_soon": "الصورة قريبًا"
   },
   "collections": {
     "all": "كل المجموعات",

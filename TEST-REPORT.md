@@ -6,12 +6,14 @@
 
 ## الملخص
 
+آخر تشغيل: 23 ديسمبر 2026، بعد إدخال منتجات WOOD DECOR الحقيقية (48 منتج، منهم 21 بسعر).
+
 | البند | النتيجة |
 |---|---|
 | Theme Check (فحص Shopify الرسمي، الإصدار 4.2) | ✅ 0 أخطاء، 0 تحذيرات، 0 ملاحظات |
 | صحة ملفات JSON (القوالب والإعدادات واللغات) | ✅ كلها سليمة |
 | مفاتيح الترجمة | ✅ كل مفتاح مستخدم موجود بالعربي والإنجليزي |
-| اختبارات تشغيل تلقائية (موبايل وكمبيوتر، عربي وإنجليزي) | ✅ 57 من 57 |
+| اختبارات تشغيل تلقائية (موبايل وكمبيوتر، عربي وإنجليزي) | ✅ 61 من 61، والمعاينة الستاتيك 26 من 26 |
 | أخطاء جافاسكريبت في الكونسول | ✅ ولا خطأ |
 | فحص الوصول (axe-core، WCAG 2 A/AA) على 6 صفحات | ✅ نضيف، ما عدا كلمات جملة البراند وهي لسه باهتة قبل السكرول (شوف تحت) |
 | السرعة (موبايل 4Mbps ومعالج أبطأ 4 مرات) | ✅ LCP: الرئيسية 1 ثانية، صفحة كل المنتجات 0.6 ثانية |
@@ -36,18 +38,21 @@
 | ✅ | home no horizontal overflow (phone, Arabic) |
 | ✅ | page is RTL in Arabic |
 | ✅ | mobile menu opens |
-| ✅ | type filter narrows results — 22 -> 5 |
+| ✅ | type filter narrows results — 24 -> 8 |
 | ✅ | URL carries the filter |
 | ✅ | filter drawer stays open while choosing |
-| ✅ | sort by price high to low — 9800,7600,5200,4600,4300 |
-| ✅ | price filter keeps only <= 3500 — 3200,2900,1850,2600,3100,3400 |
-| ✅ | load more hidden when one page |
+| ✅ | sort by price high to low — 4250,0,0,0,0,0,0,0 |
+| ✅ | price filter keeps only <= 3500 — 850,950,1000,1200,1750,3150,1750,2250,2150,1350,0,0,0,0,0,0,0,0,0,0,0,0,0,0 |
+| ✅ | load more shows with 46 products |
+| ✅ | load more adds the next products — 24 -> 48 |
 | ✅ | variant changes on colour pick |
 | ✅ | URL gets ?variant= |
 | ✅ | product add to cart opens drawer |
 | ✅ | zoom dialog opens |
-| ✅ | sold-out variant disables add button |
-| ✅ | sold-out colour is marked |
+| ✅ | size option shows its own price (2,750) |
+| ✅ | price on request: no price, no add to cart, WhatsApp ask instead |
+| ✅ | priced product without photo shows a calm placeholder and its sizes |
+| ✅ | real prices from the price lists on the cards |
 | ✅ | phone sticky buy bar appears |
 | ✅ | cart page lists the line |
 | ✅ | cart page quantity update |
@@ -55,7 +60,7 @@
 | ✅ | no links to the old showroom page |
 | ✅ | statement words split for the scroll effect |
 | ✅ | statement keeps full text for screen readers |
-| ✅ | statement words light up while scrolling — 0 -> 21 |
+| ✅ | statement words light up while scrolling — 0 -> 20 |
 | ✅ | materials band moves |
 | ✅ | spotlight changes colour on its own — 0 -> 1 |
 | ✅ | spotlight colour pick shows that colour |
@@ -63,12 +68,22 @@
 | ✅ | spotlight button opens the product |
 | ✅ | room cards link to collections |
 | ✅ | phone home with new sections: no overflow |
+| ✅ | product page asks about the piece on WhatsApp |
 | ✅ | product page has no showroom link |
 | ✅ | footer shows both phone numbers |
 | ✅ | WhatsApp button opens the WhatsApp number |
+| ✅ | WhatsApp button stays hidden at the top |
+| ✅ | WhatsApp button shows after scrolling |
+| ✅ | WhatsApp button is quiet (not green, small) |
+| ✅ | WhatsApp button hides over the footer |
 | ✅ | Facebook and TikTok links in footer |
+| ✅ | Arabic headings use Alexandria, text uses IBM Plex, accents use Ruqaa |
+| ✅ | the four fonts load |
+| ✅ | accents never clip their letters |
+| ✅ | English page shows no Arabic accent line |
 | ✅ | reduced motion shows content without animation |
 | ✅ | language switch goes to Arabic |
+| ✅ | 60 / 60 |
 
 ## المقاسات اللي اتجربت عليها
 

@@ -1,43 +1,169 @@
 {
   "sections": {
-    "hero": { "type": "hero", "settings": {} },
-    "statement": { "type": "manifesto", "settings": { "show_band": true } },
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "statement": {
+      "type": "manifesto",
+      "settings": {
+        "show_band": true
+      }
+    },
     "rooms": {
       "type": "shop-by-room",
       "blocks": {
-        "room-living": { "type": "room", "settings": { "room": "living", "link": "/collections/all" } },
-        "room-dining": { "type": "room", "settings": { "room": "dining", "link": "/collections/chairs" } },
-        "room-office": { "type": "room", "settings": { "room": "office", "link": "/collections/office-chairs" } },
-        "room-lounge": { "type": "room", "settings": { "room": "lounge", "link": "/collections/nesting-tables" } }
+        "room-living": {
+          "type": "room",
+          "settings": {
+            "room": "living",
+            "link": "/collections/all"
+          }
+        },
+        "room-dining": {
+          "type": "room",
+          "settings": {
+            "room": "dining",
+            "link": "/collections/chairs"
+          }
+        },
+        "room-office": {
+          "type": "room",
+          "settings": {
+            "room": "office",
+            "link": "/collections/office-chairs"
+          }
+        },
+        "room-lounge": {
+          "type": "room",
+          "settings": {
+            "room": "lounge",
+            "link": "/collections/nesting-tables"
+          }
+        }
       },
-      "block_order": ["room-living", "room-dining", "room-office", "room-lounge"]
+      "block_order": [
+        "room-living",
+        "room-dining",
+        "room-office",
+        "room-lounge"
+      ]
     },
-    "collections": { "type": "featured-collections", "settings": { "limit": 3 } },
-    "best-sellers": { "type": "featured-products", "settings": { "limit": 8, "quick_add": true } },
-    "spotlight": { "type": "product-spotlight", "settings": { "product": "upholstered-chair-wood-legs", "collection": "chairs", "number": "06" } },
+    "collections": {
+      "type": "featured-collections",
+      "settings": {
+        "limit": 3
+      }
+    },
+    "best-sellers": {
+      "type": "featured-products",
+      "settings": {
+        "limit": 8,
+        "quick_add": true
+      }
+    },
+    "spotlight": {
+      "type": "product-spotlight",
+      "settings": {
+        "product": "cage-nesting-tables",
+        "collection": "nesting-tables",
+        "number": "06"
+      }
+    },
     "craft": {
       "type": "craftsmanship",
       "blocks": {
-        "t-wood": { "type": "topic", "settings": { "topic": "wood" } },
-        "t-upholstery": { "type": "topic", "settings": { "topic": "upholstery" } },
-        "t-finishing": { "type": "topic", "settings": { "topic": "finishing" } },
-        "t-comfort": { "type": "topic", "settings": { "topic": "comfort" } },
-        "t-quality": { "type": "topic", "settings": { "topic": "quality" } }
+        "t-wood": {
+          "type": "topic",
+          "settings": {
+            "topic": "wood"
+          }
+        },
+        "t-upholstery": {
+          "type": "topic",
+          "settings": {
+            "topic": "upholstery"
+          }
+        },
+        "t-finishing": {
+          "type": "topic",
+          "settings": {
+            "topic": "finishing"
+          }
+        },
+        "t-comfort": {
+          "type": "topic",
+          "settings": {
+            "topic": "comfort"
+          }
+        },
+        "t-quality": {
+          "type": "topic",
+          "settings": {
+            "topic": "quality"
+          }
+        }
       },
-      "block_order": ["t-wood", "t-upholstery", "t-finishing", "t-comfort", "t-quality"]
+      "block_order": [
+        "t-wood",
+        "t-upholstery",
+        "t-finishing",
+        "t-comfort",
+        "t-quality"
+      ]
     },
-    "story": { "type": "brand-story" },
+    "story": {
+      "type": "brand-story"
+    },
     "trust": {
       "type": "trust-service",
       "blocks": {
-        "i-quality": { "type": "item", "settings": { "kind": "quality" } },
-        "i-shipping": { "type": "item", "settings": { "kind": "shipping" } },
-        "i-support": { "type": "item", "settings": { "kind": "support" } },
-        "i-contact": { "type": "item", "settings": { "kind": "contact" } }
+        "i-quality": {
+          "type": "item",
+          "settings": {
+            "kind": "quality"
+          }
+        },
+        "i-shipping": {
+          "type": "item",
+          "settings": {
+            "kind": "shipping"
+          }
+        },
+        "i-support": {
+          "type": "item",
+          "settings": {
+            "kind": "support"
+          }
+        },
+        "i-contact": {
+          "type": "item",
+          "settings": {
+            "kind": "contact"
+          }
+        }
       },
-      "block_order": ["i-quality", "i-shipping", "i-support", "i-contact"]
+      "block_order": [
+        "i-quality",
+        "i-shipping",
+        "i-support",
+        "i-contact"
+      ]
     },
-    "instagram": { "type": "instagram" }
+    "instagram": {
+      "type": "instagram"
+    }
   },
-  "order": ["hero", "statement", "rooms", "collections", "best-sellers", "spotlight", "craft", "story", "trust", "instagram"]
+  "order": [
+    "hero",
+    "statement",
+    "rooms",
+    "collections",
+    "best-sellers",
+    "spotlight",
+    "craft",
+    "story",
+    "trust",
+    "instagram"
+  ]
 }
