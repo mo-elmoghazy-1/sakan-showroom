@@ -35,7 +35,7 @@
 
 {% schema %}
 {
-  "name": "Quality details",
+  "name": "Craftsmanship",
   "class": "section-craft",
   "max_blocks": 6,
   "settings": [
@@ -48,13 +48,13 @@
     { "type": "topic", "name": "Material or step", "settings": [
       { "type": "select", "id": "topic", "label": "Topic (sets the built-in text and sample photo)", "default": "wood", "options": [
         { "value": "wood", "label": "Wood" }, { "value": "upholstery", "label": "Upholstery" }, { "value": "finishing", "label": "Finishing" },
-        { "value": "comfort", "label": "Comfort" }, { "value": "quality", "label": "Selection and quality" } ] },
+        { "value": "comfort", "label": "Comfort" }, { "value": "quality", "label": "Making and quality" } ] },
       { "type": "image_picker", "id": "image", "label": "Image" },
       { "type": "text", "id": "title", "label": "Title" },
       { "type": "textarea", "id": "text", "label": "Text" }
     ] }
   ],
-  "presets": [ { "name": "Quality details", "blocks": [
+  "presets": [ { "name": "Craftsmanship", "blocks": [
     { "type": "topic", "settings": { "topic": "wood" } },
     { "type": "topic", "settings": { "topic": "upholstery" } },
     { "type": "topic", "settings": { "topic": "finishing" } },
