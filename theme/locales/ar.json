@@ -15,7 +15,8 @@
       "email": "البريد الإلكتروني",
       "address": "العنوان",
       "hours": "المواعيد",
-      "whatsapp_chat": "كلّمنا على واتساب"
+      "whatsapp_chat": "كلّمنا على واتساب",
+      "whatsapp_short": "واتساب"
     }
   },
   "accessibility": {
@@ -200,7 +201,10 @@
     "show_image": "عرض الصورة {{ n }}",
     "zoom": "تكبير الصورة",
     "related": "قد يعجبك أيضًا",
-    "tax_note": "تُحسب الضرائب عند الدفع."
+    "tax_note": "تُحسب الضرائب عند الدفع.",
+    "whatsapp_question": "عندك سؤال عن المقاس أو اللون؟",
+    "whatsapp_ask": "اسألنا على واتساب",
+    "whatsapp_message": "أهلًا، عايز أسأل عن {{ title }}"
   },
   "collections": {
     "all": "كل المجموعات",

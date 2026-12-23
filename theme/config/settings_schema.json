@@ -128,8 +128,25 @@
       {
         "type": "checkbox",
         "id": "whatsapp_float",
-        "label": "Show a WhatsApp button on every page",
-        "default": true
+        "label": "Show a small WhatsApp button",
+        "default": true,
+        "info": "It shows after the visitor scrolls, and hides over the footer and while the product page's own WhatsApp button is on screen."
+      },
+      {
+        "type": "select",
+        "id": "whatsapp_float_style",
+        "label": "WhatsApp button style",
+        "options": [
+          {
+            "value": "pill",
+            "label": "Small pill with the word WhatsApp"
+          },
+          {
+            "value": "icon",
+            "label": "Icon only"
+          }
+        ],
+        "default": "pill"
       },
       {
         "type": "text",

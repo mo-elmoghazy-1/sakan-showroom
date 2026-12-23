@@ -15,7 +15,8 @@
       "email": "Email",
       "address": "Address",
       "hours": "Opening hours",
-      "whatsapp_chat": "Chat on WhatsApp"
+      "whatsapp_chat": "Chat on WhatsApp",
+      "whatsapp_short": "WhatsApp"
     }
   },
   "accessibility": {
@@ -196,7 +197,10 @@
     "show_image": "Show image {{ n }}",
     "zoom": "Zoom image",
     "related": "You may also like",
-    "tax_note": "Taxes calculated at checkout."
+    "tax_note": "Taxes calculated at checkout.",
+    "whatsapp_question": "A question about size or colour?",
+    "whatsapp_ask": "Ask us on WhatsApp",
+    "whatsapp_message": "Hello, I'd like to ask about {{ title }}"
   },
   "collections": {
     "all": "All collections",

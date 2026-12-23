@@ -90,8 +90,10 @@
     {% section 'cart-drawer' %}
 
     {%- if settings.whatsapp_float and settings.contact_whatsapp != blank -%}
-      <a class="wa-float" href="https://wa.me/{{ settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' }}" target="_blank" rel="noopener" aria-label="{{ 'general.contact.whatsapp_chat' | t }}">
-        {% render 'icon', icon: 'whatsapp' %}<span class="wa-float__label">{{ 'general.contact.whatsapp_chat' | t }}</span>
+      {%- assign wa_num = settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' -%}
+      <a class="wa-float wa-float--{{ settings.whatsapp_float_style | default: 'pill' }}" href="https://wa.me/{{ wa_num }}" target="_blank" rel="noopener" aria-label="{{ 'general.contact.whatsapp_chat' | t }}" data-wa-float>
+        <span class="wa-float__icon">{% render 'icon', icon: 'whatsapp' %}</span>
+        <span class="wa-float__label" aria-hidden="true">{{ 'general.contact.whatsapp_short' | t }}</span>
       </a>
     {%- endif -%}
     <div class="toast" role="status" aria-live="polite" data-toast></div>

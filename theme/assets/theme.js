@@ -397,5 +397,20 @@
     io.observe(el);
   });
 
+  /* ---------- quiet WhatsApp button: after scroll, never over the footer or the product's own ask ---------- */
+  const wa = document.querySelector('[data-wa-float]');
+  if (wa) {
+    const ask = document.querySelector('[data-wa-ask]');
+    const foot = document.querySelector('.site-footer');
+    let past = false, footIn = false, askIn = false;
+    const sync = () => { wa.classList.toggle('is-on', past && !footIn && !askIn); };
+    const onScroll = () => { const p = window.scrollY > window.innerHeight * 0.6; if (p !== past) { past = p; sync(); } };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    if ('IntersectionObserver' in window) {
+      if (foot) new IntersectionObserver((en) => { footIn = en[0].isIntersecting; sync(); }).observe(foot);
+      if (ask) new IntersectionObserver((en) => { askIn = en[0].isIntersecting; sync(); }, { rootMargin: '0px 0px 200px 0px' }).observe(ask);
+    }
+  }
+
   window.theme = T;
 })();

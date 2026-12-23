@@ -106,6 +106,16 @@
           <p class="form-msg form-msg--error" data-form-error role="alert" hidden></p>
         {%- endform -%}
 
+        {%- if section.settings.show_whatsapp_ask and settings.contact_whatsapp != blank -%}
+          {%- assign wa_num = settings.contact_whatsapp | remove: '+' | remove: ' ' | remove: '-' -%}
+          {%- capture wa_text -%}{{ 'products.whatsapp_message' | t: title: product.title }}{%- if shop.url != blank %} {{ shop.url }}{{ product.url }}{%- endif -%}{%- endcapture -%}
+          <a class="pdp__ask" href="https://wa.me/{{ wa_num }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener" data-wa-ask>
+            <span class="pdp__ask-icon">{% render 'icon', icon: 'whatsapp' %}</span>
+            <span class="pdp__ask-text"><span class="pdp__ask-q">{{ 'products.whatsapp_question' | t }}</span><span class="pdp__ask-cta">{{ 'products.whatsapp_ask' | t }}</span></span>
+            {% render 'icon', icon: 'arrow' %}
+          </a>
+        {%- endif -%}
+
         <p class="pdp__stock" data-stock>
           {%- if current_variant.available -%}
             <span class="dot dot--ok" aria-hidden="true"></span>{{ 'products.in_stock' | t }}
@@ -198,6 +208,7 @@
   "class": "section-main-product",
   "settings": [
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
+    { "type": "checkbox", "id": "show_whatsapp_ask", "label": "Show \"Ask about this piece on WhatsApp\"", "info": "Uses the WhatsApp number in Theme settings > Contact. The message names the product.", "default": true },
     { "type": "checkbox", "id": "show_tax_note", "label": "Show tax note", "default": false },
     { "type": "paragraph", "content": "Materials, dimensions, finish, care and assembly come from product metafields: custom.materials, custom.dimensions, custom.finish, custom.care_instructions, custom.assembly. A tab only shows when its metafield is filled in." }
   ]
