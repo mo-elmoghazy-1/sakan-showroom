@@ -126,7 +126,7 @@ function makeEngine(state) {
   engine.registerFilter('media_tag', () => '');
   engine.registerFilter('external_video_tag', () => '');
   engine.registerFilter('model_viewer_tag', () => '');
-  engine.registerFilter('payment_button', () => '<div class="shopify-payment-button"><button type="button" class="shopify-payment-button__button btn btn--line btn--block" disabled>Buy it now (Shopify checkout)</button></div>');
+  engine.registerFilter('payment_button', () => `<div class="shopify-payment-button"><button type="button" class="shopify-payment-button__button btn btn--line btn--block" disabled>__BUYNOW__</button></div>`);
 
   // {% form 'type', obj, key: value %}
   class FormTag extends Tag {
@@ -227,7 +227,7 @@ function baseState(req, url) {
     { title: ar ? 'تسوّق' : 'Shop', url: `${pre}/collections/all`, links: COLS.map((c) => ({ title: c.title[lang], url: `${pre}/collections/${c.handle}`, type: 'collection_link', object: { ...collectionFor(c.handle, lang), url: `${pre}/collections/${c.handle}` }, links: [] })).concat([{ title: ar ? 'كل المنتجات' : 'All products', url: `${pre}/collections/all`, links: [] }]) },
     { title: ar ? 'المجموعات' : 'Collections', url: `${pre}/collections`, links: [] },
     { title: ar ? 'عن WOOD DECOR' : 'About', url: `${pre}/pages/about`, links: [] } ] };
-  const footerMenu = { title: ar ? 'معلومات' : 'Information', links: [{ title: ar ? 'بحث' : 'Search', url: `${pre}/search` }, { title: ar ? 'عن WOOD DECOR' : 'About', url: `${pre}/pages/about` }] };
+  const footerMenu = { title: ar ? 'معلومات' : 'Information', links: [{ title: ar ? 'بحث' : 'Search', url: `${pre}/search` }, { title: ar ? 'كل القطع' : 'All pieces', url: `${pre}/collections/all` }] };
   const collections = COLS.map((c) => collectionFor(c.handle, lang)); collections.forEach((c) => { c.url = pre + c.url; });
   const all = collectionFor('all', lang); all.url = `${pre}/collections/all`; collections.all = all;
   state.globals = {
@@ -259,10 +259,11 @@ async function renderPage(state, tplName, scopeExtra, pageType, sectionId) {
   const layout = read(`${THEME}/layout/theme.liquid`);
   let html = await state.engine.parseAndRender(layout, { ...state.scope, content_for_layout: content, page_title: scopeExtra.page_title || 'WOOD DECOR' }, { globals: state.globals });
   if (process.env.STATIC) {
-    const label = state.lang === 'ar' ? 'معاينة تصميم · الأسعار من قوايم المعرض · الطلب الحقيقي من متجر Shopify' : 'Design preview · prices from the showroom price lists · real orders run on the Shopify store';
+    const label = state.lang === 'ar' ? 'معاينة تصميم<span class="pp-long"> · الأسعار من قوايم المعرض · الطلب الحقيقي من متجر Shopify</span>' : 'Design preview<span class="pp-long"> · prices from the showroom price lists · real orders run on the Shopify store</span>';
     html = html.replace('</head>', `<meta name="robots" content="noindex,nofollow"><script>window.__previewLang=${JSON.stringify(state.lang)};</script><script src="/assets/preview-data.js"></script><script src="/assets/preview-shim.js"></script></head>`);
     html = html.replace('</body>', `<div class="preview-pill" role="note">${label}</div></body>`);
   } else html = html.replace('</body>', '<div style="position:fixed;z-index:999;bottom:8px;inset-inline-start:8px;background:#B8753D;color:#fff;font:600 10px/1 system-ui;padding:5px 8px;border-radius:3px;opacity:.85;pointer-events:none">Local preview</div></body>');
+  html = html.split('__BUYNOW__').join(state.lang === 'ar' ? 'اشترِ الآن (من متجر Shopify)' : 'Buy it now (Shopify checkout)');
   return html;
 }
 
@@ -273,7 +274,7 @@ const parseBody = (req, raw) => { const ct = req.headers['content-type'] || ''; 
   if (ct.includes('multipart')) { const o = {}; const b = ct.split('boundary=')[1]; raw.split(`--${b}`).forEach((part) => { const m = part.match(/name="([^"]+)"\r\n\r\n([\s\S]*?)\r\n$/); if (m) o[m[1]] = m[2]; }); return o; }
   return Object.fromEntries(new URLSearchParams(raw)); };
 
-module.exports = { PRODUCTS, LOCALES, COLS };
+module.exports = { PRODUCTS, LOCALES, COLS, SETTINGS };
 if (require.main === module) http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`);

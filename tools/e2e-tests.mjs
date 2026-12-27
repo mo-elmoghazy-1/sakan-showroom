@@ -17,7 +17,7 @@ for (let i = 0; i < 10; i++) await fetch(B + '/cart/change.js', { method: 'POST'
 
 // 1 home: sections render, no overflow
 let pg = await page('/en');
-ok('home renders 12 sections', (await pg.$$('main > .shopify-section')).length === 12);
+ok('home renders 13 sections', (await pg.$$('main > .shopify-section')).length === 13);
 ok('home is a shop: no rooms or craft sections, 5 category tiles, 5 category rows', await pg.evaluate(() => !document.querySelector('.room-card, [data-craft-item]') && document.querySelectorAll('.fcol').length === 5 && document.querySelectorAll('.fprods').length === 5));
 ok('home no horizontal overflow (desktop)', await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 ok('transparent header over hero', await pg.evaluate(() => document.querySelector('[data-header]').classList.contains('is-clear')));
@@ -139,6 +139,7 @@ ok('statement words split for the scroll effect', await pg.evaluate(() => docume
 ok('statement keeps full text for screen readers', await pg.evaluate(() => document.querySelector('.manifesto__text .visually-hidden').textContent.length > 60));
 const lit0 = await pg.evaluate(() => document.querySelectorAll('.manifesto__text .mw.is-lit').length);
 await pg.evaluate(() => { const e = document.querySelector('.manifesto__text'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * 0.3); }); await wait(900);
+await pg.evaluate(() => { const e = document.querySelector('.manifesto__text'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * 0.3); }); await wait(900);
 const lit1 = await pg.evaluate(() => document.querySelectorAll('.manifesto__text .mw.is-lit').length);
 ok('statement words light up while scrolling', lit1 > lit0, `${lit0} -> ${lit1}`);
 ok('materials band moves', await pg.evaluate(() => getComputedStyle(document.querySelector('.band__track')).animationName === 'band'));
@@ -191,6 +192,35 @@ await pg.close();
 pg = await page('/en');
 await pg.evaluate(() => document.querySelector('.lang-switch__btn').click()); await pg.waitForNavigation({ waitUntil: 'networkidle0' }).catch(() => {});
 ok('language switch goes to Arabic', await pg.evaluate(() => document.documentElement.lang === 'ar' && document.documentElement.dir === 'rtl'));
+await pg.close();
+
+// v2: wood & tree touch and phone UX
+pg = await page('/');
+ok('leaf shade on hero, proof and story', await pg.evaluate(() => document.querySelectorAll('[data-leafshade]').length === 3 && !!document.querySelector('.hero [data-leafshade]')));
+ok('leaf shade image loads', await pg.evaluate(() => fetch(getComputedStyle(document.querySelector('.leafshade i')).backgroundImage.slice(5, -2)).then((r) => r.ok)));
+ok('tree rings drawn around section numbers', await pg.evaluate(() => document.querySelectorAll('.eyebrow .num .rings').length >= 10 && !!document.getElementById('wd-rings')));
+await pg.evaluate(() => scrollTo(0, document.querySelector('.proof').offsetTop)); await wait(1200);
+ok('rings grow when the section shows', await pg.evaluate(() => document.querySelector('.proof .num').classList.contains('is-grown')));
+ok('proof strip shows address, page and WhatsApp', await pg.evaluate(() => { const t = document.querySelector('.proof').textContent; return document.querySelectorAll('.proof__item').length === 3 && t.includes('الخصوص') && !!document.querySelector('.proof a[href*="facebook.com"]') && !!document.querySelector('.proof a[href*="wa.me"]'); }));
+ok('rail ends with a see-all tile when the row is cut', await pg.evaluate(() => { const m = document.querySelector('.fprods .rail__more'); return !!m && /13/.test(m.textContent); }));
+ok('category tiles come right after the hero', await pg.evaluate(() => document.querySelector('main > .shopify-section:nth-child(2) .fcols') !== null));
+await pg.close();
+pg = await page('/', true);
+ok('phone: category tiles in two columns', await pg.evaluate(() => { const t = [...document.querySelectorAll('.fcol')]; return t[1].getBoundingClientRect().top === t[2].getBoundingClientRect().top; }));
+ok('phone: menu lists the 5 categories with pictures', await pg.evaluate(() => document.querySelectorAll('#MenuDrawer .m-cat').length === 5 && document.querySelectorAll('#MenuDrawer .m-cat img').length >= 4));
+await pg.close();
+pg = await page('/collections/chairs');
+ok('price-on-request card opens WhatsApp with the piece name', await pg.evaluate(() => { const a = document.querySelector('.card__ask'); return !!a && a.href.startsWith('https://wa.me/') && decodeURIComponent(a.href).includes('بخياطة'); }));
+ok('filters hide groups with one useful choice', await pg.evaluate(() => ![...document.querySelectorAll('#FiltersDrawer summary')].some((s) => /التوفر|Availability/.test(s.textContent))));
+await pg.close();
+pg = await page('/products/lux-medical-office-chair');
+ok('WhatsApp question names the chosen option', await pg.evaluate(() => decodeURIComponent(document.querySelector('[data-wa-ask]').href).includes('(أسود)')));
+await pg.evaluate(() => { const i = document.querySelectorAll('[data-option-index] input')[1]; i.click(); }); await wait(300);
+ok('WhatsApp question follows a new option', await pg.evaluate(() => decodeURIComponent(document.querySelector('[data-wa-ask]').href).includes('لون قماش آخر')));
+ok('product text is not repeated in details', await pg.evaluate(() => { const lead = document.querySelector('.pdp__lead').textContent.trim().slice(0, 30); return !document.querySelector('.pdp__acc .acc__body').textContent.includes(lead); }));
+await pg.evaluate(() => document.querySelector('[data-add-btn]').click()); await wait(1500);
+ok('cart offers asking on WhatsApp with the items', await pg.evaluate(() => { const a = document.querySelector('#CartDrawer [data-cart-wa]'); return !!a && decodeURIComponent(a.href).includes('كرسي لوكس'); }));
+ok('cart count label updates for screen readers', await pg.evaluate(() => !/فارغة/.test(document.querySelector('[data-cart-count-label]').textContent)));
 await pg.close();
 
 console.log(res.join('\n'));

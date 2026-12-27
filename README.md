@@ -176,3 +176,15 @@ theme/
 - مفيش أي مكتبة خارجية: لا jQuery، ولا three.js، ولا GSAP.
 - حجم الجافاسكريبت كله حوالي 8KB مضغوط، والـ CSS حوالي 11KB.
 - الخطوط محفوظة جوه الثيم نفسه، ومش بتتحمل من Google (تفاصيلها في جزء الخطوط فوق).
+
+## Version 2 preview (wood and tree touch)
+
+A second preview lives at `/v2/` so the current one at `/docs/` stays as it was until the shop picks one.
+Theme files for it: `wood-decor-theme-v2.zip` (the theme's `wood-touch` branch).
+
+What changed:
+- A soft tree shadow drifts slowly over the hero, the "things you can check" strip and the story photo, like light through the showroom window. It pauses off screen and stays still for visitors who turn motion off.
+- Section numbers sit inside tree rings that grow when the section comes into view.
+- New section "Things you can check": the showroom address, the Facebook page (80K followers on Dec 23, editable) and asking on WhatsApp before ordering.
+- Phone UX: categories right after the hero in a 2-column grid, categories with pictures in the phone menu, price-on-request cards open WhatsApp with the piece's name, the product's WhatsApp question names the chosen colour, the cart can be sent on WhatsApp, a see-all tile at the end of each row, filters with one useful choice are hidden, no repeated product text, the WhatsApp button moves above the sticky buy bar, the preview label is small on phones.
+- Tests: 80/80 local, 25/25 static (v2).

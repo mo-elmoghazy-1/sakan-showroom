@@ -41,7 +41,7 @@
   const summary = (c, form) => `<div class="summary">
     <p class="summary__row summary__row--total"><span>${esc(S.subtotal)}</span><span data-cart-subtotal>${money(c.total_price)} EGP</span></p>
     <p class="summary__note">${esc(S.taxes)}</p>
-    <button type="submit" name="checkout" form="${form}" class="btn btn--dark btn--block"${c.item_count ? '' : ' disabled'}>${esc(S.checkout)}</button></div>`;
+    <button type="submit" name="checkout" form="${form}" class="btn btn--dark btn--block"${c.item_count ? '' : ' disabled'}>${esc(S.checkout)}</button>${c.item_count && D.wa ? `<a class="summary__wa" href="https://wa.me/${D.wa}?text=${encodeURIComponent(S.wa_intro + c.items.map((it) => `\n- ${it.v.p.title}${it.v.title && it.v.title !== 'Default Title' ? ` (${it.v.title})` : ''} × ${it.qty}`).join(''))}" target="_blank" rel="noopener" data-cart-wa>${D.waIcon}<span>${esc(S.wa_ask)}</span></a>` : ''}</div>`;
   const drawerHTML = (c) => `<div data-cart-root>
     <div class="drawer__head"><span class="drawer__title" tabindex="-1" autofocus>${esc(S.title)} <span class="muted">(${c.item_count})</span></span>
       <button type="button" class="icon-btn" data-close aria-label="${esc(S.close)}">${icon('close')}</button></div>
