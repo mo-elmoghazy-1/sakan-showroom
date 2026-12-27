@@ -188,4 +188,5 @@ What changed:
 - New section "Things you can check": the showroom address, the Facebook page (80K followers on Dec 23, editable) and asking on WhatsApp before ordering.
 - Phone UX: categories right after the hero in a 2-column grid, categories with pictures in the phone menu, price-on-request cards open WhatsApp with the piece's name, the product's WhatsApp question names the chosen colour, the cart can be sent on WhatsApp, a see-all tile at the end of each row, filters with one useful choice are hidden, no repeated product text, the WhatsApp button moves above the sticky buy bar, the preview label is small on phones.
 - Hero (v2.1): the showroom photo of the Lux chair in an arched frame beside the text, whole on phone and desktop; no blue tap flash; product cards answer a tap with a soft press.
-- Tests: 86/86 local, 25/25 static (v2).
+- v2.2: the showroom photos of Lux, Kia, Fox and the gaming chair (both colours) are cut out and placed on white with a soft shadow like the rest; originals kept in the project folder (furniture-shopify/originals). Apple chair keeps its flyer photos: its base is cut in the source. Category tiles and the story photo show whole pieces.
+- Tests: 89/89 local, 25/25 static (v2).

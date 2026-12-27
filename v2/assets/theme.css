@@ -169,7 +169,7 @@ a:hover > .icon-arrow, button:hover > .icon-arrow, .link-btn:hover .icon-arrow {
   .mega__col li a { display: inline-block; padding-block: 5px; color: var(--c-mute); transition: color .25s; }
   .mega__col li a:hover, .mega__head:hover { color: var(--c-copper-ink); }
   .mega__promo { display: block; position: relative; overflow: hidden; }
-  .mega__promo img { aspect-ratio: 4/3; object-fit: cover; width: 100%; transition: transform 1.2s var(--ease); }
+  .mega__promo img { aspect-ratio: 4/3; object-fit: contain; padding: 6%; background: var(--paper-2); mix-blend-mode: multiply; width: 100%; transition: transform 1.2s var(--ease); }
   .mega__promo:hover img { transform: scale(1.04); }
   .mega__promo span { display: flex; align-items: center; justify-content: space-between; padding-block-start: 12px; font: var(--head-w) 20px var(--f-display); }
 }
@@ -328,7 +328,7 @@ img.is-failed { visibility: hidden; }
 @media (min-width: 750px) { .fcols__grid { grid-template-columns: repeat(3, 1fr); } }
 .fcol { display: grid; gap: 18px; }
 .fcol__media { display: block; aspect-ratio: 4/5; overflow: hidden; background: var(--paper-2); }
-.fcol__media img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: transform 1.4s var(--ease); }
+.fcol__media img { width: 100%; height: 100%; object-fit: contain; padding: 7%; mix-blend-mode: multiply; transition: transform 1.4s var(--ease); }
 .fcol:hover .fcol__media img { transform: scale(1.04); }
 .fcol__body { display: grid; gap: 6px; }
 .fcol__title { font: var(--head-w) 30px/1.1 var(--f-display); }
@@ -897,6 +897,19 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 .fcol:active, .rail__more:active, .m-cat:active { transform: scale(.98); }
 @media (prefers-reduced-motion: reduce) { .card .card__media, .fcol, .rail__more, .m-cat { transition: none; } }
 
+/* phone rhythm: rows of products sit closer together */
+@media (max-width: 749px) {
+  .fprods { padding-block: 44px; }
+  .fcols { padding-block-end: 44px; }
+  .proof { padding-block: 56px; }
+}
+
+/* story photo: show the whole line-up, no crop; the detail photo sits below it, covering nothing */
+.story__img--a { aspect-ratio: 1417 / 850; width: 100%; }
+.story__img--a img { object-fit: contain; }
+.story__media { padding-block-end: 0; display: grid; gap: 14px; }
+.story__img--b { position: relative; inset: auto; bottom: auto; width: 38%; justify-self: end; border: 0; }
+
 /* static preview only */
 .preview-pill{position:fixed;z-index:999;inset-inline-start:12px;bottom:12px;max-width:calc(100% - 24px);padding:7px 12px;border-radius:30px;background:rgba(37,37,37,.86);color:#F1EAE0;font:500 11px/1.3 'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(6px)}
-@media (max-width:749px){.preview-pill{bottom:auto;top:calc(var(--header-h,64px) + 8px);inset-inline-start:auto;inset-inline-end:10px;max-width:60%;padding:5px 10px;font-size:10px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.preview-pill .pp-long{display:none}}
+@media (max-width:749px){.preview-pill{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;max-width:40%;padding:5px 10px;font-size:10px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.preview-pill .pp-long{display:none}.tpl-product .preview-pill{display:none}}

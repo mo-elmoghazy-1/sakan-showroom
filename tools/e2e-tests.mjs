@@ -238,6 +238,15 @@ await Promise.all([pg.waitForNavigation({ waitUntil: 'networkidle0' }).catch(() 
 ok('the tap opens the product', /\/products\//.test(pg.url()));
 await pg.close();
 
+// v2.2: whole pictures, showroom chairs on white
+pg = await page('/', true);
+ok('category tiles show the whole piece', await pg.evaluate(() => [...document.querySelectorAll('.fcol__media img')].every((i) => getComputedStyle(i).objectFit === 'contain')));
+ok('no picture on the home page is cropped', await pg.evaluate(() => [...document.querySelectorAll('img')].every((img) => { const cs = getComputedStyle(img); const r = img.getBoundingClientRect(); if (!img.naturalWidth || r.width < 40 || cs.objectFit !== 'cover') return true; const ia = img.naturalWidth / img.naturalHeight, ba = r.width / r.height; return Math.abs(1 - Math.min(ia, ba) / Math.max(ia, ba)) < 0.04; })));
+await pg.close();
+pg = await page('/collections/office-chairs', true);
+ok('showroom chairs now sit on white like the rest', await pg.evaluate(async () => { const names = ['lux-medical', 'kia-medical', 'fox-office', 'gaming-chair']; const imgs = [...document.querySelectorAll('.card__media img')].filter((i) => names.some((n) => (i.currentSrc || i.src).includes(n))); const c = document.createElement('canvas'); c.width = c.height = 20; const x = c.getContext('2d'); const out = []; for (const i of imgs) { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = i.currentSrc || i.src; await im.decode(); x.drawImage(im, 0, 0, 20, 20); const d = x.getImageData(1, 1, 1, 1).data; out.push(d[0] > 245 && d[1] > 245 && d[2] > 245); } return out.length >= 4 && out.every(Boolean); }));
+await pg.close();
+
 console.log(res.join('\n'));
 console.log('PASS', res.filter((r) => r.startsWith('PASS')).length, '/', res.length);
 console.log('JS errors:', JSON.stringify(errors));
