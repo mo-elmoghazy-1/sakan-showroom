@@ -452,5 +452,12 @@
     document.addEventListener('visibilitychange', () => shades.forEach((s) => s.classList.toggle('is-paused', document.hidden)));
   }
 
+
+  /* ---------- cards: a soft press on touch, then the product opens ---------- */
+  const unpress = () => $$('.card.is-pressed').forEach((c) => setTimeout(() => c.classList.toggle('is-pressed', false), 160));
+  document.addEventListener('pointerdown', (e) => { const c = e.target.closest('[data-product-card]'); if (c && !e.target.closest('button, form, .card__swatches')) c.classList.add('is-pressed'); }, { passive: true });
+  ['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, unpress, { passive: true }));
+  window.addEventListener('pageshow', unpress);
+
   window.theme = T;
 })();

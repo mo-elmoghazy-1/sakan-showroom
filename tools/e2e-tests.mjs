@@ -223,6 +223,21 @@ ok('cart offers asking on WhatsApp with the items', await pg.evaluate(() => { co
 ok('cart count label updates for screen readers', await pg.evaluate(() => !/فارغة/.test(document.querySelector('[data-cart-count-label]').textContent)));
 await pg.close();
 
+// v2.1: framed hero photo, no blue tap flash, soft press
+for (const mob of [true, false]) {
+  pg = await page('/', mob);
+  ok(`hero shows the real showroom photo whole (${mob ? 'phone' : 'desktop'})`, await pg.evaluate(() => { const f = document.querySelector('.hero__frame-img'); const r = f.getBoundingClientRect(); const img = f.querySelector('img'); return !!img && /hero-room/.test(img.currentSrc || img.src) && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.width > 200 && img.complete && img.naturalWidth > 0; }));
+  ok(`no blue tap highlight (${mob ? 'phone' : 'desktop'})`, await pg.evaluate(() => getComputedStyle(document.querySelector('.card__title a') || document.querySelector('a')).webkitTapHighlightColor === 'rgba(0, 0, 0, 0)'));
+  await pg.close();
+}
+pg = await page('/collections/chairs', true);
+const pt = await pg.evaluate(() => { const c = document.querySelector('.card .card__media'); c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+await pg.mouse.move(pt[0], pt[1]); await pg.mouse.down(); await wait(320);
+ok('card answers a tap with a soft press', await pg.evaluate(() => getComputedStyle(document.querySelector('.card .card__media')).transform !== 'none'));
+await Promise.all([pg.waitForNavigation({ waitUntil: 'networkidle0' }).catch(() => {}), pg.mouse.up()]);
+ok('the tap opens the product', /\/products\//.test(pg.url()));
+await pg.close();
+
 console.log(res.join('\n'));
 console.log('PASS', res.filter((r) => r.startsWith('PASS')).length, '/', res.length);
 console.log('JS errors:', JSON.stringify(errors));
