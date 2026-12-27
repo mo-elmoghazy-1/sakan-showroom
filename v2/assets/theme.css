@@ -912,4 +912,4 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 
 /* static preview only */
 .preview-pill{position:fixed;z-index:999;inset-inline-start:12px;bottom:12px;max-width:calc(100% - 24px);padding:7px 12px;border-radius:30px;background:rgba(37,37,37,.86);color:#F1EAE0;font:500 11px/1.3 'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(6px)}
-@media (max-width:749px){.preview-pill{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;max-width:40%;padding:5px 10px;font-size:10px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.preview-pill .pp-long{display:none}.tpl-product .preview-pill{display:none}}
+@media (max-width:749px){.preview-pill{display:none}}
